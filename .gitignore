@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+output/
+build/
+cmake-build-*/
+.idea/
+firmware/*/build/
+firmware/*/cmake-build-*/
+firmware/*/.idea/
+simulink/slprj/
+simulink/*.slxc
+simulink/*.autosave
+学习板电路原理图-*.pdf
+
+

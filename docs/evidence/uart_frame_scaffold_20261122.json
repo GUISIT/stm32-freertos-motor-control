@@ -1,0 +1,86 @@
+{
+  "date": "2026-11-22",
+  "status": "exercise_scaffold_ready",
+  "decoder_implemented": false,
+  "protocol_accepted": false,
+  "verification_location": "isolated copy",
+  "existing_core_sha256": {
+    "src/motion_app.c": "d20ff9ff1afc5ee323a8e7c2ddd0d326c49b46064db589f43be2cb461c48fdfa",
+    "src/motion_app.h": "fa73104900ef701165d784975a7da638c18afd43487576984e759b46c7ce804c",
+    "src/position_controller.c": "fd799b37f037b353db99377181b1eb6ae783cb22f3131a8f9e528d4c511cb68f",
+    "src/position_controller.h": "16ead336b7122a59caac9d67befea57cdb3fd42b2982dcc7c64865c6efe19734",
+    "src/speed_controller.c": "aeb6b08558519b601d3010286f3bcddde4e696c8511dd762d72fbef22db56084",
+    "src/speed_controller.h": "e7d13360a506b0db7ba0a6c2d92f9e44e3c1379e0778120f55735185e808beed"
+  },
+  "build": {
+    "chunk_id": "d695f8",
+    "wall_time_seconds": 4.0129579,
+    "exit_code": 0,
+    "original_token_count": 282,
+    "output": "-- The C compiler identification is GNU 15.2.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: D:/develop/CLion 2026.2.3.1/bin/mingw/bin/gcc.exe - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Configuring done (2.2s)\n-- Generating done (0.1s)\n-- Build files have been written to: C:/Users/29843/AppData/Local/Temp/codex-uart-frame-02e571ab58f8479b8da64b869c7279c4/build\n[1/9] Building C object CMakeFiles/speed_p_controller.dir/src/speed_controller.c.obj\r\n[2/9] Building C object CMakeFiles/motion_app_demo.dir/src/motion_app.c.obj\r\n[3/9] Building C object CMakeFiles/speed_p_controller.dir/src/position_controller.c.obj\r\n[4/9] Building C object CMakeFiles/uart_protocol_demo.dir/src/uart_protocol.c.obj\r\n[5/9] Building C object CMakeFiles/uart_protocol_demo.dir/tests/uart_protocol_demo.c.obj\r\n[6/9] Building C object CMakeFiles/motion_app_demo.dir/tests/motion_app_demo.c.obj\r\n[7/9] Linking C shared library speed_p_controller.dll\r\n[8/9] Linking C executable uart_protocol_demo.exe\r\n[9/9] Linking C executable motion_app_demo.exe\r\n"
+  },
+  "crc_and_pending_gate": {
+    "chunk_id": "779c9a",
+    "wall_time_seconds": 0.8544257,
+    "exit_code": 0,
+    "original_token_count": 104,
+    "output": "[PASS] CRC fixed text -> 0x29B1\r\n[PASS] CRC empty input -> 0xFFFF\r\n[PASS] CRC binary input -> 0xB346\r\n[PASS] CRC null data rejected unchanged\r\n[PASS] CRC null output rejected\r\n[PENDING] Complete-frame decoder has not passed the valid-frame gate.\r\nCRC helper only: 5 checks passed. Implement uart_protocol_decode_frame.\r\n{\r\n  \"ExitCode\": 2,\r\n  \"ExpectedExitCode\": 2,\r\n  \"CRCChecksPassed\": 5,\r\n  \"Pending\": true\r\n}\r\n"
+  },
+  "native_application": {
+    "chunk_id": "fdb4e3",
+    "wall_time_seconds": 0.9871753,
+    "exit_code": 0,
+    "original_token_count": 16,
+    "output": "{\r\n  \"ExitCode\": 0,\r\n  \"PassCount\": 108,\r\n  \"FailCount\": 0\r\n}\r\n"
+  },
+  "golden_vectors": {
+    "ascii_123456789": "29B1",
+    "binary_00_FF_AA_55": "B346",
+    "start": "AA 55 01 00 01 01 64 D1",
+    "position_1000_mrad": "AA 55 01 04 02 03 E8 03 00 00 C0 8A",
+    "independent_reference": "Python binascii.crc_hqx(data, 0xffff)"
+  },
+  "prepared_decoder_assertions": 27,
+  "executed_decoder_assertions": 0,
+  "not_implemented": [
+    "complete-frame decoder",
+    "stream parser",
+    "command execution/response",
+    "heartbeat timing",
+    "UART driver",
+    "CAN mapping",
+    "STM32 port"
+  ],
+  "installed_exercise_checks": [
+    {
+      "BuildDirectory": "build",
+      "ExitCode": 2,
+      "CRCChecksPassed": 5,
+      "DecoderPending": true,
+      "Output": [
+        "[PASS] CRC fixed text -> 0x29B1",
+        "[PASS] CRC empty input -> 0xFFFF",
+        "[PASS] CRC binary input -> 0xB346",
+        "[PASS] CRC null data rejected unchanged",
+        "[PASS] CRC null output rejected",
+        "[PENDING] Complete-frame decoder has not passed the valid-frame gate.",
+        "CRC helper only: 5 checks passed. Implement uart_protocol_decode_frame."
+      ]
+    },
+    {
+      "BuildDirectory": "cmake-build-debug",
+      "ExitCode": 2,
+      "CRCChecksPassed": 5,
+      "DecoderPending": true,
+      "Output": [
+        "[PASS] CRC fixed text -> 0x29B1",
+        "[PASS] CRC empty input -> 0xFFFF",
+        "[PASS] CRC binary input -> 0xB346",
+        "[PASS] CRC null data rejected unchanged",
+        "[PASS] CRC null output rejected",
+        "[PENDING] Complete-frame decoder has not passed the valid-frame gate.",
+        "CRC helper only: 5 checks passed. Implement uart_protocol_decode_frame."
+      ]
+    }
+  ]
+}

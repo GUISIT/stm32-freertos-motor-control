@@ -1,0 +1,289 @@
+{
+  "date": "2026-11-20",
+  "kind": "teaching_model_only",
+  "scenario_count": 1,
+  "native_regression": {
+    "results": [
+      {
+        "target": "speed_p_demo",
+        "output": "Host C program started. Checking the P term only.\n[PASS] too slow  target=1.00 measured=0.73 kp=2.00 P=0.54000 V expected=0.54000 V\n[PASS] too fast  target=1.00 measured=1.20 kp=2.00 P=-0.40000 V expected=-0.40000 V\n[PASS] on target target=1.00 measured=1.00 kp=2.00 P=0.00000 V expected=0.00000 V\nAll 3 P-term checks passed. Motor closed-loop integration is a later step.",
+        "exit_code": 0,
+        "pass": 3
+      },
+      {
+        "target": "voltage_limit_demo",
+        "output": "[PASS] above upper  request=20.00 range=[-6.00, 6.00] actual=6.00 expected=6.00 V\n[PASS] below lower  request=-20.00 range=[-6.00, 6.00] actual=-6.00 expected=-6.00 V\n[PASS] inside       request=3.00 range=[-6.00, 6.00] actual=3.00 expected=3.00 V\n[PASS] at upper     request=6.00 range=[-6.00, 6.00] actual=6.00 expected=6.00 V\n[PASS] at lower     request=-6.00 range=[-6.00, 6.00] actual=-6.00 expected=-6.00 V\n[PASS] zero         request=0.00 range=[-6.00, 6.00] actual=0.00 expected=0.00 V\n[PASS] asymmetric   request=-2.00 range=[0.00, 6.00] actual=0.00 expected=0.00 V\n[PASS] equal bounds request=3.00 range=[2.00, 2.00] actual=2.00 expected=2.00 V\nAll 8 voltage limit checks passed. Feedback integration is the next step.",
+        "exit_code": 0,
+        "pass": 8
+      },
+      {
+        "target": "speed_i_demo",
+        "output": "Host C program started. Checking the stateful I term only.\n[PASS] first increment   returned=0.00400 state=0.00400 expected=0.00400 V other=unchanged\n[PASS] accumulate        returned=0.00800 state=0.00800 expected=0.00800 V other=unchanged\n[PASS] zero error holds  returned=0.00800 state=0.00800 expected=0.00800 V other=unchanged\n[PASS] negative error    returned=0.00600 state=0.00600 expected=0.00600 V other=unchanged\n[PASS] zero ki holds     returned=0.00600 state=0.00600 expected=0.00600 V other=unchanged\n[PASS] different dt      returned=0.01400 state=0.01400 expected=0.01400 V other=unchanged\n[PASS] second instance   returned=1.48000 state=1.48000 expected=1.48000 V other=unchanged\n[PASS] first preserved   returned=0.01400 state=0.01400 expected=0.01400 V other=unchanged\nAll 8 I-term checks passed. This is not a closed-loop PI test.",
+        "exit_code": 0,
+        "pass": 8
+      },
+      {
+        "target": "speed_pi_demo",
+        "output": "Host C program started. Checking PI composition only.\n[PASS] P plus new I        request=0.40400 expected=0.40400 I=0.00400 expected_I=0.00400 V other=unchanged\n[PASS] accumulation        request=0.40800 expected=0.40800 I=0.00800 expected_I=0.00800 V other=unchanged\n[PASS] zero error holds I  request=0.00800 expected=0.00800 I=0.00800 expected_I=0.00800 V other=unchanged\n[PASS] negative error      request=-0.19400 expected=-0.19400 I=0.00600 expected_I=0.00600 V other=unchanged\n[PASS] second and zero Ki  request=3.50000 expected=3.50000 I=1.50000 expected_I=1.50000 V other=unchanged\n[PASS] first preserved     request=0.00600 expected=0.00600 I=0.00600 expected_I=0.00600 V other=unchanged\n[PASS] unlimited request   request=20.02600 expected=20.02600 I=0.02600 expected_I=0.02600 V other=unchanged\n[PASS] forward Ki and dt   request=2.05600 expected=2.05600 I=0.05600 expected_I=0.05600 V other=unchanged\nAll 8 PI composition checks passed. Motor closed-loop testing is the next step.",
+        "exit_code": 0,
+        "pass": 8
+      },
+      {
+        "target": "speed_pi_aw_demo",
+        "output": "Host C program started. Checking candidate-based conditional integration only.\n[PASS] inside accepts          request=0.75000 expected=0.75000 I=0.25000 expected_I=0.25000 V\n[PASS] upper crossing blocks   request=0.75000 expected=0.75000 I=0.25000 expected_I=0.25000 V\n[PASS] lower crossing blocks   request=-0.75000 expected=-0.75000 I=-0.25000 expected_I=-0.25000 V\n[PASS] P alone above limit     request=2.00000 expected=2.00000 I=0.00000 expected_I=0.00000 V\n[PASS] upper allows unwind     request=2.25000 expected=2.25000 I=2.75000 expected_I=2.75000 V\n[PASS] lower allows unwind     request=-2.25000 expected=-2.25000 I=-2.75000 expected_I=-2.75000 V\n[PASS] at upper accepts        request=1.00000 expected=1.00000 I=0.50000 expected_I=0.50000 V\n[PASS] at lower accepts        request=-1.00000 expected=-1.00000 I=-0.50000 expected_I=-0.50000 V\n[PASS] zero error holds        request=2.00000 expected=2.00000 I=2.00000 expected_I=2.00000 V\n[PASS] zero Ki holds           request=0.87500 expected=0.87500 I=0.37500 expected_I=0.37500 V\n[PASS] asymmetric bounds       request=-0.25000 expected=-0.25000 I=0.25000 expected_I=0.25000 V\n[PASS] equal bounds            request=2.00000 expected=2.00000 I=0.00000 expected_I=0.00000 V\nAll 12 conditional integration checks passed. Actuator limiting and motor tests are separate.",
+        "exit_code": 0,
+        "pass": 12
+      },
+      {
+        "target": "position_p_demo",
+        "output": "Host C check: position error -> target speed. No motor or speed PI is run.\n[PASS] target ahead       target=1.00 measured=0.20 rad kp=2.00 1/s speed=1.60000 expected=1.60000 rad/s\n[PASS] past target        target=1.00 measured=1.20 rad kp=2.00 1/s speed=-0.40000 expected=-0.40000 rad/s\n[PASS] at target          target=1.00 measured=1.00 rad kp=2.00 1/s speed=0.00000 expected=0.00000 rad/s\n[PASS] zero gain          target=1.00 measured=0.00 rad kp=0.00 1/s speed=0.00000 expected=0.00000 rad/s\n[PASS] accumulated angle  target=7.00 measured=6.00 rad kp=0.50 1/s speed=0.50000 expected=0.50000 rad/s\nAll 5 position P checks passed. Cascaded-loop integration is a later step.",
+        "exit_code": 0,
+        "pass": 5
+      },
+      {
+        "target": "position_controller_demo",
+        "output": "[PASS] init clears integral: actual=0.00000 expected=0.00000\n[PASS] positive first tick / init: actual=true expected=true\n[PASS] positive first tick / update_1: actual=true expected=true\n[PASS] positive first tick / position_error_rad: actual=1.00000 expected=1.00000\n[PASS] positive first tick / speed_requested_rad_s: actual=0.50000 expected=0.50000\n[PASS] positive first tick / speed_reference_rad_s: actual=0.50000 expected=0.50000\n[PASS] positive first tick / speed_error_rad_s: actual=0.50000 expected=0.50000\n[PASS] positive first tick / p_voltage_v: actual=1.00000 expected=1.00000\n[PASS] positive first tick / i_voltage_v: actual=0.04000 expected=0.04000\n[PASS] positive first tick / voltage_requested_v: actual=1.04000 expected=1.04000\n[PASS] positive first tick / voltage_applied_v: actual=1.04000 expected=1.04000\n[PASS] positive first tick / speed_limited: actual=false expected=false\n[PASS] positive first tick / voltage_limited: actual=false expected=false\n[PASS] positive first tick / update_2: actual=true expected=true\n[PASS] positive first tick / tick2/position_error_rad: actual=1.00000 expected=1.00000\n[PASS] positive first tick / tick2/speed_requested_rad_s: actual=0.50000 expected=0.50000\n[PASS] positive first tick / tick2/speed_reference_rad_s: actual=0.50000 expected=0.50000\n[PASS] positive first tick / tick2/speed_error_rad_s: actual=0.50000 expected=0.50000\n[PASS] positive first tick / tick2/p_voltage_v: actual=1.00000 expected=1.00000\n[PASS] positive first tick / tick2/i_voltage_v: actual=0.08000 expected=0.08000\n[PASS] positive first tick / tick2/voltage_requested_v: actual=1.08000 expected=1.08000\n[PASS] positive first tick / tick2/voltage_applied_v: actual=1.08000 expected=1.08000\n[PASS] positive first tick / tick2/speed_limited: actual=false expected=false\n[PASS] positive first tick / tick2/voltage_limited: actual=false expected=false\n[PASS] positive speed limited / init: actual=true expected=true\n[PASS] positive speed limited / update_1: actual=true expected=true\n[PASS] positive speed limited / position_error_rad: actual=2.00000 expected=2.00000\n[PASS] positive speed limited / speed_requested_rad_s: actual=1.00000 expected=1.00000\n[PASS] positive speed limited / speed_reference_rad_s: actual=0.80000 expected=0.80000\n[PASS] positive speed limited / speed_error_rad_s: actual=0.80000 expected=0.80000\n[PASS] positive speed limited / p_voltage_v: actual=1.60000 expected=1.60000\n[PASS] positive speed limited / i_voltage_v: actual=0.06400 expected=0.06400\n[PASS] positive speed limited / voltage_requested_v: actual=1.66400 expected=1.66400\n[PASS] positive speed limited / voltage_applied_v: actual=1.66400 expected=1.66400\n[PASS] positive speed limited / speed_limited: actual=true expected=true\n[PASS] positive speed limited / voltage_limited: actual=false expected=false\n[PASS] positive speed limited / update_2: actual=true expected=true\n[PASS] positive speed limited / tick2/position_error_rad: actual=2.00000 expected=2.00000\n[PASS] positive speed limited / tick2/speed_requested_rad_s: actual=1.00000 expected=1.00000\n[PASS] positive speed limited / tick2/speed_reference_rad_s: actual=0.80000 expected=0.80000\n[PASS] positive speed limited / tick2/speed_error_rad_s: actual=0.80000 expected=0.80000\n[PASS] positive speed limited / tick2/p_voltage_v: actual=1.60000 expected=1.60000\n[PASS] positive speed limited / tick2/i_voltage_v: actual=0.12800 expected=0.12800\n[PASS] positive speed limited / tick2/voltage_requested_v: actual=1.72800 expected=1.72800\n[PASS] positive speed limited / tick2/voltage_applied_v: actual=1.72800 expected=1.72800\n[PASS] positive speed limited / tick2/speed_limited: actual=true expected=true\n[PASS] positive speed limited / tick2/voltage_limited: actual=false expected=false\n[PASS] positive speed and voltage limited / init: actual=true expected=true\n[PASS] positive speed and voltage limited / update_1: actual=true expected=true\n[PASS] positive speed and voltage limited / position_error_rad: actual=2.00000 expected=2.00000\n[PASS] positive speed and voltage limited / speed_requested_rad_s: actual=1.00000 expected=1.00000\n[PASS] positive speed and voltage limited / speed_reference_rad_s: actual=0.80000 expected=0.80000\n[PASS] positive speed and voltage limited / speed_error_rad_s: actual=0.80000 expected=0.80000\n[PASS] positive speed and voltage limited / p_voltage_v: actual=1.60000 expected=1.60000\n[PASS] positive speed and voltage limited / i_voltage_v: actual=0.00000 expected=0.00000\n[PASS] positive speed and voltage limited / voltage_requested_v: actual=1.60000 expected=1.60000\n[PASS] positive speed and voltage limited / voltage_applied_v: actual=1.00000 expected=1.00000\n[PASS] positive speed and voltage limited / speed_limited: actual=true expected=true\n[PASS] positive speed and voltage limited / voltage_limited: actual=true expected=true\n[PASS] positive speed and voltage limited / update_2: actual=true expected=true\n[PASS] positive speed and voltage limited / tick2/position_error_rad: actual=2.00000 expected=2.00000\n[PASS] positive speed and voltage limited / tick2/speed_requested_rad_s: actual=1.00000 expected=1.00000\n[PASS] positive speed and voltage limited / tick2/speed_reference_rad_s: actual=0.80000 expected=0.80000\n[PASS] positive speed and voltage limited / tick2/speed_error_rad_s: actual=0.80000 expected=0.80000\n[PASS] positive speed and voltage limited / tick2/p_voltage_v: actual=1.60000 expected=1.60000\n[PASS] positive speed and voltage limited / tick2/i_voltage_v: actual=0.00000 expected=0.00000\n[PASS] positive speed and voltage limited / tick2/voltage_requested_v: actual=1.60000 expected=1.60000\n[PASS] positive speed and voltage limited / tick2/voltage_applied_v: actual=1.00000 expected=1.00000\n[PASS] positive speed and voltage limited / tick2/speed_limited: actual=true expected=true\n[PASS] positive speed and voltage limited / tick2/voltage_limited: actual=true expected=true\nFailed checks: 0",
+        "exit_code": 0,
+        "pass": 70
+      },
+      {
+        "target": "motion_app_demo",
+        "output": "[PASS] init returns true\n[PASS] init copies controller config\n[PASS] init state stopped\n[PASS] init no fault\n[PASS] init target zero\n[PASS] init voltage zero\n[PASS] init integral zero\n[PASS] invalid config rejected\n[PASS] invalid init preserves whole app\n[PASS] null app rejected\n[PASS] null config rejected\n[PASS] both init pointers null rejected\n[PASS] null config preserves whole app\n[PASS] running stop becomes stopped\n[PASS] running stop keeps no fault\n[PASS] running stop voltage zero\n[PASS] running stop integral zero\n[PASS] running stop retains target\n[PASS] running stop retains config\n[PASS] repeated normal stop unchanged\n[PASS] fault stop retains fault state\n[PASS] fault stop retains reason\n[PASS] fault stop voltage zero\n[PASS] fault stop integral zero\n[PASS] fault stop retains target\n[PASS] repeated fault stop unchanged\n[PASS] null stop returns safely\n[PASS] null step rejected\n[PASS] null target rejected\n[PASS] null start rejected\n[PASS] NaN target rejected unchanged\n[PASS] Inf target rejected unchanged\n[PASS] unhealthy start rejected unchanged\n[PASS] NaN position start rejected unchanged\n[PASS] Inf speed start rejected unchanged\n[PASS] set target accepted\n[PASS] start accepted with zero output and integral\n[PASS] first tick I=0.04 V=1.04\n[PASS] second tick I=0.08 V=1.08\n[PASS] duplicate start rejected unchanged\n[PASS] online target update retains integral and voltage\n[PASS] stopped step zero and target retained\n[PASS] negative target produces negative output\n[PASS] stopped step ignores communication and feedback\n\nCASE communication timeout; before V=1.08000 I=0.08000\nAfter fault tick: state=2 fault=1 V=0.00000 I=0.00000\n[PASS] fault tick returns false\n[PASS] fault state and reason recorded\n[PASS] fault tick voltage immediately zero\n[PASS] fault tick integral immediately zero\n[PASS] fault start rejected unchanged\n[PASS] fault target rejected unchanged\n[PASS] next healthy tick keeps original fault and zeros\n\nCASE NaN position feedback; before V=1.08000 I=0.08000\nAfter fault tick: state=2 fault=2 V=0.00000 I=0.00000\n[PASS] fault tick returns false\n[PASS] fault state and reason recorded\n[PASS] fault tick voltage immediately zero\n[PASS] fault tick integral immediately zero\n[PASS] fault start rejected unchanged\n[PASS] fault target rejected unchanged\n[PASS] next healthy tick keeps original fault and zeros\n\nCASE Inf speed feedback; before V=1.08000 I=0.08000\nAfter fault tick: state=2 fault=2 V=0.00000 I=0.00000\n[PASS] fault tick returns false\n[PASS] fault state and reason recorded\n[PASS] fault tick voltage immediately zero\n[PASS] fault tick integral immediately zero\n[PASS] fault start rejected unchanged\n[PASS] fault target rejected unchanged\n[PASS] next healthy tick keeps original fault and zeros\n\nCASE finite inputs overflow control calculation; before V=1.08000 I=0.08000\nAfter fault tick: state=2 fault=3 V=0.00000 I=0.00000\n[PASS] fault tick returns false\n[PASS] fault state and reason recorded\n[PASS] fault tick voltage immediately zero\n[PASS] fault tick integral immediately zero\n[PASS] fault start rejected unchanged\n[PASS] fault target rejected unchanged\n[PASS] next healthy tick keeps original fault and zeros\n[PASS] clear null app rejected\n[PASS] clear while stopped rejected unchanged\n[PASS] clear while running rejected unchanged\n[PASS] fault state without reason rejected unchanged\n[PASS] clear bad communication\n[PASS] clear NaN position\n[PASS] clear Inf position\n[PASS] clear NaN speed\n[PASS] clear Inf speed\n[PASS] clear NaN stored target\n[PASS] clear Inf stored target\n[PASS] clear zero configured period\n[PASS] clear NaN configured gain\n[PASS] clear persistent finite-input overflow\n\nRECOVER communication\n[PASS] healthy clear accepted\n[PASS] clear returns stopped with no reason\n[PASS] clear leaves real integral and voltage zero\n[PASS] clear retains target and configuration\n[PASS] healthy step after clear does not auto-start\n[PASS] repeated clear rejected unchanged\n[PASS] explicit restart first tick excludes probe integral\n\nRECOVER feedback\n[PASS] healthy clear accepted\n[PASS] clear returns stopped with no reason\n[PASS] clear leaves real integral and voltage zero\n[PASS] clear retains target and configuration\n[PASS] healthy step after clear does not auto-start\n[PASS] repeated clear rejected unchanged\n[PASS] explicit restart first tick excludes probe integral\n\nRECOVER control overflow\n[PASS] healthy clear accepted\n[PASS] clear returns stopped with no reason\n[PASS] clear leaves real integral and voltage zero\n[PASS] clear retains target and configuration\n[PASS] healthy step after clear does not auto-start\n[PASS] repeated clear rejected unchanged\n[PASS] explicit restart first tick excludes probe integral\n[PASS] clear preserves other running instance\nChecks: 108, failed: 0",
+        "exit_code": 0,
+        "pass": 108
+      }
+    ],
+    "build_output": "[1/22] Building C object CMakeFiles/motion_app_host.dir/src/motion_app.c.obj\n[2/22] Building C object CMakeFiles/speed_p_controller.dir/src/position_controller.c.obj\n[3/22] Building C object CMakeFiles/speed_p_controller.dir/src/speed_controller.c.obj\n[4/22] Building C object CMakeFiles/speed_p_demo.dir/tests/speed_p_demo.c.obj\n[5/22] Building C object CMakeFiles/voltage_limit_demo.dir/tests/voltage_limit_demo.c.obj\n[6/22] Building C object CMakeFiles/position_p_demo.dir/tests/position_p_demo.c.obj\n[7/22] Building C object CMakeFiles/speed_pi_demo.dir/tests/speed_pi_demo.c.obj\n[8/22] Building C object CMakeFiles/motion_app_demo.dir/src/motion_app.c.obj\n[9/22] Building C object CMakeFiles/speed_i_demo.dir/tests/speed_i_demo.c.obj\n[10/22] Building C object CMakeFiles/speed_pi_aw_demo.dir/tests/speed_pi_aw_demo.c.obj\n[11/22] Building C object CMakeFiles/position_controller_demo.dir/tests/position_controller_demo.c.obj\n[12/22] Building C object CMakeFiles/motion_app_demo.dir/tests/motion_app_demo.c.obj\n[13/22] Linking C shared library speed_p_controller.dll\n[14/22] Linking C shared library motion_app_host.dll\n[15/22] Linking C executable speed_p_demo.exe\n[16/22] Linking C executable voltage_limit_demo.exe\n[17/22] Linking C executable speed_i_demo.exe\n[18/22] Linking C executable speed_pi_demo.exe\n[19/22] Linking C executable speed_pi_aw_demo.exe\n[20/22] Linking C executable position_p_demo.exe\n[21/22] Linking C executable position_controller_demo.exe\n[22/22] Linking C executable motion_app_demo.exe",
+    "configure_output": "-- The C compiler identification is GNU 15.2.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: D:/develop/CLion 2026.2.3.1/bin/mingw/bin/gcc.exe - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Configuring done (2.8s)\n-- Generating done (0.1s)\n-- Build files have been written to: C:/Users/29843/AppData/Local/Temp/codex-motion-demo-ea1030f4616a4d5e8be47b510d1c3838/repo/build",
+    "warnings": 0,
+    "pass": 222.0
+  },
+  "python_regression": [
+    {
+      "target": "check_motion_app_demo",
+      "exit_code": 0,
+      "output": "ninja: no work to do.\ntest_checker_rejects_model_reset_by_stop_command (__main__.MotionAppDemoTests.test_checker_rejects_model_reset_by_stop_command) ... ok\ntest_checker_rejects_update_between_control_ticks (__main__.MotionAppDemoTests.test_checker_rejects_update_between_control_ticks) ... ok\ntest_checker_rejects_voltage_during_stop (__main__.MotionAppDemoTests.test_checker_rejects_voltage_during_stop) ... ok\ntest_fresh_runs_repeat_without_old_integral (__main__.MotionAppDemoTests.test_fresh_runs_repeat_without_old_integral) ... ok\ntest_full_start_stop_restart_scenario (__main__.MotionAppDemoTests.test_full_start_stop_restart_scenario) ... ok\ntest_native_binding_and_first_control_tick (__main__.MotionAppDemoTests.test_native_binding_and_first_control_tick) ... ok\ntest_one_control_call_per_tick_and_sample_hold (__main__.MotionAppDemoTests.test_one_control_call_per_tick_and_sample_hold) ... ok\ntest_rejected_start_is_not_reported_as_success (__main__.MotionAppDemoTests.test_rejected_start_is_not_reported_as_success) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 1.186s\n\nOK",
+      "test_count": 8
+    },
+    {
+      "target": "check_model",
+      "exit_code": 0,
+      "output": "test_full_transient_matches_analytical_solution (__main__.ModelChecks.test_full_transient_matches_analytical_solution) ... ok\ntest_load_changes_steady_speed_and_torque_balance (__main__.ModelChecks.test_load_changes_steady_speed_and_torque_balance) ... ok\ntest_negative_voltage_reverses_all_states (__main__.ModelChecks.test_negative_voltage_reverses_all_states) ... ok\ntest_rejects_invalid_parameters_and_inputs (__main__.ModelChecks.test_rejects_invalid_parameters_and_inputs) ... ok\ntest_smaller_step_reduces_numerical_error (__main__.ModelChecks.test_smaller_step_reduces_numerical_error) ... ok\ntest_zero_input_stays_at_rest (__main__.ModelChecks.test_zero_input_stays_at_rest) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.339s\n\nOK\nMaximum transient absolute error (A, rad/s, rad): 2.935e-11",
+      "test_count": 6
+    },
+    {
+      "target": "check_closed_loop_position",
+      "exit_code": 0,
+      "output": "ninja: no work to do.\ntest_checker_detects_corrupt_voltage_and_snapshot (__main__.PositionChecks.test_checker_detects_corrupt_voltage_and_snapshot) ... ok\ntest_control_call_count_time_grid_and_sample_hold (__main__.PositionChecks.test_control_call_count_time_grid_and_sample_hold) ... ok\ntest_false_c_return_is_not_reported_as_success (__main__.PositionChecks.test_false_c_return_is_not_reported_as_success) ... ok\ntest_fresh_state_makes_repeated_runs_identical (__main__.PositionChecks.test_fresh_state_makes_repeated_runs_identical) ... ok\ntest_invalid_profiles_and_configuration_rejected_before_c_call (__main__.PositionChecks.test_invalid_profiles_and_configuration_rejected_before_c_call) ... ok\ntest_native_abi_two_ticks_reset_snapshot_and_instances (__main__.PositionChecks.test_native_abi_two_ticks_reset_snapshot_and_instances) ... ok\ntest_native_init_accepts_valid_boundaries_copies_config_and_clears_integral (__main__.PositionChecks.test_native_init_accepts_valid_boundaries_copies_config_and_clears_integral) ... ok\ntest_native_init_rejects_nonfinite_and_bad_ranges_preserving_state (__main__.PositionChecks.test_native_init_rejects_nonfinite_and_bad_ranges_preserving_state) ... ok\ntest_native_init_rejects_null_pointers_preserving_state (__main__.PositionChecks.test_native_init_rejects_null_pointers_preserving_state) ... ok\ntest_native_update_accepts_zero_and_negative_inputs (__main__.PositionChecks.test_native_update_accepts_zero_and_negative_inputs) ... ok\ntest_native_update_recovers_after_rejected_tick_without_losing_integral (__main__.PositionChecks.test_native_update_recovers_after_rejected_tick_without_losing_integral) ... ok\ntest_native_update_rejects_nonfinite_inputs_and_integral_without_mutation (__main__.PositionChecks.test_native_update_rejects_nonfinite_inputs_and_integral_without_mutation) ... ok\ntest_native_update_rejects_null_pointers_without_mutation (__main__.PositionChecks.test_native_update_rejects_null_pointers_without_mutation) ... ok\ntest_native_update_rejects_overflow_from_finite_values_without_mutation (__main__.PositionChecks.test_native_update_rejects_overflow_from_finite_values_without_mutation) ... ok\ntest_settling_requires_both_bands_and_final_one_second (__main__.PositionChecks.test_settling_requires_both_bands_and_final_one_second) ... ok\ntest_six_dynamic_scenarios (__main__.PositionChecks.test_six_dynamic_scenarios) ... ok\ntest_zero_capability_stays_at_rest_without_claiming_target_reached (__main__.PositionChecks.test_zero_capability_stays_at_rest_without_claiming_target_reached) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 5.706s\n\nOK",
+      "test_count": 17
+    }
+  ],
+  "model_run": {
+    "schema_version": 1,
+    "kind": "teaching_model_only",
+    "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+    "created_at_utc": "2026-11-20T12:36:47.117404+00:00",
+    "model": {
+      "resistance_ohm": 2.0,
+      "inductance_h": 0.5,
+      "torque_constant_nm_per_a": 0.1,
+      "back_emf_v_per_rad_s": 0.1,
+      "inertia_kg_m2": 0.02,
+      "damping_nm_per_rad_s": 0.2
+    },
+    "model_step_s": 0.001,
+    "control_period_s": 0.01,
+    "duration_s": 15.0,
+    "source_sha256": {
+      "CMakeLists.txt": "5911751fc61bee51596d7443fe6ddce4a7a85a26d087817c41ca433f45fbd3cb",
+      "src/motion_app.c": "d20ff9ff1afc5ee323a8e7c2ddd0d326c49b46064db589f43be2cb461c48fdfa",
+      "src/motion_app.h": "fa73104900ef701165d784975a7da638c18afd43487576984e759b46c7ce804c",
+      "src/position_controller.c": "fd799b37f037b353db99377181b1eb6ae783cb22f3131a8f9e528d4c511cb68f",
+      "src/position_controller.h": "16ead336b7122a59caac9d67befea57cdb3fd42b2982dcc7c64865c6efe19734",
+      "src/speed_controller.c": "aeb6b08558519b601d3010286f3bcddde4e696c8511dd762d72fbef22db56084",
+      "src/speed_controller.h": "e7d13360a506b0db7ba0a6c2d92f9e44e3c1379e0778120f55735185e808beed",
+      "tests/motion_app_demo.c": "d3103390cce3526b05adaad7e5360417f3ac36aaf2e69a51dc500d55420d9dfb",
+      "tests/position_controller_demo.c": "76fe924b9e04cd4e4d288deb47be3d49a91380783154c9b1e0413cae03d8fcb2",
+      "tests/position_p_demo.c": "7cd6447c27b0da7a1f7f9549bdf6d082cf3ad9adf5016f69121fb37e30bb8ae9",
+      "tests/speed_i_demo.c": "a9b532fdcaa42ba334e629c86a3bddf1ccc24a0e2cf15968d6d0ded6aaa9c70d",
+      "tests/speed_p_demo.c": "03a80881ca2440462c405275b3854f25e9b15bb510e4f6540205c4979c2fc9a2",
+      "tests/speed_pi_aw_demo.c": "692d7ddbb22cd774d43af2e5a19b6aa7aa259bbc14a0c2af08fe94a22d1fd34c",
+      "tests/speed_pi_demo.c": "718cf6a33962b9419c799f511d1785f17dd6a6cebba340c9c9a7e895711da24a",
+      "tests/voltage_limit_demo.c": "7358aa69f7e737546380f39e127320ce8639cf0434cd66f58acd60615ec06a19",
+      "sim/closed_loop_position.py": "9b2c307882adb2f80b0e9ebbd6dfb395e79a85382fa0967900b5455fbbbd2a26",
+      "sim/check_closed_loop_position.py": "621c7a20aaca5189e95750871ee08890e95ed34867addd3e8e6769905bb4ddc7",
+      "sim/closed_loop_p.py": "815b9e1cb19eba4d5ac613af196b400337e85cb24943068b38f9025aba7ccbf6",
+      "sim/closed_loop_pi.py": "81f8f7c6c2b92186cec6f3151742aff2b8997402765dea7cbb2d895d5708d19d",
+      "sim/motor_model.py": "78c92662ea3d1d01eab1cccf1cd1e69148f5d7df54942a0fc3c45146c6c9a098",
+      "sim/motion_app_demo.py": "0701ac65e426b460aabe074b1d194443d63443babfb4c75e6a4e6b7d2984e75f",
+      "sim/check_motion_app_demo.py": "33b567600b3f5f4e210255c709414101e6fb3cf6d0ab02ab644c25f35168d5a4"
+    },
+    "config": {
+      "kp_position_per_s": 0.5,
+      "kp_speed": 2.0,
+      "ki_speed": 8.0,
+      "speeed_limit_rad_s": 0.800000011920929,
+      "voltage_limit_v": 6.0,
+      "dt_s": 0.009999999776482582
+    },
+    "events": [
+      {
+        "time_s": 0.5,
+        "command": "set_target",
+        "value": 1.0,
+        "accepted": true,
+        "app_before": {
+          "state": 0,
+          "fault": 0,
+          "target_position_rad": 0.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_after": {
+          "state": 0,
+          "fault": 0,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "model_before": {
+          "current_a": 0.0,
+          "speed_rad_s": 0.0,
+          "position_rad": 0.0
+        },
+        "model_after": {
+          "current_a": 0.0,
+          "speed_rad_s": 0.0,
+          "position_rad": 0.0
+        }
+      },
+      {
+        "time_s": 0.5,
+        "command": "start",
+        "value": null,
+        "accepted": true,
+        "app_before": {
+          "state": 0,
+          "fault": 0,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_after": {
+          "state": 1,
+          "fault": 0,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "model_before": {
+          "current_a": 0.0,
+          "speed_rad_s": 0.0,
+          "position_rad": 0.0
+        },
+        "model_after": {
+          "current_a": 0.0,
+          "speed_rad_s": 0.0,
+          "position_rad": 0.0
+        }
+      },
+      {
+        "time_s": 1.0,
+        "command": "stop",
+        "value": null,
+        "accepted": true,
+        "app_before": {
+          "state": 1,
+          "fault": 0,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 1.7275692224502563,
+          "integral_v": 1.3889484405517578
+        },
+        "app_after": {
+          "state": 0,
+          "fault": 0,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "model_before": {
+          "current_a": 0.690921596509898,
+          "speed_rad_s": 0.30050436267441144,
+          "position_rad": 0.07247807089194916
+        },
+        "model_after": {
+          "current_a": 0.690921596509898,
+          "speed_rad_s": 0.30050436267441144,
+          "position_rad": 0.07247807089194916
+        }
+      },
+      {
+        "time_s": 2.0,
+        "command": "start",
+        "value": null,
+        "accepted": true,
+        "app_before": {
+          "state": 0,
+          "fault": 0,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_after": {
+          "state": 1,
+          "fault": 0,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "model_before": {
+          "current_a": 0.010818354807841825,
+          "speed_rad_s": 0.009264931677954055,
+          "position_rad": 0.18383109363575623
+        },
+        "model_after": {
+          "current_a": 0.010818354807841825,
+          "speed_rad_s": 0.009264931677954055,
+          "position_rad": 0.18383109363575623
+        }
+      }
+    ],
+    "metrics": {
+      "sample_count": 15001,
+      "control_updates": 1501,
+      "speed_at_stop_rad_s": 0.30050436267441144,
+      "position_at_stop_rad": 0.07247807089194916,
+      "stopped_displacement_rad": 0.11135302274380707,
+      "final_position_error_rad": 4.7559097049787447e-05,
+      "final_speed_rad_s": 3.890725565363109e-05,
+      "max_abs_voltage_v": 1.7275692224502563
+    },
+    "passed": true
+  },
+  "core_source_unchanged": true,
+  "run_output_relative": "output/motion_app_demo/20261120_start_stop_restart_ea1030f4",
+  "source_sha256": {
+    "CMakeLists.txt": "5911751fc61bee51596d7443fe6ddce4a7a85a26d087817c41ca433f45fbd3cb",
+    "src/motion_app.c": "d20ff9ff1afc5ee323a8e7c2ddd0d326c49b46064db589f43be2cb461c48fdfa",
+    "src/motion_app.h": "fa73104900ef701165d784975a7da638c18afd43487576984e759b46c7ce804c",
+    "src/position_controller.c": "fd799b37f037b353db99377181b1eb6ae783cb22f3131a8f9e528d4c511cb68f",
+    "src/position_controller.h": "16ead336b7122a59caac9d67befea57cdb3fd42b2982dcc7c64865c6efe19734",
+    "src/speed_controller.c": "aeb6b08558519b601d3010286f3bcddde4e696c8511dd762d72fbef22db56084",
+    "src/speed_controller.h": "e7d13360a506b0db7ba0a6c2d92f9e44e3c1379e0778120f55735185e808beed",
+    "tests/motion_app_demo.c": "d3103390cce3526b05adaad7e5360417f3ac36aaf2e69a51dc500d55420d9dfb",
+    "tests/position_controller_demo.c": "76fe924b9e04cd4e4d288deb47be3d49a91380783154c9b1e0413cae03d8fcb2",
+    "tests/position_p_demo.c": "7cd6447c27b0da7a1f7f9549bdf6d082cf3ad9adf5016f69121fb37e30bb8ae9",
+    "tests/speed_i_demo.c": "a9b532fdcaa42ba334e629c86a3bddf1ccc24a0e2cf15968d6d0ded6aaa9c70d",
+    "tests/speed_p_demo.c": "03a80881ca2440462c405275b3854f25e9b15bb510e4f6540205c4979c2fc9a2",
+    "tests/speed_pi_aw_demo.c": "692d7ddbb22cd774d43af2e5a19b6aa7aa259bbc14a0c2af08fe94a22d1fd34c",
+    "tests/speed_pi_demo.c": "718cf6a33962b9419c799f511d1785f17dd6a6cebba340c9c9a7e895711da24a",
+    "tests/voltage_limit_demo.c": "7358aa69f7e737546380f39e127320ce8639cf0434cd66f58acd60615ec06a19",
+    "sim/closed_loop_position.py": "9b2c307882adb2f80b0e9ebbd6dfb395e79a85382fa0967900b5455fbbbd2a26",
+    "sim/check_closed_loop_position.py": "621c7a20aaca5189e95750871ee08890e95ed34867addd3e8e6769905bb4ddc7",
+    "sim/closed_loop_p.py": "815b9e1cb19eba4d5ac613af196b400337e85cb24943068b38f9025aba7ccbf6",
+    "sim/closed_loop_pi.py": "81f8f7c6c2b92186cec6f3151742aff2b8997402765dea7cbb2d895d5708d19d",
+    "sim/motor_model.py": "78c92662ea3d1d01eab1cccf1cd1e69148f5d7df54942a0fc3c45146c6c9a098",
+    "sim/motion_app_demo.py": "0701ac65e426b460aabe074b1d194443d63443babfb4c75e6a4e6b7d2984e75f",
+    "sim/check_motion_app_demo.py": "33b567600b3f5f4e210255c709414101e6fb3cf6d0ab02ab644c25f35168d5a4"
+  }
+}

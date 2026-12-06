@@ -1,0 +1,379 @@
+{
+  "schema_version": 1,
+  "kind": "teaching_model_only",
+  "created_at_utc": "2026-11-19T04:20:37.671289+00:00",
+  "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+  "model": {
+    "resistance_ohm": 2.0,
+    "inductance_h": 0.5,
+    "torque_constant_nm_per_a": 0.1,
+    "back_emf_v_per_rad_s": 0.1,
+    "inertia_kg_m2": 0.02,
+    "damping_nm_per_rad_s": 0.2
+  },
+  "model_step_s": 0.001,
+  "source_sha256": {
+    "CMakeLists.txt": "53b66cbff9f7552f39e95b8f81a0f724b0efc4273941c526fff0f729f9937778",
+    "src/main.c": "32a71e8d661a69b45b56fe752f86438d0520de6725d5f5122adeadc84fcf40ab",
+    "src/position_controller.c": "8700af962f4b06c2dff9a74e8cfd61f33f9d16cc522df5d7ebf440c6705450f2",
+    "src/position_controller.h": "e0512e5d34c8abb246ec57604432b6dda994fd1b037423748a7673ae6c7891dd",
+    "src/position_controller_demo.c": "5b0f3e0d9f4a67e5baaa96f45c3097407382184d9dfb04db0ad641303abb2f52",
+    "src/position_p.c": "dd319a1c01fdc806bc5feb945629ab3e215ac9dd7d06833c62cb25f4fa777720",
+    "src/position_p.h": "6c8fece01e825f970a8f756e258e64611d8b9993519d89f0e836b3dc53fe3139",
+    "src/position_p_demo.c": "a228dc625684ed82140ba5b9e5401b4d932df4ed9fa31ca7a19287237bbccc1c",
+    "src/speed_i.c": "00f0fa71e0eb8d89462a4aca86834d1c1bbe5c3272be8eabe8bb20d5fb8af4c4",
+    "src/speed_i.h": "7f725bc2f6e1c8835f5fabb4994a40afc245c5cbd29e8f950c6c46964df17359",
+    "src/speed_i_demo.c": "5c148ef383d44bce8054559f38adf5791897e51d888a3fd0837375cc8fd128c6",
+    "src/speed_limit.c": "b7409e617792a7683e3c5e7ea74bdaba666232e71f4fd3e97392552deabb0722",
+    "src/speed_limit.h": "7b8d4ce4e40678d9a85ea6587a3c506d33c4f1901d4df57ee70a8acc3192140b",
+    "src/speed_p.c": "b90c1ffd148b2d24f409eb3867c718341aed48193e0ecc3b5ff4c7d95d0a6125",
+    "src/speed_p.h": "abf46e1c7c9acba29a5afc4ffedefcf525767a37cef395c72b15cfaaec98f2ac",
+    "src/speed_pi.c": "281d57c9ba655e1bba7e02a451994278076a56d61bbffe61a2f75accc77953f3",
+    "src/speed_pi.h": "0a967567888d65895943fdfac27c839e1b284e916516ae95e3aee530e136d538",
+    "src/speed_pi_aw.c": "bf68234d4fbf98864d8e65a0a07603a7193d57a9286b7f79980078557b01f04a",
+    "src/speed_pi_aw.h": "8724c56303eb1af00205fbbff75e873262ad15b1664e43997547d8b8372c3b44",
+    "src/speed_pi_aw_demo.c": "9bae64ed0cea3c228edeb6a55a789c8915047c1b9db304e08ac5d50deeb8e013",
+    "src/speed_pi_demo.c": "f0f4b468088d1418a37c330cd0cf7b53833480164e49190a6c1e474ea774cb7e",
+    "src/voltage_limit.c": "43d168c5d459df283637a54d8a8263a4bd732d3ef046d5fd2eb0910f4c7ae1b6",
+    "src/voltage_limit.h": "ee98e0bdb3a28c14c5665ced0a683c495837ea8add2a7347037a6dec830df2a4",
+    "src/voltage_limit_demo.c": "9b0be047535cadc0e082aa8865e594aad03a52e9e3df58759eee1836e67c7936",
+    "sim/closed_loop_position.py": "c5c4318ffbbd3b8c14a364c6119ce99c29c064f8a5bc0becd313e0a0f3b876af",
+    "sim/check_closed_loop_position.py": "06b6cafcc73b1495f03e01de9117ce3b795a34ae05fedc0323c18eb1ddc7cffa",
+    "sim/closed_loop_p.py": "32097f02d0765103691716fa39c4d1fdcf110756404796f3222338df5bbbc2fa",
+    "sim/closed_loop_pi.py": "81f8f7c6c2b92186cec6f3151742aff2b8997402765dea7cbb2d895d5708d19d",
+    "sim/motor_model.py": "78c92662ea3d1d01eab1cccf1cd1e69148f5d7df54942a0fc3c45146c6c9a098"
+  },
+  "cases": [
+    {
+      "scenario": {
+        "name": "positive_step",
+        "duration_s": 15.0,
+        "targets": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            1.0
+          ]
+        ],
+        "voltage_limit_v": 6.0,
+        "loads": [
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "config": {
+        "kp_position_per_s": 0.5,
+        "kp_speed": 2.0,
+        "ki_speed": 8.0,
+        "speeed_limit_rad_s": 0.800000011920929,
+        "voltage_limit_v": 6.0,
+        "dt_s": 0.009999999776482582
+      },
+      "metrics": {
+        "sample_count": 15001,
+        "control_updates": 1501,
+        "max_abs_applied_voltage_v": 1.7298896312713623,
+        "voltage_limited_ticks": 0,
+        "speed_limited_ticks": 0,
+        "segments": [
+          {
+            "event_time_s": 0.5,
+            "settling_delay_s": 6.7010000000000005,
+            "final_position_error_rad": 1.7040649474164837e-05,
+            "peak_abs_speed_rad_s": 0.39460120838660867,
+            "peak_above_target_rad": 0.0,
+            "peak_below_target_rad": 1.0
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "scenario": {
+        "name": "negative_step",
+        "duration_s": 15.0,
+        "targets": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            -1.0
+          ]
+        ],
+        "voltage_limit_v": 6.0,
+        "loads": [
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "config": {
+        "kp_position_per_s": 0.5,
+        "kp_speed": 2.0,
+        "ki_speed": 8.0,
+        "speeed_limit_rad_s": 0.800000011920929,
+        "voltage_limit_v": 6.0,
+        "dt_s": 0.009999999776482582
+      },
+      "metrics": {
+        "sample_count": 15001,
+        "control_updates": 1501,
+        "max_abs_applied_voltage_v": 1.7298896312713623,
+        "voltage_limited_ticks": 0,
+        "speed_limited_ticks": 0,
+        "segments": [
+          {
+            "event_time_s": 0.5,
+            "settling_delay_s": 6.7010000000000005,
+            "final_position_error_rad": -1.7040649474164837e-05,
+            "peak_abs_speed_rad_s": 0.39460120838660867,
+            "peak_above_target_rad": 1.0,
+            "peak_below_target_rad": 0.0
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "scenario": {
+        "name": "target_reverse",
+        "duration_s": 30.0,
+        "targets": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            10.0,
+            -1.0
+          ]
+        ],
+        "voltage_limit_v": 6.0,
+        "loads": [
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "config": {
+        "kp_position_per_s": 0.5,
+        "kp_speed": 2.0,
+        "ki_speed": 8.0,
+        "speeed_limit_rad_s": 0.800000011920929,
+        "voltage_limit_v": 6.0,
+        "dt_s": 0.009999999776482582
+      },
+      "metrics": {
+        "sample_count": 30001,
+        "control_updates": 3001,
+        "max_abs_applied_voltage_v": 3.1616945266723633,
+        "voltage_limited_ticks": 0,
+        "speed_limited_ticks": 96,
+        "segments": [
+          {
+            "event_time_s": 0.5,
+            "settling_delay_s": 6.7010000000000005,
+            "final_position_error_rad": 0.0010186984619106054,
+            "peak_abs_speed_rad_s": 0.39460120838660867,
+            "peak_above_target_rad": 0.0,
+            "peak_below_target_rad": 1.0
+          },
+          {
+            "event_time_s": 10.0,
+            "settling_delay_s": 7.711000000000002,
+            "final_position_error_rad": -4.3144639672032525e-07,
+            "peak_abs_speed_rad_s": 0.7383905385581042,
+            "peak_above_target_rad": 1.9989877403764083,
+            "peak_below_target_rad": 0.0
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "scenario": {
+        "name": "voltage_6v",
+        "duration_s": 30.0,
+        "targets": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            3.0
+          ]
+        ],
+        "voltage_limit_v": 6.0,
+        "loads": [
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "config": {
+        "kp_position_per_s": 0.5,
+        "kp_speed": 2.0,
+        "ki_speed": 8.0,
+        "speeed_limit_rad_s": 0.800000011920929,
+        "voltage_limit_v": 6.0,
+        "dt_s": 0.009999999776482582
+      },
+      "metrics": {
+        "sample_count": 30001,
+        "control_updates": 3001,
+        "max_abs_applied_voltage_v": 3.274531841278076,
+        "voltage_limited_ticks": 0,
+        "speed_limited_ticks": 226,
+        "segments": [
+          {
+            "event_time_s": 0.5,
+            "settling_delay_s": 8.94,
+            "final_position_error_rad": 5.4559229134554244e-08,
+            "peak_abs_speed_rad_s": 0.796235412706032,
+            "peak_above_target_rad": 0.0,
+            "peak_below_target_rad": 3.0
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "scenario": {
+        "name": "voltage_1v",
+        "duration_s": 30.0,
+        "targets": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            3.0
+          ]
+        ],
+        "voltage_limit_v": 1.0,
+        "loads": [
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "config": {
+        "kp_position_per_s": 0.5,
+        "kp_speed": 2.0,
+        "ki_speed": 8.0,
+        "speeed_limit_rad_s": 0.800000011920929,
+        "voltage_limit_v": 1.0,
+        "dt_s": 0.009999999776482582
+      },
+      "metrics": {
+        "sample_count": 30001,
+        "control_updates": 3001,
+        "max_abs_applied_voltage_v": 1.0,
+        "voltage_limited_ticks": 655,
+        "speed_limited_ticks": 609,
+        "segments": [
+          {
+            "event_time_s": 0.5,
+            "settling_delay_s": 15.937000000000001,
+            "final_position_error_rad": 1.5550326226687616e-07,
+            "peak_abs_speed_rad_s": 0.24390243902381414,
+            "peak_above_target_rad": 0.0,
+            "peak_below_target_rad": 3.0
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "scenario": {
+        "name": "load_recovery",
+        "duration_s": 30.0,
+        "targets": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            1.0
+          ]
+        ],
+        "voltage_limit_v": 6.0,
+        "loads": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            12.0,
+            0.01
+          ],
+          [
+            18.0,
+            0.0
+          ]
+        ]
+      },
+      "config": {
+        "kp_position_per_s": 0.5,
+        "kp_speed": 2.0,
+        "ki_speed": 8.0,
+        "speeed_limit_rad_s": 0.800000011920929,
+        "voltage_limit_v": 6.0,
+        "dt_s": 0.009999999776482582
+      },
+      "metrics": {
+        "sample_count": 30001,
+        "control_updates": 3001,
+        "max_abs_applied_voltage_v": 1.7298896312713623,
+        "voltage_limited_ticks": 0,
+        "speed_limited_ticks": 0,
+        "segments": [
+          {
+            "event_time_s": 0.5,
+            "settling_delay_s": 6.7010000000000005,
+            "final_position_error_rad": 0.00019849215677658627,
+            "peak_abs_speed_rad_s": 0.39460120838660867,
+            "peak_above_target_rad": 0.0,
+            "peak_below_target_rad": 1.0
+          },
+          {
+            "event_time_s": 12.0,
+            "settling_delay_s": 2.540000000000001,
+            "final_position_error_rad": 0.0007214743524376344,
+            "peak_abs_speed_rad_s": 0.037768020068947764,
+            "peak_above_target_rad": 0.0,
+            "peak_below_target_rad": 0.019776985298228578
+          },
+          {
+            "event_time_s": 18.0,
+            "settling_delay_s": 2.522000000000002,
+            "final_position_error_rad": -5.3759509421880125e-06,
+            "peak_abs_speed_rad_s": 0.03839578591344417,
+            "peak_above_target_rad": 0.01937150639751062,
+            "peak_below_target_rad": 0.0007208941837880678
+          }
+        ]
+      },
+      "passed": true
+    }
+  ],
+  "passed": true
+}

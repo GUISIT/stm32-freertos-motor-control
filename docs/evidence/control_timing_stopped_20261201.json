@@ -1,0 +1,44 @@
+{
+  "provenance": "User-supplied CLion debugger screenshot, manually transcribed; not a new measurement by assistant",
+  "screenshot_sha256": "e49a21ca26964bf6bd480a1ee85aa41c815f821343caefe40931935002add5c3",
+  "values": {
+    "clock_hz": 72000000,
+    "expected_period_cycles": 720000,
+    "target_samples": 6000,
+    "sample_count": 6000,
+    "period_count": 5999,
+    "running_samples": 0,
+    "stopped_samples": 6000,
+    "fault_samples": 0,
+    "period_min_cycles": 705296,
+    "period_max_cycles": 720000,
+    "execution_min_cycles": 14413,
+    "execution_max_cycles": 14686,
+    "jitter_max_cycles": 14704,
+    "execution_overrun_count": 0,
+    "period_total_cycles": 4319265296,
+    "execution_total_cycles": 88115727,
+    "period_min_us": 9795.77832,
+    "period_max_us": 10000,
+    "period_mean_us": 9999.96582,
+    "execution_min_us": 200.180557,
+    "execution_max_us": 203.972229,
+    "execution_mean_us": 203.971603,
+    "jitter_max_us": 204.222229,
+    "ready": true
+  },
+  "derived": {
+    "period_samples_at_10000_us": 5998,
+    "period_samples_at_minimum": 1,
+    "execution_samples_at_maximum": 5999,
+    "execution_samples_at_minimum": 1,
+    "maximum_execution_fraction_of_10ms": 0.020397222222222223,
+    "exact_period_mean_us": 9999.965957289178
+  },
+  "limitations": [
+    "All 6000 samples STOPPED; no RUNNING control or communication load qualification",
+    "Aggregates do not identify which iteration had the short interval; initial tick alignment is an inference",
+    "Elapsed execution includes interrupts/preemption and excludes measurement bookkeeping; fraction is not system CPU load",
+    "Observed maxima are not guaranteed WCET or a complete deadline analysis"
+  ]
+}

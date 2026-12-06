@@ -1,0 +1,293 @@
+{
+  "verified_at_utc": "2026-11-19T11:47:05.512921+00:00",
+  "project": "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem",
+  "isolated_repo": "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-layout-679b3cde601b430aafba14395c737fa5\\repo",
+  "records": [
+    {
+      "name": "configure",
+      "command": [
+        "D:\\develop\\CLion 2026.2.3.1\\bin\\cmake\\win\\x64\\bin\\cmake.exe",
+        "-S",
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-layout-679b3cde601b430aafba14395c737fa5\\repo",
+        "-B",
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-layout-679b3cde601b430aafba14395c737fa5\\repo\\build",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DCMAKE_C_COMPILER=D:/develop/CLion 2026.2.3.1/bin/mingw/bin/gcc.exe",
+        "-DCMAKE_MAKE_PROGRAM=D:/develop/CLion 2026.2.3.1/bin/ninja/win/x64/ninja.exe"
+      ],
+      "exit_code": 0,
+      "log": "configure.txt"
+    },
+    {
+      "name": "build_all",
+      "command": [
+        "D:\\develop\\CLion 2026.2.3.1\\bin\\cmake\\win\\x64\\bin\\cmake.exe",
+        "--build",
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-layout-679b3cde601b430aafba14395c737fa5\\repo\\build"
+      ],
+      "exit_code": 0,
+      "log": "build_all.txt"
+    },
+    {
+      "name": "speed_p_demo",
+      "command": [
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-layout-679b3cde601b430aafba14395c737fa5\\repo\\build\\speed_p_demo.exe"
+      ],
+      "exit_code": 0,
+      "log": "speed_p_demo.txt",
+      "passed_checks": 3,
+      "stdout_identical_to_baseline": true
+    },
+    {
+      "name": "voltage_limit_demo",
+      "command": [
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-layout-679b3cde601b430aafba14395c737fa5\\repo\\build\\voltage_limit_demo.exe"
+      ],
+      "exit_code": 0,
+      "log": "voltage_limit_demo.txt",
+      "passed_checks": 8,
+      "stdout_identical_to_baseline": true
+    },
+    {
+      "name": "speed_i_demo",
+      "command": [
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-layout-679b3cde601b430aafba14395c737fa5\\repo\\build\\speed_i_demo.exe"
+      ],
+      "exit_code": 0,
+      "log": "speed_i_demo.txt",
+      "passed_checks": 8,
+      "stdout_identical_to_baseline": true
+    },
+    {
+      "name": "speed_pi_demo",
+      "command": [
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-layout-679b3cde601b430aafba14395c737fa5\\repo\\build\\speed_pi_demo.exe"
+      ],
+      "exit_code": 0,
+      "log": "speed_pi_demo.txt",
+      "passed_checks": 8,
+      "stdout_identical_to_baseline": true
+    },
+    {
+      "name": "speed_pi_aw_demo",
+      "command": [
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-layout-679b3cde601b430aafba14395c737fa5\\repo\\build\\speed_pi_aw_demo.exe"
+      ],
+      "exit_code": 0,
+      "log": "speed_pi_aw_demo.txt",
+      "passed_checks": 12,
+      "stdout_identical_to_baseline": true
+    },
+    {
+      "name": "position_p_demo",
+      "command": [
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-layout-679b3cde601b430aafba14395c737fa5\\repo\\build\\position_p_demo.exe"
+      ],
+      "exit_code": 0,
+      "log": "position_p_demo.txt",
+      "passed_checks": 5,
+      "stdout_identical_to_baseline": true
+    },
+    {
+      "name": "position_controller_demo",
+      "command": [
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-layout-679b3cde601b430aafba14395c737fa5\\repo\\build\\position_controller_demo.exe"
+      ],
+      "exit_code": 0,
+      "log": "position_controller_demo.txt",
+      "passed_checks": 70,
+      "stdout_identical_to_baseline": true
+    },
+    {
+      "name": "check_model",
+      "command": [
+        "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-layout-679b3cde601b430aafba14395c737fa5\\repo\\sim\\check_model.py"
+      ],
+      "exit_code": 0,
+      "log": "check_model.txt"
+    },
+    {
+      "name": "check_closed_loop_p",
+      "command": [
+        "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-layout-679b3cde601b430aafba14395c737fa5\\repo\\sim\\check_closed_loop_p.py"
+      ],
+      "exit_code": 0,
+      "log": "check_closed_loop_p.txt"
+    },
+    {
+      "name": "check_closed_loop_pi",
+      "command": [
+        "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-layout-679b3cde601b430aafba14395c737fa5\\repo\\sim\\check_closed_loop_pi.py"
+      ],
+      "exit_code": 0,
+      "log": "check_closed_loop_pi.txt"
+    },
+    {
+      "name": "check_closed_loop_pi_aw",
+      "command": [
+        "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-layout-679b3cde601b430aafba14395c737fa5\\repo\\sim\\check_closed_loop_pi_aw.py"
+      ],
+      "exit_code": 0,
+      "log": "check_closed_loop_pi_aw.txt"
+    },
+    {
+      "name": "check_closed_loop_position",
+      "command": [
+        "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-layout-679b3cde601b430aafba14395c737fa5\\repo\\sim\\check_closed_loop_position.py"
+      ],
+      "exit_code": 0,
+      "log": "check_closed_loop_position.txt"
+    },
+    {
+      "name": "motion_compatibility_build",
+      "command": [
+        "D:\\develop\\CLion 2026.2.3.1\\bin\\mingw\\bin\\gcc.exe",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-I",
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-layout-679b3cde601b430aafba14395c737fa5\\repo\\src",
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-motion-recheck-f4f580ab30ba4398b902c334b9ed7b86\\review.c",
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-layout-679b3cde601b430aafba14395c737fa5\\repo\\src\\motion_app.c",
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-layout-679b3cde601b430aafba14395c737fa5\\repo\\src\\position_controller.c",
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-layout-679b3cde601b430aafba14395c737fa5\\repo\\src\\speed_controller.c",
+        "-o",
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-layout-679b3cde601b430aafba14395c737fa5\\motion_compatibility.exe"
+      ],
+      "exit_code": 0,
+      "log": "motion_compatibility_build.txt"
+    },
+    {
+      "name": "motion_compatibility",
+      "command": [
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-layout-679b3cde601b430aafba14395c737fa5\\motion_compatibility.exe"
+      ],
+      "exit_code": 0,
+      "log": "motion_compatibility.txt"
+    }
+  ],
+  "migration": {
+    "moves": {
+      "src/main.c": "tests/speed_p_demo.c",
+      "src/voltage_limit_demo.c": "tests/voltage_limit_demo.c",
+      "src/speed_i_demo.c": "tests/speed_i_demo.c",
+      "src/speed_pi_demo.c": "tests/speed_pi_demo.c",
+      "src/speed_pi_aw_demo.c": "tests/speed_pi_aw_demo.c",
+      "src/position_p_demo.c": "tests/position_p_demo.c",
+      "src/position_controller_demo.c": "tests/position_controller_demo.c"
+    },
+    "function_token_sha256": {
+      "speed_p_output": "416668957701099322a1713c349e6b999f417c5a8db4717ea3d95d64744b5df9",
+      "speed_i_update": "19ff364bdca895af70a9c1937623a3ad88090f575620cd58e8b6b09570e1c593",
+      "speed_pi_update": "ce3aff390469633439c456a6cadf2ec704f8d152dd2c0502ae4d025374f37ff4",
+      "speed_pi_aw_update": "3d0dc65daa7bdc95729433be15286d6c2ce2c8b71b81282ab2df91b7e814ec51",
+      "speed_limit": "1e8327118503b4e444b0048cff501c495983b447e00635d9e947198fdecdd642",
+      "voltage_limit": "f8b6962da16a9504fe490f6864154533b7e24930ec82e945ae12c42dead2e06c",
+      "position_p_output": "8aaa28d609efb463dc8e8bad9ae0f5ab95e48c6184335efdc9975708882ed232",
+      "position_controller_init": "942a90503670081b8c0de4bf44597bcfbc17820919d56a1aaaac56c59576c721",
+      "position_controller_update": "57aac8ef47357a71c40b24c3bf55ec3c73099dad9a66e9e4a5807d127a7b88ad",
+      "position_controller_reset": "441c28ab16bd3ee500692706b02382e65bc9bceb725b4750cbccfc2c88ecd318"
+    },
+    "merged_speed_parts": [
+      "speed_p",
+      "speed_i",
+      "speed_pi",
+      "speed_pi_aw",
+      "speed_limit",
+      "voltage_limit"
+    ],
+    "position_p_merged_into": "position_controller",
+    "motion_app_unchanged": true
+  },
+  "build_warnings": 0,
+  "configure_output": "-- The C compiler identification is GNU 15.2.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: D:/develop/CLion 2026.2.3.1/bin/mingw/bin/gcc.exe - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Configuring done (3.1s)\n-- Generating done (0.1s)\n-- Build files have been written to: C:/Users/29843/AppData/Local/Temp/codex-controller-layout-679b3cde601b430aafba14395c737fa5/repo/build\n",
+  "build_output": "[1/17] Building C object CMakeFiles/speed_p_controller.dir/src/speed_controller.c.obj\n[2/17] Building C object CMakeFiles/speed_p_controller.dir/src/position_controller.c.obj\n[3/17] Building C object CMakeFiles/voltage_limit_demo.dir/tests/voltage_limit_demo.c.obj\n[4/17] Building C object CMakeFiles/speed_p_demo.dir/tests/speed_p_demo.c.obj\n[5/17] Building C object CMakeFiles/position_p_demo.dir/tests/position_p_demo.c.obj\n[6/17] Building C object CMakeFiles/speed_pi_aw_demo.dir/tests/speed_pi_aw_demo.c.obj\n[7/17] Building C object CMakeFiles/speed_i_demo.dir/tests/speed_i_demo.c.obj\n[8/17] Building C object CMakeFiles/speed_pi_demo.dir/tests/speed_pi_demo.c.obj\n[9/17] Building C object CMakeFiles/position_controller_demo.dir/tests/position_controller_demo.c.obj\n[10/17] Linking C shared library speed_p_controller.dll\n[11/17] Linking C executable speed_p_demo.exe\n[12/17] Linking C executable voltage_limit_demo.exe\n[13/17] Linking C executable speed_i_demo.exe\n[14/17] Linking C executable speed_pi_demo.exe\n[15/17] Linking C executable speed_pi_aw_demo.exe\n[16/17] Linking C executable position_p_demo.exe\n[17/17] Linking C executable position_controller_demo.exe\n",
+  "before_sha256": {
+    "src\\speed_i.c": "00F0FA71E0EB8D89462A4ACA86834D1C1BBE5C3272BE8EABE8BB20D5FB8AF4C4",
+    "sim\\closed_loop_pi.py": "81F8F7C6C2B92186CEC6F3151742AFF2B8997402765DEA7CBB2D895D5708D19D",
+    "src\\speed_p.h": "ABF46E1C7C9ACBA29A5AFC4FFEDEFCF525767A37CEF395C72B15CFAAEC98F2AC",
+    "src\\speed_pi.h": "BB06994BA27A17586D95667E46A4B8FC9C1A5C204B43D71A1C66530FAE0C0233",
+    "src\\voltage_limit.h": "EE98E0BDB3A28C14C5665CED0A683C495837EA8ADD2A7347037A6DEC830DF2A4",
+    "sim\\open_loop.py": "F966AE55AD331F5FE927A37E8EC04EA65676F8AEF43C638BB3E1452EE0A6C404",
+    "sim\\closed_loop_p.py": "32097F02D0765103691716FA39C4D1FDCF110756404796F3222338DF5BBBC2FA",
+    "sim\\closed_loop_pi_aw.py": "56103C2634B101AE11FF607D50712319C20ADF2463AE6587D6399BE357890C12",
+    "src\\position_p.h": "6C8FECE01E825F970A8F756E258E64611D8B9993519D89F0E836B3DC53FE3139",
+    "src\\speed_pi_aw.h": "3CC6C20FCCBBF42012750F6AD95DEBEE39B5FF270BDDF56C8D9DE889D6B1947D",
+    "docs\\design_decisions.md": "B0B2AE8D2D71C8809E640C912B2A66795A2EC0DDC8F28EB2A9DB178E0EE478A5",
+    "sim\\check_closed_loop_position.py": "621C7A20AACA5189E95750871EE08890E95ED34867ADDD3E8E6769905BB4DDC7",
+    "src\\motion_app.h": "FD7DAEE18153AEAF73D17B5B30F33393CC780A24E0B9BA728089B2C9B3E6593F",
+    "src\\speed_i_demo.c": "5C148EF383D44BCE8054559F38ADF5791897E51D888A3FD0837375CC8FD128C6",
+    "src\\speed_i.h": "7F725BC2F6E1C8835F5FABB4994A40AFC245C5CBD29E8F950C6C46964DF17359",
+    "src\\speed_pi_demo.c": "F0F4B468088D1418A37C330CD0CF7B53833480164E49190A6C1E474EA774CB7E",
+    "src\\speed_p.c": "B90C1FFD148B2D24F409EB3867C718341AED48193E0ECC3B5FF4C7D95D0A6125",
+    "src\\speed_pi_aw.c": "CA2570D4EC146CD49848A5FDB4A3C02B94EC41DE2C9046787A08A07C840DB825",
+    "CMakeLists.txt": "D387CB547CEE08B9F69A194EFD89E047C55FF39FC7D97C4E4B69E2B0FF270871",
+    "docs\\interview_notes.md": "C0607143186C8BD5A3392A4AC95AC80857E241CD068C6AE57704F289AC925897",
+    "sim\\check_closed_loop_p.py": "AEE6B640DE41700E1ED6C7AC4B5A0D1319083227EF67FBFD54DC1D863992DCD4",
+    "requirements.txt": "DE950D3B75E4AD1A760C121533E06390C84574F7DD0B53C0EAA742AB6D5C2F38",
+    "src\\position_p_demo.c": "A228DC625684ED82140BA5B9E5401B4D932DF4ED9FA31CA7A19287237BBCCC1C",
+    "src\\speed_pi_aw_demo.c": "9BAE64ED0CEA3C228EDEB6A55A789C8915047C1B9DB304E08AC5D50DEEB8E013",
+    "src\\voltage_limit_demo.c": "9B0BE047535CADC0E082AA8865E594AAD03A52E9E3DF58759EEE1836E67C7936",
+    "sim\\closed_loop_position.py": "C5C4318FFBBD3B8C14A364C6119CE99C29C064F8A5BC0BECD313E0A0F3B876AF",
+    "src\\main.c": "32A71E8D661A69B45B56FE752F86438D0520DE6725D5F5122ADEADC84FCF40AB",
+    "sim\\motor_model.py": "78C92662EA3D1D01EAB1CCCF1CD1E69148F5D7DF54942A0FC3C45146C6C9A098",
+    "src\\voltage_limit.c": "43D168C5D459DF283637A54D8A8263A4BD732D3EF046D5FD2EB0910F4C7AE1B6",
+    "src\\position_controller_demo.c": "76FE924B9E04CD4E4D288DEB47BE3D49A91380783154C9B1E0413CAE03D8FCB2",
+    "src\\position_p.c": "DD319A1C01FDC806BC5FEB945629AB3E215AC9DD7D06833C62CB25F4FA777720",
+    "docs\\development_log.md": "559474009A2FA82417D8CDD2711601C603D7B9C2CC0C61805993836219BB31DF",
+    "README.md": "2375B7461F43E4A0160D54A70F4880AFC94A22956F42A97C79D8C33CDA1C7B48",
+    "docs\\test_report.md": "511D8EE12761274C0FE8D6AAEE958EB77A6B98C3C72A017FA486227125DCB406",
+    "docs\\architecture.md": "508A64A63CC948E19558971A7C9CF03ED80BF6DFBA00E5F13623CF6179561F21",
+    "sim\\check_closed_loop_pi.py": "5CD3BA591721C5FC8F9B7F9EB5D22CB9974C7544E7855A07F32C81FDC87FE81E",
+    "src\\position_controller.c": "F9A4A74C4D6FCCA3AE0A91F4D4F170E642512E2F54DBBAD85420711CD007BEA9",
+    "docs\\hardware.md": "1376A185034EBECE4D775E43CFC13F4AEFC39D5FEE54D444B150410F245AF7D9",
+    "docs\\project_scope.md": "2E846508E85DC9BCF6C3C8631B0E20CF7BD62892FAFDC3153BEEC0DC4BFEDF40",
+    "src\\speed_limit.c": "B7409E617792A7683E3C5E7EA74BDABA666232E71F4FD3E97392552DEABB0722",
+    "sim\\check_model.py": "F9E5481BA7E9C93C7711557ACFFC2EB85A1019D7FF26DBC837B345EFFC551363",
+    "src\\motion_app.c": "C8F9CF56BA734EF248FC97E897625BBC4AB6B60B4DA75D57419B7F07CA3C163E",
+    "sim\\check_closed_loop_pi_aw.py": "384549116EEA7AD64E6F6D247D3E9E50E647C3FF7D1BBD66D225310CC96B10F7",
+    "src\\position_controller.h": "2C655C2BF37BEBB49651D135F26471EC408D446FAED913EBBEF04592EF37C48C",
+    "src\\speed_pi.c": "70295B97778CE0BC3ECC085EF87A921CC64C96F8A0BF82EC5DBBC58BDC75C72A",
+    "src\\speed_limit.h": "7B8D4CE4E40678D9A85EA6587A3C506D33C4F1901D4DF57EE70A8ACC3192140B"
+  },
+  "after_source_sha256": {
+    "CMakeLists.txt": "9a9c11d34ba338c87638cfbf84c10adda95b73a0c9aa67ad3ba6b2b841bc0df0",
+    "src/motion_app.c": "c8f9cf56ba734ef248fc97e897625bbc4ab6b60b4da75d57419b7f07ca3c163e",
+    "src/motion_app.h": "fd7daee18153aeaf73d17b5b30f33393cc780a24e0b9ba728089b2c9b3e6593f",
+    "src/position_controller.c": "268552da6b83672e97875cce7e2ea4a7b92c82db2fb691a040f5b0be38f59ec9",
+    "src/position_controller.h": "16ead336b7122a59caac9d67befea57cdb3fd42b2982dcc7c64865c6efe19734",
+    "src/speed_controller.c": "aeb6b08558519b601d3010286f3bcddde4e696c8511dd762d72fbef22db56084",
+    "src/speed_controller.h": "e7d13360a506b0db7ba0a6c2d92f9e44e3c1379e0778120f55735185e808beed",
+    "tests/position_controller_demo.c": "76fe924b9e04cd4e4d288deb47be3d49a91380783154c9b1e0413cae03d8fcb2",
+    "tests/position_p_demo.c": "7cd6447c27b0da7a1f7f9549bdf6d082cf3ad9adf5016f69121fb37e30bb8ae9",
+    "tests/speed_i_demo.c": "a9b532fdcaa42ba334e629c86a3bddf1ccc24a0e2cf15968d6d0ded6aaa9c70d",
+    "tests/speed_p_demo.c": "03a80881ca2440462c405275b3854f25e9b15bb510e4f6540205c4979c2fc9a2",
+    "tests/speed_pi_aw_demo.c": "692d7ddbb22cd774d43af2e5a19b6aa7aa259bbc14a0c2af08fe94a22d1fd34c",
+    "tests/speed_pi_demo.c": "718cf6a33962b9419c799f511d1785f17dd6a6cebba340c9c9a7e895711da24a",
+    "tests/voltage_limit_demo.c": "7358aa69f7e737546380f39e127320ce8639cf0434cd66f58acd60615ec06a19",
+    "sim/check_closed_loop_p.py": "aee6b640de41700e1ed6c7ac4b5a0d1319083227ef67fbfd54dc1d863992dcd4",
+    "sim/check_closed_loop_pi.py": "5cd3ba591721c5fc8f9b7f9eb5d22cb9974c7544e7855a07f32c81fdc87fe81e",
+    "sim/check_closed_loop_pi_aw.py": "384549116eea7ad64e6f6d247d3e9e50e647c3ff7d1bbd66d225310cc96b10f7",
+    "sim/check_closed_loop_position.py": "621c7a20aaca5189e95750871ee08890e95ed34867addd3e8e6769905bb4ddc7",
+    "sim/check_model.py": "f9e5481ba7e9c93c7711557acffc2eb85a1019d7ff26dbc837b345effc551363",
+    "sim/closed_loop_p.py": "32097f02d0765103691716fa39c4d1fdcf110756404796f3222338df5bbbc2fa",
+    "sim/closed_loop_pi.py": "81f8f7c6c2b92186cec6f3151742aff2b8997402765dea7cbb2d895d5708d19d",
+    "sim/closed_loop_pi_aw.py": "56103c2634b101ae11ff607d50712319c20adf2463ae6587d6399be357890c12",
+    "sim/closed_loop_position.py": "9b2c307882adb2f80b0e9ebbd6dfb395e79a85382fa0967900b5455fbbbd2a26",
+    "sim/motor_model.py": "78c92662ea3d1d01eab1cccf1cd1e69148f5d7df54942a0fc3c45146c6c9a098",
+    "sim/open_loop.py": "f966ae55ad331f5fe927a37e8ec04ea65676f8aef43c638bb3e1452ee0a6c404"
+  },
+  "limitations": [
+    "Layout refactor only",
+    "Model data, not hardware validation",
+    "Full application state machine still pending"
+  ]
+}

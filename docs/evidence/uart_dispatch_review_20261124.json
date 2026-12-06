@@ -1,0 +1,93 @@
+{
+  "date": "2026-11-24",
+  "status": "review_incomplete_rejected_set_position_mutates_app",
+  "toolchain": "MinGW GCC C11 -Wall -Wextra -Wpedantic",
+  "baseline": [
+    {
+      "name": "uart_dispatch_demo",
+      "compile_exit": 0,
+      "compile_output": "",
+      "exit": 0,
+      "output": "[PASS] SET_POSITION saves rad while stopped\r\n[PASS] START enables without running a control tick\r\n[PASS] next periodic tick uses the received target\r\n[PASS] duplicate START rejected without state change\r\n[PASS] online target change preserves current integral and voltage\r\n[PASS] STOP clears output and integral while retaining target\r\n[PASS] repeated STOP accepted\r\n[PASS] HEARTBEAT accepted without app mutation\r\n[PASS] GET_STATUS accepted without app mutation\r\n[PASS] unknown command invalid without app mutation\r\n[PASS] START with payload invalid\r\n[PASS] short position payload invalid\r\n[PASS] out-of-range position invalid\r\n[PASS] zero position limit invalid for SET_POSITION\r\n[PASS] negative position limit invalid for SET_POSITION\r\n[PASS] unhealthy START is rejected, not an invalid request\r\n[PASS] START with bad feedback rejected unchanged\r\n[PASS] START cannot bypass latched fault\r\n[PASS] SET_POSITION in fault is rejected\r\n[PASS] STOP preserves fault and reason\r\n[PASS] unhealthy CLEAR_FAULT rejected unchanged\r\n[PASS] healthy CLEAR_FAULT returns stopped without auto-start\r\n[PASS] CLEAR_FAULT while stopped rejected unchanged\r\n[PASS] new START after clear enters running\r\n[PASS] STOP independent of feedback health and position limit\r\n[PASS] null app invalid\r\n[PASS] null frame invalid without app mutation\r\n[PASS] null context invalid without app mutation\r\n[PASS] wire position then START reaches running at received target\r\n[PASS] all frame/context inputs remain unchanged\r\nChecks: 30, failed: 0"
+    },
+    {
+      "name": "uart_protocol_demo",
+      "compile_exit": 0,
+      "compile_output": "",
+      "exit": 0,
+      "output": "[PASS] CRC fixed text -> 0x29B1\r\n[PASS] CRC empty input -> 0xFFFF\r\n[PASS] CRC binary input -> 0xB346\r\n[PASS] CRC null data rejected unchanged\r\n[PASS] CRC null output rejected\r\n[PASS] START frame\r\n[PASS] positive position bytes\r\n[PASS] negative position bytes\r\n[PASS] unknown command stays opaque at frame layer\r\n[PASS] header bytes inside payload\r\n[PASS] maximum 32-byte payload\r\n[PASS] null frame data\r\n[PASS] null frame output\r\n[PASS] too short (0 bytes), output unchanged\r\n[PASS] too short (1 bytes), output unchanged\r\n[PASS] too short (2 bytes), output unchanged\r\n[PASS] too short (3 bytes), output unchanged\r\n[PASS] too short (4 bytes), output unchanged\r\n[PASS] too short (5 bytes), output unchanged\r\n[PASS] too short (6 bytes), output unchanged\r\n[PASS] too short (7 bytes), output unchanged\r\n[PASS] wrong first header byte\r\n[PASS] wrong second header byte\r\n[PASS] unsupported version\r\n[PASS] payload length 33 exceeds buffer\r\n[PASS] payload length 255 rejected before indexing\r\n[PASS] declared length differs from supplied bytes\r\n[PASS] truncated payload frame\r\n[PASS] trailing byte is not part of one frame\r\n[PASS] wrong CRC\r\n[PASS] payload changed without updating CRC\r\n[PASS] CRC byte order reversed\r\nChecks: 32, failed: 0"
+    },
+    {
+      "name": "uart_stream_demo",
+      "compile_exit": 0,
+      "compile_output": "",
+      "exit": 0,
+      "output": "[PASS] reset clears candidate count\r\n[PASS] no output before final byte\r\n[PASS] final byte produces START then empties candidate\r\n[PASS] one frame split across two input chunks\r\n[PASS] two frames back to back\r\n[PASS] noise before header ignored\r\n[PASS] AA AA 55 keeps second AA\r\n[PASS] bad version discarded before next frame\r\n[PASS] oversize length discarded before next frame\r\n[PASS] bad CRC candidate followed by valid frame\r\n[PASS] header inside payload stays payload\r\n[PASS] maximum frame fits fixed buffer\r\n[PASS] reset discards unfinished candidate\r\n[PASS] null parser rejected without output write\r\n[PASS] null output rejected without consuming byte\r\n[PASS] two parser instances retain independent candidates\r\n[PASS] reset makes valid START independent of old buffer contents\r\n[PASS] invalid second header byte resets immediately\r\n[PASS] invalid version resets immediately\r\n[PASS] oversize length resets immediately\r\n[PASS] complete bad CRC candidate resets immediately\r\nChecks: 21, failed: 0"
+    },
+    {
+      "name": "uart_command_demo",
+      "compile_exit": 0,
+      "compile_output": "",
+      "exit": 0,
+      "output": "[PASS] START has no payload\r\n[PASS] STOP has no payload\r\n[PASS] SET_POSITION has four payload bytes\r\n[PASS] CLEAR_FAULT has no payload\r\n[PASS] HEARTBEAT has no payload\r\n[PASS] GET_STATUS has no payload\r\n[PASS] START rejects payload\r\n[PASS] STOP rejects payload\r\n[PASS] SET_POSITION rejects zero bytes\r\n[PASS] SET_POSITION rejects three bytes\r\n[PASS] SET_POSITION rejects five bytes\r\n[PASS] CLEAR_FAULT rejects payload\r\n[PASS] HEARTBEAT rejects payload\r\n[PASS] GET_STATUS rejects payload\r\n[PASS] unknown command 00 rejected\r\n[PASS] unknown command FF rejected\r\n[PASS] oversize payload length rejected\r\n[PASS] null frame rejected\r\nChecks: 18, failed: 0"
+    },
+    {
+      "name": "uart_position_demo",
+      "compile_exit": 0,
+      "compile_output": "",
+      "exit": 0,
+      "output": "[PASS] positive 1000 mrad: valid=1, output=1 rad\r\n[PASS] negative 1000 mrad: valid=1, output=-1 rad\r\n[PASS] zero position: valid=1, output=0 rad\r\n[PASS] positive one mrad: valid=1, output=0.00100000005 rad\r\n[PASS] negative one mrad: valid=1, output=-0.00100000005 rad\r\n[PASS] positive boundary inclusive: valid=1, output=10 rad\r\n[PASS] negative boundary inclusive: valid=1, output=-10 rad\r\n[PASS] positive one mrad outside: valid=0, output=123.25 rad\r\n[PASS] negative one mrad outside: valid=0, output=123.25 rad\r\n[PASS] third byte contributes to value: valid=1, output=65.5360031 rad\r\n[PASS] fourth byte contributes to value: valid=1, output=16777.2168 rad\r\n[PASS] negative value across upper bytes: valid=1, output=-65.5360031 rad\r\n[PASS] INT32_MAX within matching limit: valid=1, output=2147483.75 rad\r\n[PASS] INT32_MIN outside symmetric INT32_MAX limit: valid=0, output=123.25 rad\r\n[PASS] negative INT32_MAX within matching limit: valid=1, output=-2147483.75 rad\r\n[PASS] range checked before float rounding: valid=0, output=123.25 rad\r\n[PASS] START cannot be decoded as position: valid=0, output=123.25 rad\r\n[PASS] unknown command rejected: valid=0, output=123.25 rad\r\n[PASS] three payload bytes rejected: valid=0, output=123.25 rad\r\n[PASS] five payload bytes rejected: valid=0, output=123.25 rad\r\n[PASS] empty payload rejected: valid=0, output=123.25 rad\r\n[PASS] zero limit rejected: valid=0, output=123.25 rad\r\n[PASS] negative limit rejected: valid=0, output=123.25 rad\r\n[PASS] null frame rejected without output change\r\n[PASS] null output rejected without input change\r\nChecks: 25, failed: 0"
+    },
+    {
+      "name": "rejected_target_probe",
+      "compile_exit": 0,
+      "compile_output": "",
+      "exit": 1,
+      "output": "FAULT target before=1.000, requested=-1.000, after=-1.000; result=2, expected=2; app_unchanged=0"
+    }
+  ],
+  "corrected_test": {
+    "name": "uart_dispatch_demo_corrected_regression",
+    "compile_exit": 0,
+    "compile_output": "",
+    "exit": 1,
+    "output": "[PASS] SET_POSITION saves rad while stopped\r\n[PASS] START enables without running a control tick\r\n[PASS] next periodic tick uses the received target\r\n[PASS] duplicate START rejected without state change\r\n[PASS] online target change preserves current integral and voltage\r\n[PASS] STOP clears output and integral while retaining target\r\n[PASS] repeated STOP accepted\r\n[PASS] HEARTBEAT accepted without app mutation\r\n[PASS] GET_STATUS accepted without app mutation\r\n[PASS] unknown command invalid without app mutation\r\n[PASS] START with payload invalid\r\n[PASS] short position payload invalid\r\n[PASS] out-of-range position invalid\r\n[PASS] zero position limit invalid for SET_POSITION\r\n[PASS] negative position limit invalid for SET_POSITION\r\n[PASS] unhealthy START is rejected, not an invalid request\r\n[PASS] START with bad feedback rejected unchanged\r\n[PASS] START cannot bypass latched fault\r\n[FAIL] SET_POSITION in fault rejects a different target unchanged\r\n[PASS] STOP preserves fault and reason\r\n[PASS] unhealthy CLEAR_FAULT rejected unchanged\r\n[PASS] healthy CLEAR_FAULT returns stopped without auto-start\r\n[PASS] CLEAR_FAULT while stopped rejected unchanged\r\n[PASS] new START after clear enters running\r\n[PASS] STOP independent of feedback health and position limit\r\n[PASS] null app invalid\r\n[PASS] null frame invalid without app mutation\r\n[PASS] null context invalid without app mutation\r\n[PASS] wire position then START reaches running at received target\r\n[PASS] all frame/context inputs remain unchanged\r\nChecks: 30, failed: 1"
+  },
+  "formatting_tokens_unchanged": true,
+  "root_cause": "decode_position outputs directly into app target before motion_app_set_target can reject a faulted application",
+  "test_gap": "old fault target and incoming target were both +1 rad; changed request to -1 rad and isolated subsequent fault case",
+  "original_hashes": {
+    "docs\\development_log.md": "36D5C3898043578F9C73645ED9EB6A3C411C0CB69CBF0DC3E77DBAB97578F7CB",
+    "src\\uart_command.h": "E0E9D3EFC10D4D7238309D4B4F40F057F8866787BCF77277FA1D2D3A4C062E69",
+    "src\\uart_command.c": "6AA124BD6DDE4C46C08890FD6F48D746DAF5196046EE22CE89A24DC33D0A8834",
+    "docs\\test_report.md": "7B069C04F7EE1B679E3E4CA06EF9569F2EBD55D50553F73CD781388F937D22C5",
+    "tests\\uart_dispatch_demo.c": "286F0591A6AC54FBDE2BC0E8FA34C8BF605D2601F6F1FF14D6987C3998EBFCDE"
+  },
+  "core_logic_changed": false,
+  "limits": [
+    "Host C source verification only",
+    "No model, STM32, FreeRTOS, actual UART or physical motor verification"
+  ],
+  "installed_build_checks": [
+    {
+      "build_dir": "build",
+      "build_exit": 0,
+      "build_output": "[1/3] Building C object CMakeFiles/uart_dispatch_demo.dir/src/uart_command.c.obj\r\n[2/3] Building C object CMakeFiles/uart_dispatch_demo.dir/tests/uart_dispatch_demo.c.obj\r\n[3/3] Linking C executable uart_dispatch_demo.exe",
+      "exit": 1,
+      "output": "[PASS] SET_POSITION saves rad while stopped\r\n[PASS] START enables without running a control tick\r\n[PASS] next periodic tick uses the received target\r\n[PASS] duplicate START rejected without state change\r\n[PASS] online target change preserves current integral and voltage\r\n[PASS] STOP clears output and integral while retaining target\r\n[PASS] repeated STOP accepted\r\n[PASS] HEARTBEAT accepted without app mutation\r\n[PASS] GET_STATUS accepted without app mutation\r\n[PASS] unknown command invalid without app mutation\r\n[PASS] START with payload invalid\r\n[PASS] short position payload invalid\r\n[PASS] out-of-range position invalid\r\n[PASS] zero position limit invalid for SET_POSITION\r\n[PASS] negative position limit invalid for SET_POSITION\r\n[PASS] unhealthy START is rejected, not an invalid request\r\n[PASS] START with bad feedback rejected unchanged\r\n[PASS] START cannot bypass latched fault\r\n[FAIL] SET_POSITION in fault rejects a different target unchanged\r\n[PASS] STOP preserves fault and reason\r\n[PASS] unhealthy CLEAR_FAULT rejected unchanged\r\n[PASS] healthy CLEAR_FAULT returns stopped without auto-start\r\n[PASS] CLEAR_FAULT while stopped rejected unchanged\r\n[PASS] new START after clear enters running\r\n[PASS] STOP independent of feedback health and position limit\r\n[PASS] null app invalid\r\n[PASS] null frame invalid without app mutation\r\n[PASS] null context invalid without app mutation\r\n[PASS] wire position then START reaches running at received target\r\n[PASS] all frame/context inputs remain unchanged\r\nChecks: 30, failed: 1"
+    },
+    {
+      "build_dir": "cmake-build-debug",
+      "build_exit": 0,
+      "build_output": "[1/3] Building C object CMakeFiles/uart_dispatch_demo.dir/src/uart_command.c.obj\r\n[2/3] Building C object CMakeFiles/uart_dispatch_demo.dir/tests/uart_dispatch_demo.c.obj\r\n[3/3] Linking C executable uart_dispatch_demo.exe",
+      "exit": 1,
+      "output": "[PASS] SET_POSITION saves rad while stopped\r\n[PASS] START enables without running a control tick\r\n[PASS] next periodic tick uses the received target\r\n[PASS] duplicate START rejected without state change\r\n[PASS] online target change preserves current integral and voltage\r\n[PASS] STOP clears output and integral while retaining target\r\n[PASS] repeated STOP accepted\r\n[PASS] HEARTBEAT accepted without app mutation\r\n[PASS] GET_STATUS accepted without app mutation\r\n[PASS] unknown command invalid without app mutation\r\n[PASS] START with payload invalid\r\n[PASS] short position payload invalid\r\n[PASS] out-of-range position invalid\r\n[PASS] zero position limit invalid for SET_POSITION\r\n[PASS] negative position limit invalid for SET_POSITION\r\n[PASS] unhealthy START is rejected, not an invalid request\r\n[PASS] START with bad feedback rejected unchanged\r\n[PASS] START cannot bypass latched fault\r\n[FAIL] SET_POSITION in fault rejects a different target unchanged\r\n[PASS] STOP preserves fault and reason\r\n[PASS] unhealthy CLEAR_FAULT rejected unchanged\r\n[PASS] healthy CLEAR_FAULT returns stopped without auto-start\r\n[PASS] CLEAR_FAULT while stopped rejected unchanged\r\n[PASS] new START after clear enters running\r\n[PASS] STOP independent of feedback health and position limit\r\n[PASS] null app invalid\r\n[PASS] null frame invalid without app mutation\r\n[PASS] null context invalid without app mutation\r\n[PASS] wire position then START reaches running at received target\r\n[PASS] all frame/context inputs remain unchanged\r\nChecks: 30, failed: 1"
+    }
+  ],
+  "installed_hashes": {
+    "tests\\uart_dispatch_demo.c": "EAA0CFF943ECA4AB211A3762376B63E79B5080C41A9D418BEB74BD4CC3BE8C16",
+    "docs\\development_log.md": "C0F8E4C4527A9143F5ED359B2F0F8033B6DDB0E54CD7AD0BD0B3261F345126CB",
+    "src\\uart_command.c": "9303526FEA70C793E5610C6A37091E0C42CE30059ED6F6E52C74DA30B0306781",
+    "docs\\test_report.md": "B8CF05C917EADC19DE493BA2CA3C32773D08D67D81D8ACA63B93B7FA0AD5C7B2"
+  }
+}

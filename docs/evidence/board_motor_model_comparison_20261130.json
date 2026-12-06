@@ -1,0 +1,36 @@
+{
+  "reference": "Existing Python RK4, 1ms steps; C explicit Euler, 1ms substeps, 10ms calls",
+  "duration_s": 5,
+  "bound_per_field": 0.003,
+  "scenarios": [
+    {
+      "voltage_v": 0.0,
+      "load_torque_nm": 0.0,
+      "max_abs_error_current_a": 0.0,
+      "max_abs_error_speed_rad_s": 0.0,
+      "max_abs_error_position_rad": 0.0
+    },
+    {
+      "voltage_v": 3.0,
+      "load_torque_nm": 0.0,
+      "max_abs_error_current_a": 0.0011188541219931958,
+      "max_abs_error_speed_rad_s": 0.0006310883526320366,
+      "max_abs_error_position_rad": 0.0001871222188677274
+    },
+    {
+      "voltage_v": -3.0,
+      "load_torque_nm": 0.0,
+      "max_abs_error_current_a": 0.0011188541219931958,
+      "max_abs_error_speed_rad_s": 0.0006310883526320366,
+      "max_abs_error_position_rad": 0.0001871222188677274
+    },
+    {
+      "voltage_v": 3.0,
+      "load_torque_nm": 0.05,
+      "max_abs_error_current_a": 0.0011256550537352972,
+      "max_abs_error_speed_rad_s": 0.0007809216848758266,
+      "max_abs_error_position_rad": 0.0001748121338288021
+    }
+  ],
+  "invalid_voltage_preserves_state": true
+}

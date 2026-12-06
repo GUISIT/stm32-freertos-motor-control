@@ -1,0 +1,85 @@
+{
+  "date": "2026-11-23",
+  "status": "review_failed_core_logic_pending",
+  "small_fixes": [
+    "null pointer guard",
+    "capacity guard before array write"
+  ],
+  "existing_decoder_unchanged": true,
+  "test_sources_unchanged": true,
+  "baseline_probe_stdout": "[PASS] clean START: frames=1 final_used=0\n[PASS] clean 12-byte POSITION: frames=1 final_used=0\n[FAIL] noise then START: frames=0 final_used=9\n[FAIL] AA AA 55 prefix: frames=0 final_used=9\n[FAIL] bad CRC then START: frames=0 final_used=16\n",
+  "stream_stdout": "[PASS] reset clears candidate count\n[PASS] no output before final byte\n[PASS] final byte produces START then empties candidate\n[PASS] one frame split across two input chunks\n[PASS] two frames back to back\n[FAIL] noise before header ignored\n[FAIL] AA AA 55 keeps second AA\n[FAIL] bad version discarded before next frame\n[FAIL] oversize length discarded before next frame\n[FAIL] bad CRC candidate followed by valid frame\n[PASS] header inside payload stays payload\n[PASS] maximum frame fits fixed buffer\n[PASS] reset discards unfinished candidate\n[PASS] null parser rejected without output write\n[PASS] null output rejected without consuming byte\n[PASS] two parser instances retain independent candidates\nChecks: 16, failed: 5\n",
+  "frame_stdout": "[PASS] CRC fixed text -> 0x29B1\n[PASS] CRC empty input -> 0xFFFF\n[PASS] CRC binary input -> 0xB346\n[PASS] CRC null data rejected unchanged\n[PASS] CRC null output rejected\n[PASS] START frame\n[PASS] positive position bytes\n[PASS] negative position bytes\n[PASS] unknown command stays opaque at frame layer\n[PASS] header bytes inside payload\n[PASS] maximum 32-byte payload\n[PASS] null frame data\n[PASS] null frame output\n[PASS] too short (0 bytes), output unchanged\n[PASS] too short (1 bytes), output unchanged\n[PASS] too short (2 bytes), output unchanged\n[PASS] too short (3 bytes), output unchanged\n[PASS] too short (4 bytes), output unchanged\n[PASS] too short (5 bytes), output unchanged\n[PASS] too short (6 bytes), output unchanged\n[PASS] too short (7 bytes), output unchanged\n[PASS] wrong first header byte\n[PASS] wrong second header byte\n[PASS] unsupported version\n[PASS] payload length 33 exceeds buffer\n[PASS] payload length 255 rejected before indexing\n[PASS] declared length differs from supplied bytes\n[PASS] truncated payload frame\n[PASS] trailing byte is not part of one frame\n[PASS] wrong CRC\n[PASS] payload changed without updating CRC\n[PASS] CRC byte order reversed\nChecks: 32, failed: 0\n",
+  "safety_stdout": "[PASS] full candidate cannot be written past buffer; output unchanged\n",
+  "counts": {
+    "stream_pass": 11,
+    "stream_fail": 5,
+    "frame_pass": 32
+  },
+  "verification_location": "isolated copy",
+  "build_warnings": 0,
+  "original_source_sha256": "950e169c0a4b14b9c8eea71b2d20735d7536154336bceb33138c8e77f701a113",
+  "remaining": [
+    "header search",
+    "AA overlap",
+    "early version/length rejection",
+    "wait for exact candidate length",
+    "discard complete bad candidate"
+  ],
+  "installed_checks": [
+    {
+      "BuildDirectory": "build",
+      "StreamExitCode": 1,
+      "StreamPassCount": 11,
+      "StreamFailCount": 5,
+      "StreamOutput": [
+        "[PASS] reset clears candidate count",
+        "[PASS] no output before final byte",
+        "[PASS] final byte produces START then empties candidate",
+        "[PASS] one frame split across two input chunks",
+        "[PASS] two frames back to back",
+        "[FAIL] noise before header ignored",
+        "[FAIL] AA AA 55 keeps second AA",
+        "[FAIL] bad version discarded before next frame",
+        "[FAIL] oversize length discarded before next frame",
+        "[FAIL] bad CRC candidate followed by valid frame",
+        "[PASS] header inside payload stays payload",
+        "[PASS] maximum frame fits fixed buffer",
+        "[PASS] reset discards unfinished candidate",
+        "[PASS] null parser rejected without output write",
+        "[PASS] null output rejected without consuming byte",
+        "[PASS] two parser instances retain independent candidates",
+        "Checks: 16, failed: 5"
+      ],
+      "FrameExitCode": 0,
+      "FramePassCount": 32
+    },
+    {
+      "BuildDirectory": "cmake-build-debug",
+      "StreamExitCode": 1,
+      "StreamPassCount": 11,
+      "StreamFailCount": 5,
+      "StreamOutput": [
+        "[PASS] reset clears candidate count",
+        "[PASS] no output before final byte",
+        "[PASS] final byte produces START then empties candidate",
+        "[PASS] one frame split across two input chunks",
+        "[PASS] two frames back to back",
+        "[FAIL] noise before header ignored",
+        "[FAIL] AA AA 55 keeps second AA",
+        "[FAIL] bad version discarded before next frame",
+        "[FAIL] oversize length discarded before next frame",
+        "[FAIL] bad CRC candidate followed by valid frame",
+        "[PASS] header inside payload stays payload",
+        "[PASS] maximum frame fits fixed buffer",
+        "[PASS] reset discards unfinished candidate",
+        "[PASS] null parser rejected without output write",
+        "[PASS] null output rejected without consuming byte",
+        "[PASS] two parser instances retain independent candidates",
+        "Checks: 16, failed: 5"
+      ],
+      "FrameExitCode": 0,
+      "FramePassCount": 32
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+check_model
+test_full_transient_matches_analytical_solution (__main__.ModelChecks.test_full_transient_matches_analytical_solution) ... ok
+test_load_changes_steady_speed_and_torque_balance (__main__.ModelChecks.test_load_changes_steady_speed_and_torque_balance) ... ok
+test_negative_voltage_reverses_all_states (__main__.ModelChecks.test_negative_voltage_reverses_all_states) ... ok
+test_rejects_invalid_parameters_and_inputs (__main__.ModelChecks.test_rejects_invalid_parameters_and_inputs) ... ok
+test_smaller_step_reduces_numerical_error (__main__.ModelChecks.test_smaller_step_reduces_numerical_error) ... ok
+test_zero_input_stays_at_rest (__main__.ModelChecks.test_zero_input_stays_at_rest) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.273s
+
+OK
+Maximum transient absolute error (A, rad/s, rad): 2.935e-11
+
+check_closed_loop_p
+ninja: no work to do.
+PASS Kp=0: 5001 samples, output hold, final speed=0.000000000 rad/s
+PASS Kp=2: 5001 samples, output hold, final speed=0.327868864 rad/s
+PASS Kp=4: 5001 samples, output hold, final speed=0.493827157 rad/s
+PASS: native C calls, time grid, output hold, equilibrium, gain comparison, invalid gain rejection
+PASS: C voltage limiter, request/applied logging, output hold, 6 V / 1 V / 0 V capability
+
+check_closed_loop_pi
+ninja: no work to do.
+PASS: native C struct pointer and float ABI, persistent state
+PASS: Ki=0 matches P, 5001 finite samples, control hold, fresh state, final error=0.000024352
+PASS: actuator 1 V / 0 V boundaries, unprotected windup observed, invalid inputs rejected
+
+check_closed_loop_pi_aw
+ninja: no work to do.
+PASS: native AW ABI, non-saturating equivalence, fresh state, held outputs, windup prevention
+PASS: target drop on control tick, 25001 samples/controller, release and stop-band metrics
+PASS: zero capability, invalid gains/capability/duration/event timing rejected
+
+check_closed_loop_position
+ninja: no work to do.
+test_checker_detects_corrupt_voltage_and_snapshot (__main__.PositionChecks.test_checker_detects_corrupt_voltage_and_snapshot) ... ok
+test_control_call_count_time_grid_and_sample_hold (__main__.PositionChecks.test_control_call_count_time_grid_and_sample_hold) ... ok
+test_false_c_return_is_not_reported_as_success (__main__.PositionChecks.test_false_c_return_is_not_reported_as_success) ... ok
+test_fresh_state_makes_repeated_runs_identical (__main__.PositionChecks.test_fresh_state_makes_repeated_runs_identical) ... ok
+test_invalid_profiles_and_configuration_rejected_before_c_call (__main__.PositionChecks.test_invalid_profiles_and_configuration_rejected_before_c_call) ... ok
+test_native_abi_two_ticks_reset_snapshot_and_instances (__main__.PositionChecks.test_native_abi_two_ticks_reset_snapshot_and_instances) ... ok
+test_native_init_accepts_valid_boundaries_copies_config_and_clears_integral (__main__.PositionChecks.test_native_init_accepts_valid_boundaries_copies_config_and_clears_integral) ... ok
+test_native_init_rejects_nonfinite_and_bad_ranges_preserving_state (__main__.PositionChecks.test_native_init_rejects_nonfinite_and_bad_ranges_preserving_state) ... ok
+test_native_init_rejects_null_pointers_preserving_state (__main__.PositionChecks.test_native_init_rejects_null_pointers_preserving_state) ... ok
+test_native_update_accepts_zero_and_negative_inputs (__main__.PositionChecks.test_native_update_accepts_zero_and_negative_inputs) ... ok
+test_native_update_recovers_after_rejected_tick_without_losing_integral (__main__.PositionChecks.test_native_update_recovers_after_rejected_tick_without_losing_integral) ... ok
+test_native_update_rejects_nonfinite_inputs_and_integral_without_mutation (__main__.PositionChecks.test_native_update_rejects_nonfinite_inputs_and_integral_without_mutation) ... ok
+test_native_update_rejects_null_pointers_without_mutation (__main__.PositionChecks.test_native_update_rejects_null_pointers_without_mutation) ... ok
+test_native_update_rejects_overflow_from_finite_values_without_mutation (__main__.PositionChecks.test_native_update_rejects_overflow_from_finite_values_without_mutation) ... ok
+test_settling_requires_both_bands_and_final_one_second (__main__.PositionChecks.test_settling_requires_both_bands_and_final_one_second) ... ok
+test_six_dynamic_scenarios (__main__.PositionChecks.test_six_dynamic_scenarios) ... ok
+test_zero_capability_stays_at_rest_without_claiming_target_reached (__main__.PositionChecks.test_zero_capability_stays_at_rest_without_claiming_target_reached) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 4.685s
+
+OK

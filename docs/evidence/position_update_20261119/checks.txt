@@ -1,0 +1,23 @@
+ninja: no work to do.
+test_checker_detects_corrupt_voltage_and_snapshot (__main__.PositionChecks.test_checker_detects_corrupt_voltage_and_snapshot) ... ok
+test_control_call_count_time_grid_and_sample_hold (__main__.PositionChecks.test_control_call_count_time_grid_and_sample_hold) ... ok
+test_false_c_return_is_not_reported_as_success (__main__.PositionChecks.test_false_c_return_is_not_reported_as_success) ... ok
+test_fresh_state_makes_repeated_runs_identical (__main__.PositionChecks.test_fresh_state_makes_repeated_runs_identical) ... ok
+test_invalid_profiles_and_configuration_rejected_before_c_call (__main__.PositionChecks.test_invalid_profiles_and_configuration_rejected_before_c_call) ... ok
+test_native_abi_two_ticks_reset_snapshot_and_instances (__main__.PositionChecks.test_native_abi_two_ticks_reset_snapshot_and_instances) ... ok
+test_native_init_accepts_valid_boundaries_copies_config_and_clears_integral (__main__.PositionChecks.test_native_init_accepts_valid_boundaries_copies_config_and_clears_integral) ... ok
+test_native_init_rejects_nonfinite_and_bad_ranges_preserving_state (__main__.PositionChecks.test_native_init_rejects_nonfinite_and_bad_ranges_preserving_state) ... ok
+test_native_init_rejects_null_pointers_preserving_state (__main__.PositionChecks.test_native_init_rejects_null_pointers_preserving_state) ... ok
+test_native_update_accepts_zero_and_negative_inputs (__main__.PositionChecks.test_native_update_accepts_zero_and_negative_inputs) ... ok
+test_native_update_recovers_after_rejected_tick_without_losing_integral (__main__.PositionChecks.test_native_update_recovers_after_rejected_tick_without_losing_integral) ... ok
+test_native_update_rejects_nonfinite_inputs_and_integral_without_mutation (__main__.PositionChecks.test_native_update_rejects_nonfinite_inputs_and_integral_without_mutation) ... ok
+test_native_update_rejects_null_pointers_without_mutation (__main__.PositionChecks.test_native_update_rejects_null_pointers_without_mutation) ... ok
+test_native_update_rejects_overflow_from_finite_values_without_mutation (__main__.PositionChecks.test_native_update_rejects_overflow_from_finite_values_without_mutation) ... ok
+test_settling_requires_both_bands_and_final_one_second (__main__.PositionChecks.test_settling_requires_both_bands_and_final_one_second) ... ok
+test_six_dynamic_scenarios (__main__.PositionChecks.test_six_dynamic_scenarios) ... ok
+test_zero_capability_stays_at_rest_without_claiming_target_reached (__main__.PositionChecks.test_zero_capability_stays_at_rest_without_claiming_target_reached) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 3.753s
+
+OK

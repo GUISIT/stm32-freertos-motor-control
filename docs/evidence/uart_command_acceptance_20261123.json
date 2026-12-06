@@ -1,0 +1,329 @@
+{
+  "date": "2026-11-23",
+  "status": "command_length_lesson_accepted",
+  "baseline": [
+    {
+      "Target": "uart_command_demo",
+      "BuildOutput": [],
+      "ExitCode": 0,
+      "Output": [
+        "[PASS] START has no payload",
+        "[PASS] STOP has no payload",
+        "[PASS] SET_POSITION has four payload bytes",
+        "[PASS] CLEAR_FAULT has no payload",
+        "[PASS] HEARTBEAT has no payload",
+        "[PASS] GET_STATUS has no payload",
+        "[PASS] START rejects payload",
+        "[PASS] STOP rejects payload",
+        "[PASS] SET_POSITION rejects zero bytes",
+        "[PASS] SET_POSITION rejects three bytes",
+        "[PASS] SET_POSITION rejects five bytes",
+        "[PASS] CLEAR_FAULT rejects payload",
+        "[PASS] HEARTBEAT rejects payload",
+        "[PASS] GET_STATUS rejects payload",
+        "[PASS] unknown command 00 rejected",
+        "[PASS] unknown command FF rejected",
+        "[PASS] oversize payload length rejected",
+        "[PASS] null frame rejected",
+        "Checks: 18, failed: 0"
+      ]
+    },
+    {
+      "Target": "uart_stream_demo",
+      "BuildOutput": [],
+      "ExitCode": 0,
+      "Output": [
+        "[PASS] reset clears candidate count",
+        "[PASS] no output before final byte",
+        "[PASS] final byte produces START then empties candidate",
+        "[PASS] one frame split across two input chunks",
+        "[PASS] two frames back to back",
+        "[PASS] noise before header ignored",
+        "[PASS] AA AA 55 keeps second AA",
+        "[PASS] bad version discarded before next frame",
+        "[PASS] oversize length discarded before next frame",
+        "[PASS] bad CRC candidate followed by valid frame",
+        "[PASS] header inside payload stays payload",
+        "[PASS] maximum frame fits fixed buffer",
+        "[PASS] reset discards unfinished candidate",
+        "[PASS] null parser rejected without output write",
+        "[PASS] null output rejected without consuming byte",
+        "[PASS] two parser instances retain independent candidates",
+        "[PASS] reset makes valid START independent of old buffer contents",
+        "[PASS] invalid second header byte resets immediately",
+        "[PASS] invalid version resets immediately",
+        "[PASS] oversize length resets immediately",
+        "[PASS] complete bad CRC candidate resets immediately",
+        "Checks: 21, failed: 0"
+      ]
+    },
+    {
+      "Target": "uart_protocol_demo",
+      "BuildOutput": [],
+      "ExitCode": 0,
+      "Output": [
+        "[PASS] CRC fixed text -> 0x29B1",
+        "[PASS] CRC empty input -> 0xFFFF",
+        "[PASS] CRC binary input -> 0xB346",
+        "[PASS] CRC null data rejected unchanged",
+        "[PASS] CRC null output rejected",
+        "[PASS] START frame",
+        "[PASS] positive position bytes",
+        "[PASS] negative position bytes",
+        "[PASS] unknown command stays opaque at frame layer",
+        "[PASS] header bytes inside payload",
+        "[PASS] maximum 32-byte payload",
+        "[PASS] null frame data",
+        "[PASS] null frame output",
+        "[PASS] too short (0 bytes), output unchanged",
+        "[PASS] too short (1 bytes), output unchanged",
+        "[PASS] too short (2 bytes), output unchanged",
+        "[PASS] too short (3 bytes), output unchanged",
+        "[PASS] too short (4 bytes), output unchanged",
+        "[PASS] too short (5 bytes), output unchanged",
+        "[PASS] too short (6 bytes), output unchanged",
+        "[PASS] too short (7 bytes), output unchanged",
+        "[PASS] wrong first header byte",
+        "[PASS] wrong second header byte",
+        "[PASS] unsupported version",
+        "[PASS] payload length 33 exceeds buffer",
+        "[PASS] payload length 255 rejected before indexing",
+        "[PASS] declared length differs from supplied bytes",
+        "[PASS] truncated payload frame",
+        "[PASS] trailing byte is not part of one frame",
+        "[PASS] wrong CRC",
+        "[PASS] payload changed without updating CRC",
+        "[PASS] CRC byte order reversed",
+        "Checks: 32, failed: 0"
+      ]
+    }
+  ],
+  "after_cleanup": [
+    {
+      "Target": "uart_command_demo",
+      "BuildOutput": [],
+      "ExitCode": 0,
+      "Output": [
+        "[PASS] START has no payload",
+        "[PASS] STOP has no payload",
+        "[PASS] SET_POSITION has four payload bytes",
+        "[PASS] CLEAR_FAULT has no payload",
+        "[PASS] HEARTBEAT has no payload",
+        "[PASS] GET_STATUS has no payload",
+        "[PASS] START rejects payload",
+        "[PASS] STOP rejects payload",
+        "[PASS] SET_POSITION rejects zero bytes",
+        "[PASS] SET_POSITION rejects three bytes",
+        "[PASS] SET_POSITION rejects five bytes",
+        "[PASS] CLEAR_FAULT rejects payload",
+        "[PASS] HEARTBEAT rejects payload",
+        "[PASS] GET_STATUS rejects payload",
+        "[PASS] unknown command 00 rejected",
+        "[PASS] unknown command FF rejected",
+        "[PASS] oversize payload length rejected",
+        "[PASS] null frame rejected",
+        "Checks: 18, failed: 0"
+      ]
+    },
+    {
+      "Target": "uart_stream_demo",
+      "BuildOutput": [],
+      "ExitCode": 0,
+      "Output": [
+        "[PASS] reset clears candidate count",
+        "[PASS] no output before final byte",
+        "[PASS] final byte produces START then empties candidate",
+        "[PASS] one frame split across two input chunks",
+        "[PASS] two frames back to back",
+        "[PASS] noise before header ignored",
+        "[PASS] AA AA 55 keeps second AA",
+        "[PASS] bad version discarded before next frame",
+        "[PASS] oversize length discarded before next frame",
+        "[PASS] bad CRC candidate followed by valid frame",
+        "[PASS] header inside payload stays payload",
+        "[PASS] maximum frame fits fixed buffer",
+        "[PASS] reset discards unfinished candidate",
+        "[PASS] null parser rejected without output write",
+        "[PASS] null output rejected without consuming byte",
+        "[PASS] two parser instances retain independent candidates",
+        "[PASS] reset makes valid START independent of old buffer contents",
+        "[PASS] invalid second header byte resets immediately",
+        "[PASS] invalid version resets immediately",
+        "[PASS] oversize length resets immediately",
+        "[PASS] complete bad CRC candidate resets immediately",
+        "Checks: 21, failed: 0"
+      ]
+    },
+    {
+      "Target": "uart_protocol_demo",
+      "BuildOutput": [],
+      "ExitCode": 0,
+      "Output": [
+        "[PASS] CRC fixed text -> 0x29B1",
+        "[PASS] CRC empty input -> 0xFFFF",
+        "[PASS] CRC binary input -> 0xB346",
+        "[PASS] CRC null data rejected unchanged",
+        "[PASS] CRC null output rejected",
+        "[PASS] START frame",
+        "[PASS] positive position bytes",
+        "[PASS] negative position bytes",
+        "[PASS] unknown command stays opaque at frame layer",
+        "[PASS] header bytes inside payload",
+        "[PASS] maximum 32-byte payload",
+        "[PASS] null frame data",
+        "[PASS] null frame output",
+        "[PASS] too short (0 bytes), output unchanged",
+        "[PASS] too short (1 bytes), output unchanged",
+        "[PASS] too short (2 bytes), output unchanged",
+        "[PASS] too short (3 bytes), output unchanged",
+        "[PASS] too short (4 bytes), output unchanged",
+        "[PASS] too short (5 bytes), output unchanged",
+        "[PASS] too short (6 bytes), output unchanged",
+        "[PASS] too short (7 bytes), output unchanged",
+        "[PASS] wrong first header byte",
+        "[PASS] wrong second header byte",
+        "[PASS] unsupported version",
+        "[PASS] payload length 33 exceeds buffer",
+        "[PASS] payload length 255 rejected before indexing",
+        "[PASS] declared length differs from supplied bytes",
+        "[PASS] truncated payload frame",
+        "[PASS] trailing byte is not part of one frame",
+        "[PASS] wrong CRC",
+        "[PASS] payload changed without updating CRC",
+        "[PASS] CRC byte order reversed",
+        "Checks: 32, failed: 0"
+      ]
+    }
+  ],
+  "counts": {
+    "command_pass": 18,
+    "stream_pass": 21,
+    "frame_pass": 32,
+    "total_host_protocol_checks": 71
+  },
+  "cleanup": [
+    "if spacing",
+    "return spacing",
+    "remove unreachable final return after exhaustive switch/default",
+    "replace exercise comments"
+  ],
+  "original_hashes": [
+    {
+      "Path": "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\src\\uart_protocol.c",
+      "SHA256": "4AF1EFE2030B4E437D2D444CCD5F404A1A2EDA90152A0E6F2804C77973ADE2F8"
+    },
+    {
+      "Path": "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\src\\uart_protocol.h",
+      "SHA256": "958E1EF3B2EB20BDEABCCA227B7608FCF986486DC37C91C41ABB12D3A9891D39"
+    },
+    {
+      "Path": "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\tests\\uart_command_demo.c",
+      "SHA256": "FAE0ED3F292EABBB9AEE001991E033BCD28EDB5B6CA44B384749DED5E0EA0100"
+    },
+    {
+      "Path": "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\tests\\uart_stream_demo.c",
+      "SHA256": "CB7E38A66CD3C15AA0878C0FE898362650431B37EE877CDD809AD367F5F7E3DA"
+    },
+    {
+      "Path": "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\tests\\uart_protocol_demo.c",
+      "SHA256": "68ACCF8CF7710B2F10B237273530D19E24DB2A948F8019190ACB3E1D71B85FBC"
+    },
+    {
+      "Path": "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\README.md",
+      "SHA256": "EC4092FEF02268892BA7F9C4274462ECB49AF205E565FAFF4A6AF8C25B48797C"
+    },
+    {
+      "Path": "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\docs\\architecture.md",
+      "SHA256": "AB643503137EA7D9FE551D448520222B7E7DBFC669E889E4EC079EC694D6D4EF"
+    },
+    {
+      "Path": "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\docs\\hardware.md",
+      "SHA256": "6CF5D88ED5A40CBB29101823472E297A6425FC70064DC7749D9ABEB127F5C01D"
+    },
+    {
+      "Path": "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\docs\\development_log.md",
+      "SHA256": "876442EE56BC89DCF418BC3B2A93818B68B4A8BB31489D00A20759F1498B8F14"
+    },
+    {
+      "Path": "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\docs\\design_decisions.md",
+      "SHA256": "93F1A49B4C69D1432D743B44E9CB4106DD135734376628B0C9C8A9D2360A3553"
+    },
+    {
+      "Path": "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\docs\\test_report.md",
+      "SHA256": "D472323B0AFCD7979BA8C620219159662BE2EE5E30D55056C4C35C4FA6CA0C15"
+    },
+    {
+      "Path": "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\docs\\interview_notes.md",
+      "SHA256": "B7901FC57FCB1F21B5570AFCF4A7A7D05ABC4989706546F2B93C8617C95C7735"
+    },
+    {
+      "Path": "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\docs\\uart_protocol.md",
+      "SHA256": "382F75A57467E1C82389F2C52841D94F36A86A16B225544009576E426CDB9028"
+    },
+    {
+      "Path": "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\docs\\uart_stream.md",
+      "SHA256": "195347CFA33C67113E471E42EE299BF4E742D90F4EA27DD2C32C5789D2013B2F"
+    }
+  ],
+  "source_before_sha256": "4AF1EFE2030B4E437D2D444CCD5F404A1A2EDA90152A0E6F2804C77973ADE2F8",
+  "source_after_sha256": "E7698F8E979D63DE6C2F56F7E4400ED624889C726164A5699DFEB22E17F4D217",
+  "installed_checks": [
+    {
+      "BuildDirectory": "build",
+      "BuildSucceeded": true,
+      "BuildWarnings": 0,
+      "Runs": [
+        {
+          "Target": "uart_command_demo",
+          "ExitCode": 0,
+          "Summary": "Checks: 18, failed: 0"
+        },
+        {
+          "Target": "uart_stream_demo",
+          "ExitCode": 0,
+          "Summary": "Checks: 21, failed: 0"
+        },
+        {
+          "Target": "uart_protocol_demo",
+          "ExitCode": 0,
+          "Summary": "Checks: 32, failed: 0"
+        }
+      ]
+    },
+    {
+      "BuildDirectory": "cmake-build-debug",
+      "BuildSucceeded": true,
+      "BuildWarnings": 0,
+      "Runs": [
+        {
+          "Target": "uart_command_demo",
+          "ExitCode": 0,
+          "Summary": "Checks: 18, failed: 0"
+        },
+        {
+          "Target": "uart_stream_demo",
+          "ExitCode": 0,
+          "Summary": "Checks: 21, failed: 0"
+        },
+        {
+          "Target": "uart_protocol_demo",
+          "ExitCode": 0,
+          "Summary": "Checks: 32, failed: 0"
+        }
+      ]
+    }
+  ],
+  "installed_check_evidence": "Actual build and run summaries from install_command_closeout.ps1 before its evidence-save error; all six runs completed successfully.",
+  "not_run": [
+    "control/application",
+    "Python model",
+    "STM32",
+    "physical UART/CAN"
+  ],
+  "not_implemented": [
+    "position integer decoding and range",
+    "command execution",
+    "ACK/status encoding",
+    "communication timestamp"
+  ]
+}

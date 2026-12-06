@@ -1,0 +1,15 @@
+ninja: no work to do.
+test_checker_detects_corrupt_voltage_and_snapshot (__main__.PositionChecks.test_checker_detects_corrupt_voltage_and_snapshot) ... ok
+test_control_call_count_time_grid_and_sample_hold (__main__.PositionChecks.test_control_call_count_time_grid_and_sample_hold) ... ok
+test_false_c_return_is_not_reported_as_success (__main__.PositionChecks.test_false_c_return_is_not_reported_as_success) ... ok
+test_fresh_state_makes_repeated_runs_identical (__main__.PositionChecks.test_fresh_state_makes_repeated_runs_identical) ... ok
+test_invalid_profiles_and_configuration_rejected_before_c_call (__main__.PositionChecks.test_invalid_profiles_and_configuration_rejected_before_c_call) ... ok
+test_native_abi_two_ticks_reset_snapshot_and_instances (__main__.PositionChecks.test_native_abi_two_ticks_reset_snapshot_and_instances) ... ok
+test_settling_requires_both_bands_and_final_one_second (__main__.PositionChecks.test_settling_requires_both_bands_and_final_one_second) ... ok
+test_six_dynamic_scenarios (__main__.PositionChecks.test_six_dynamic_scenarios) ... ok
+test_zero_capability_stays_at_rest_without_claiming_target_reached (__main__.PositionChecks.test_zero_capability_stays_at_rest_without_claiming_target_reached) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.353s
+
+OK

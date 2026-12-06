@@ -1,0 +1,142 @@
+{
+  "date": "2026-11-28",
+  "scope": "uart_transport_start lifecycle review only",
+  "source_path": "firmware/PID_Motor_ContolSystem/Core/Src/uart_transport.c",
+  "original_sha256": "dfd896488316d683e9f9f1b09428006e03b8b72bd071e6725a94e2e0d7c9cca7",
+  "fixed_sha256": "5c0b47001c70064f84aafeaa9d9f67debbe2b9165765413d36fa6e888d66f495",
+  "original_source": "#include \"uart_transport.h\"\n\n#include \"usart.h\"\n\n#include \"FreeRTOS.h\"\n#include \"stream_buffer.h\"\n#include \"semphr.h\"\n\n/* TODO：文件内保存DMA数组、RX流缓冲、TX完成信号量、上次DMA位置及溢出状态。\n * 本文件是本轮练习框架，尚未接入生成的两个任务。\n */\n\nstatic uint8_t rx_dma_buffer[UART_TRANSPORT_RX_DMA_SIZE];\n\nstatic StreamBufferHandle_t rx_stream = NULL;\nstatic SemaphoreHandle_t tx_done = NULL;\n\nstatic uint16_t rx_previous = 0;\n\nstatic volatile bool rx_overflow = false;\nstatic volatile uint32_t rx_overflow_count = 0;\n\nbool uart_transport_start(void)\n{\n    /* TODO：创建对象，初始化位置，再启动ReceiveToIdle循环DMA并检查结果。 */\n    if (rx_stream != NULL || tx_done != NULL)\n    {\n        return false;\n    }\n    rx_stream = xStreamBufferCreate(\n    UART_TRANSPORT_RX_STREAM_SIZE, 1);\n    if (rx_stream == NULL)\n    {\n        return false;\n    }\n    tx_done = xSemaphoreCreateBinary();\n    if (tx_done == NULL)\n    {\n        vStreamBufferDelete(rx_stream);\n        rx_stream = NULL;\n        return false;\n    }\n    rx_previous = 0;\n    rx_overflow = false;\n    rx_overflow_count = 0;\n    HAL_StatusTypeDef status = HAL_UARTEx_ReceiveToIdle_DMA(&huart2,rx_dma_buffer,UART_TRANSPORT_RX_DMA_SIZE);\n    if (status != HAL_OK)\n    {\n        vSemaphoreDelete(tx_done);\n        vStreamBufferDelete(rx_stream);\n        rx_stream = NULL;\n        tx_done = NULL;\n        return false;\n    }\n    HAL_UART_AbortReceive(&huart2);\n    vSemaphoreDelete(tx_done);\n    vStreamBufferDelete(rx_stream);\n    return true;\n}\n\nsize_t uart_transport_read(uint8_t *data, size_t capacity)\n{\n    if (data == NULL || capacity == 0)\n    {\n        return 0;\n    }\n    /* TODO：检查溢出锁存，非阻塞读取RX流缓冲并返回真实长度。 */\n    return 0;\n}\n\nbool uart_transport_send(const uint8_t *data, size_t length)\n{\n    if (data == NULL || length == 0 || length > UINT16_MAX)\n    {\n        return false;\n    }\n    /* TODO：清旧完成信号，启动DMA，限时等待；失败时保证DMA不再读此缓冲。 */\n    return false;\n}\n\nvoid HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)\n{\n    if (huart == NULL || huart->Instance != USART2 || Size == 0 ||\n        Size > UART_TRANSPORT_RX_DMA_SIZE)\n    {\n        return;\n    }\n    /* TODO：Size是DMA位置；按上次位置复制新增片段，绕回分两段，重复位置忽略。\n     * FromISR写入长度不足就锁存RX溢出，不运行协议或修改MotionApp。\n     */\n}\n\nvoid HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart)\n{\n    if (huart == NULL || huart->Instance != USART2)\n    {\n        return;\n    }\n    /* TODO：FromISR释放发送完成信号量，并按需要请求切换任务。 */\n}\n",
+  "fixed_source": "#include \"uart_transport.h\"\n\n#include \"usart.h\"\n\n#include \"FreeRTOS.h\"\n#include \"stream_buffer.h\"\n#include \"semphr.h\"\n\n/* TODO：文件内保存DMA数组、RX流缓冲、TX完成信号量、上次DMA位置及溢出状态。\n * 本文件是本轮练习框架，尚未接入生成的两个任务。\n */\n\nstatic uint8_t rx_dma_buffer[UART_TRANSPORT_RX_DMA_SIZE];\n\nstatic StreamBufferHandle_t rx_stream = NULL;\nstatic SemaphoreHandle_t tx_done = NULL;\n\nstatic uint16_t rx_previous = 0;\n\nstatic volatile bool rx_overflow = false;\nstatic volatile uint32_t rx_overflow_count = 0;\n\nbool uart_transport_start(void)\n{\n    /* 对象存在时保留当前通道，不重复创建或复位。 */\n    if (rx_stream != NULL || tx_done != NULL)\n    {\n        return false;\n    }\n    rx_stream = xStreamBufferCreate(UART_TRANSPORT_RX_STREAM_SIZE, 1);\n    if (rx_stream == NULL)\n    {\n        return false;\n    }\n    tx_done = xSemaphoreCreateBinary();\n    if (tx_done == NULL)\n    {\n        vStreamBufferDelete(rx_stream);\n        rx_stream = NULL;\n        return false;\n    }\n    rx_previous = 0;\n    rx_overflow = false;\n    rx_overflow_count = 0;\n    HAL_StatusTypeDef status = HAL_UARTEx_ReceiveToIdle_DMA(\n        &huart2, rx_dma_buffer, UART_TRANSPORT_RX_DMA_SIZE);\n    if (status != HAL_OK)\n    {\n        /* 先停止接收，确认回调不再使用对象后才释放。 */\n        if (HAL_UART_AbortReceive(&huart2) != HAL_OK)\n        {\n            Error_Handler();\n            return false;\n        }\n        vSemaphoreDelete(tx_done);\n        tx_done = NULL;\n        vStreamBufferDelete(rx_stream);\n        rx_stream = NULL;\n        return false;\n    }\n    /* 成功后保留DMA和对象，供后续回调与任务使用。 */\n    return true;\n}\n\nsize_t uart_transport_read(uint8_t *data, size_t capacity)\n{\n    if (data == NULL || capacity == 0)\n    {\n        return 0;\n    }\n    /* TODO：检查溢出锁存，非阻塞读取RX流缓冲并返回真实长度。 */\n    return 0;\n}\n\nbool uart_transport_send(const uint8_t *data, size_t length)\n{\n    if (data == NULL || length == 0 || length > UINT16_MAX)\n    {\n        return false;\n    }\n    /* TODO：清旧完成信号，启动DMA，限时等待；失败时保证DMA不再读此缓冲。 */\n    return false;\n}\n\nvoid HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)\n{\n    if (huart == NULL || huart->Instance != USART2 || Size == 0 ||\n        Size > UART_TRANSPORT_RX_DMA_SIZE)\n    {\n        return;\n    }\n    /* TODO：Size是DMA位置；按上次位置复制新增片段，绕回分两段，重复位置忽略。\n     * FromISR写入长度不足就锁存RX溢出，不运行协议或修改MotionApp。\n     */\n}\n\nvoid HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart)\n{\n    if (huart == NULL || huart->Instance != USART2)\n    {\n        return;\n    }\n    /* TODO：FromISR释放发送完成信号量，并按需要请求切换任务。 */\n}\n",
+  "test_harness": "\n#include <stdio.h>\n#include <stdbool.h>\n#include <string.h>\n#include <setjmp.h>\n#ifndef TRANSPORT_SOURCE\n#define TRANSPORT_SOURCE \"uart_transport.c\"\n#endif\n#include TRANSPORT_SOURCE\n\nUART_HandleTypeDef huart2 = { USART2 };\nstatic int stream_token, sem_token;\nstatic jmp_buf fatal_jump;\nstatic struct {\n    bool fail_stream, fail_sem, dma_active, stream_live, sem_live, partial_start;\n    HAL_StatusTypeDef start_result, abort_result;\n    unsigned stream_create, sem_create, start_calls, abort_calls;\n    unsigned stream_delete, sem_delete, unsafe_delete, error_calls, bad_arguments;\n} fake;\nStreamBufferHandle_t xStreamBufferCreate(size_t size, size_t trigger) {\n    ++fake.stream_create;\n    if (size != UART_TRANSPORT_RX_STREAM_SIZE || trigger != 1) ++fake.bad_arguments;\n    if (fake.fail_stream) return NULL;\n    fake.stream_live = true;\n    return &stream_token;\n}\nSemaphoreHandle_t xSemaphoreCreateBinary(void) {\n    ++fake.sem_create;\n    if (fake.fail_sem) return NULL;\n    fake.sem_live = true;\n    return &sem_token;\n}\nvoid vStreamBufferDelete(StreamBufferHandle_t h) {\n    ++fake.stream_delete;\n    if (h != &stream_token || !fake.stream_live) ++fake.bad_arguments;\n    if (fake.dma_active) ++fake.unsafe_delete;\n    fake.stream_live = false;\n}\nvoid vSemaphoreDelete(SemaphoreHandle_t h) {\n    ++fake.sem_delete;\n    if (h != &sem_token || !fake.sem_live) ++fake.bad_arguments;\n    if (fake.dma_active) ++fake.unsafe_delete;\n    fake.sem_live = false;\n}\nHAL_StatusTypeDef HAL_UARTEx_ReceiveToIdle_DMA(UART_HandleTypeDef *h, uint8_t *p, uint16_t n) {\n    ++fake.start_calls;\n    if (h != &huart2 || p != rx_dma_buffer || n != UART_TRANSPORT_RX_DMA_SIZE ||\n        !fake.stream_live || !fake.sem_live || rx_previous != 0 || rx_overflow || rx_overflow_count != 0)\n        ++fake.bad_arguments;\n    fake.dma_active = fake.start_result == HAL_OK || fake.partial_start;\n    return fake.start_result;\n}\nHAL_StatusTypeDef HAL_UART_AbortReceive(UART_HandleTypeDef *h) {\n    ++fake.abort_calls;\n    if (h != &huart2) ++fake.bad_arguments;\n    if (fake.abort_result == HAL_OK) fake.dma_active = false;\n    return fake.abort_result;\n}\nvoid Error_Handler(void) { ++fake.error_calls; longjmp(fatal_jump, 1); }\nstatic void reset_case(void) {\n    memset(&fake, 0, sizeof fake);\n    fake.start_result = HAL_OK; fake.abort_result = HAL_OK;\n    rx_stream = NULL; tx_done = NULL;\n    rx_previous = 37; rx_overflow = true; rx_overflow_count = 12;\n}\nstatic bool call_start(bool *result) {\n    if (setjmp(fatal_jump) != 0) return false;\n    *result = uart_transport_start();\n    return true;\n}\nstatic int checks, failures;\nstatic void check(const char *name, bool ok) {\n    ++checks;\n    if (!ok) ++failures;\n    printf(\"[%s] %s\\n\", ok ? \"PASS\" : \"FAIL\", name);\n}\nint main(void) {\n    bool result = false, returned;\n    reset_case(); returned = call_start(&result);\n    check(\"success retains both objects and active DMA\", returned && result && fake.stream_live && fake.sem_live &&\n        rx_stream == &stream_token && tx_done == &sem_token && fake.dma_active &&\n        fake.abort_calls == 0 && fake.stream_delete == 0 && fake.sem_delete == 0 && fake.bad_arguments == 0);\n\n    reset_case(); rx_stream = &stream_token; tx_done = &sem_token;\n    fake.stream_live = fake.sem_live = fake.dma_active = true;\n    returned = call_start(&result);\n    check(\"repeat call preserves running channel and position\", returned && !result && fake.stream_live && fake.sem_live && fake.dma_active &&\n        fake.stream_create == 0 && fake.sem_create == 0 && fake.start_calls == 0 && fake.abort_calls == 0 &&\n        fake.stream_delete == 0 && fake.sem_delete == 0 && rx_previous == 37 && rx_overflow && rx_overflow_count == 12);\n\n    reset_case(); rx_stream = &stream_token; fake.stream_live = true;\n    returned = call_start(&result);\n    check(\"one existing handle also rejects reinitialization\", returned && !result && rx_stream == &stream_token && tx_done == NULL &&\n        fake.stream_create == 0 && fake.sem_create == 0 && fake.stream_delete == 0 && fake.start_calls == 0);\n\n    reset_case(); fake.fail_stream = true; returned = call_start(&result);\n    check(\"stream allocation failure leaves no objects\", returned && !result && rx_stream == NULL && tx_done == NULL &&\n        fake.sem_create == 0 && fake.start_calls == 0 && fake.stream_delete == 0 && fake.sem_delete == 0);\n\n    reset_case(); fake.fail_sem = true; returned = call_start(&result);\n    check(\"semaphore allocation failure frees stream exactly once\", returned && !result && rx_stream == NULL && tx_done == NULL &&\n        fake.stream_delete == 1 && fake.sem_delete == 0 && !fake.stream_live && !fake.sem_live && fake.start_calls == 0 && fake.bad_arguments == 0);\n\n    reset_case(); fake.start_result = HAL_ERROR; fake.partial_start = true; returned = call_start(&result);\n    check(\"start error stops partial DMA before deleting objects\", returned && !result && fake.abort_calls == 1 && !fake.dma_active &&\n        fake.stream_delete == 1 && fake.sem_delete == 1 && fake.unsafe_delete == 0 && fake.bad_arguments == 0 && rx_stream == NULL && tx_done == NULL);\n\n    reset_case(); fake.start_result = HAL_ERROR; fake.partial_start = true; fake.abort_result = HAL_TIMEOUT;\n    returned = call_start(&result);\n    check(\"abort error enters fatal handler without freeing live objects\", !returned && fake.error_calls == 1 && fake.abort_calls == 1 &&\n        fake.dma_active && fake.stream_live && fake.sem_live && fake.stream_delete == 0 && fake.sem_delete == 0 && fake.unsafe_delete == 0);\n\n    reset_case(); fake.start_result = HAL_ERROR; fake.partial_start = true;\n    returned = call_start(&result);\n    bool first_failed_cleanly = returned && !result && rx_stream == NULL && tx_done == NULL && !fake.stream_live && !fake.sem_live && !fake.dma_active;\n    fake.start_result = HAL_OK; fake.partial_start = false;\n    returned = call_start(&result);\n    check(\"retry after cleaned failure creates a working channel\", first_failed_cleanly && returned && result && fake.stream_live && fake.sem_live &&\n        fake.dma_active && fake.start_calls == 2 && fake.stream_create == 2 && fake.sem_create == 2 && fake.unsafe_delete == 0);\n    printf(\"Scenarios: %d, failures: %d\\n\", checks, failures);\n    return failures != 0;\n}\n",
+  "mock_headers": {
+    "FreeRTOS.h": "#ifndef TEST_FREERTOS_H\n#define TEST_FREERTOS_H\n#include <stddef.h>\n#include <stdint.h>\n#endif\n",
+    "semphr.h": "typedef void *SemaphoreHandle_t;\nSemaphoreHandle_t xSemaphoreCreateBinary(void);\nvoid vSemaphoreDelete(SemaphoreHandle_t handle);\n",
+    "stream_buffer.h": "#include <stddef.h>\ntypedef void *StreamBufferHandle_t;\nStreamBufferHandle_t xStreamBufferCreate(size_t size, size_t trigger);\nvoid vStreamBufferDelete(StreamBufferHandle_t handle);\n",
+    "usart.h": "#include <stdint.h>\ntypedef enum { HAL_OK=0, HAL_ERROR=1, HAL_BUSY=2, HAL_TIMEOUT=3 } HAL_StatusTypeDef;\ntypedef struct { void *Instance; } UART_HandleTypeDef;\n#define USART2 ((void *)(uintptr_t)0x40004400u)\nextern UART_HandleTypeDef huart2;\nHAL_StatusTypeDef HAL_UARTEx_ReceiveToIdle_DMA(UART_HandleTypeDef *, uint8_t *, uint16_t);\nHAL_StatusTypeDef HAL_UART_AbortReceive(UART_HandleTypeDef *);\nvoid Error_Handler(void);\n"
+  },
+  "mock_results": [
+    {
+      "variant": "before",
+      "compile_command": [
+        "D:\\develop\\CLion 2026.2.3.1\\bin\\mingw\\bin\\gcc.exe",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-IC:\\Users\\29843\\AppData\\Local\\Temp\\uart-start-review-11613e0a\\mocks",
+        "-ID:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\firmware\\PID_Motor_ContolSystem\\Core\\Inc",
+        "-DTRANSPORT_SOURCE=\"original.c\"",
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\uart-start-review-11613e0a\\harness.c",
+        "-o",
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\uart-start-review-11613e0a\\before.exe"
+      ],
+      "compile_exit": 0,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "run_exit": 1,
+      "stdout": "[FAIL] success retains both objects and active DMA\n[PASS] repeat call preserves running channel and position\n[PASS] one existing handle also rejects reinitialization\n[PASS] stream allocation failure leaves no objects\n[PASS] semaphore allocation failure frees stream exactly once\n[FAIL] start error stops partial DMA before deleting objects\n[FAIL] abort error enters fatal handler without freeing live objects\n[FAIL] retry after cleaned failure creates a working channel\nScenarios: 8, failures: 4\n",
+      "stderr": ""
+    },
+    {
+      "variant": "after",
+      "compile_command": [
+        "D:\\develop\\CLion 2026.2.3.1\\bin\\mingw\\bin\\gcc.exe",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-IC:\\Users\\29843\\AppData\\Local\\Temp\\uart-start-review-11613e0a\\mocks",
+        "-ID:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\firmware\\PID_Motor_ContolSystem\\Core\\Inc",
+        "-DTRANSPORT_SOURCE=\"uart_transport.c\"",
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\uart-start-review-11613e0a\\harness.c",
+        "-o",
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\uart-start-review-11613e0a\\after.exe"
+      ],
+      "compile_exit": 0,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "run_exit": 0,
+      "stdout": "[PASS] success retains both objects and active DMA\n[PASS] repeat call preserves running channel and position\n[PASS] one existing handle also rejects reinitialization\n[PASS] stream allocation failure leaves no objects\n[PASS] semaphore allocation failure frees stream exactly once\n[PASS] start error stops partial DMA before deleting objects\n[PASS] abort error enters fatal handler without freeing live objects\n[PASS] retry after cleaned failure creates a working channel\nScenarios: 8, failures: 0\n",
+      "stderr": ""
+    }
+  ],
+  "arm_single_file_compile": {
+    "command": [
+      "D:\\develop\\env\\DevEnv\\GNU-tools-for-STM32\\bin\\arm-none-eabi-gcc.exe",
+      "-mcpu=cortex-m3",
+      "-mthumb",
+      "-mfloat-abi=soft",
+      "-std=gnu11",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-O0",
+      "-g3",
+      "-DDEBUG",
+      "-DSTM32F103xB",
+      "-DUSE_HAL_DRIVER",
+      "-ID:/develop/FreeRTOS/PID_Motor_ContolSystem/firmware/PID_Motor_ContolSystem/../../src",
+      "-ID:/develop/FreeRTOS/PID_Motor_ContolSystem/firmware/PID_Motor_ContolSystem/cmake/stm32cubemx/../../Core/Inc",
+      "-ID:/develop/FreeRTOS/PID_Motor_ContolSystem/firmware/PID_Motor_ContolSystem/cmake/stm32cubemx/../../Drivers/STM32F1xx_HAL_Driver/Inc",
+      "-ID:/develop/FreeRTOS/PID_Motor_ContolSystem/firmware/PID_Motor_ContolSystem/cmake/stm32cubemx/../../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy",
+      "-ID:/develop/FreeRTOS/PID_Motor_ContolSystem/firmware/PID_Motor_ContolSystem/cmake/stm32cubemx/../../Middlewares/Third_Party/FreeRTOS/Source/include",
+      "-ID:/develop/FreeRTOS/PID_Motor_ContolSystem/firmware/PID_Motor_ContolSystem/cmake/stm32cubemx/../../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2",
+      "-ID:/develop/FreeRTOS/PID_Motor_ContolSystem/firmware/PID_Motor_ContolSystem/cmake/stm32cubemx/../../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3",
+      "-ID:/develop/FreeRTOS/PID_Motor_ContolSystem/firmware/PID_Motor_ContolSystem/cmake/stm32cubemx/../../Drivers/CMSIS/Device/ST/STM32F1xx/Include",
+      "-ID:/develop/FreeRTOS/PID_Motor_ContolSystem/firmware/PID_Motor_ContolSystem/cmake/stm32cubemx/../../Drivers/CMSIS/Include",
+      "-c",
+      "C:\\Users\\29843\\AppData\\Local\\Temp\\uart-start-review-11613e0a\\uart_transport.c",
+      "-o",
+      "C:\\Users\\29843\\AppData\\Local\\Temp\\uart-start-review-11613e0a\\uart_transport_arm.o"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "workspace_builds": [
+    {
+      "command": [
+        "D:\\develop\\CLion 2026.2.3.1\\bin\\cmake\\win\\x64\\bin\\cmake.exe",
+        "--build",
+        "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\firmware\\PID_Motor_ContolSystem\\build\\Debug"
+      ],
+      "exit": 0,
+      "stdout": "[1/45] Building ASM object CMakeFiles/PID_Motor_ContolSystem.dir/startup_stm32f103xb.s.obj\n[2/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/sysmem.c.obj\n[3/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/D_/develop/FreeRTOS/PID_Motor_ContolSystem/src/speed_controller.c.obj\n[4/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/D_/develop/FreeRTOS/PID_Motor_ContolSystem/src/position_controller.c.obj\n[5/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/D_/develop/FreeRTOS/PID_Motor_ContolSystem/src/comm_watchdog.c.obj\n[6/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/gpio.c.obj\n[7/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/D_/develop/FreeRTOS/PID_Motor_ContolSystem/src/uart_protocol.c.obj\n[8/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/D_/develop/FreeRTOS/PID_Motor_ContolSystem/src/motion_app.c.obj\n[9/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/D_/develop/FreeRTOS/PID_Motor_ContolSystem/src/uart_command.c.obj\n[10/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/main.c.obj\n[11/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/syscalls.c.obj\n[12/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/usart.c.obj\n[13/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/dma.c.obj\n[14/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/stm32f1xx_it.c.obj\n[15/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/stm32f1xx_hal_msp.c.obj\n[16/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/freertos.c.obj\n[17/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/stm32f1xx_hal_timebase_tim.c.obj\n[18/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/uart_transport.c.obj\n[19/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/D_/develop/FreeRTOS/PID_Motor_ContolSystem/src/uart_service.c.obj\n[20/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c.obj\n[21/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f1xx.c.obj\n[22/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c.obj\n[23/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/croutine.c.obj\n[24/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.obj\n[25/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c.obj\n[26/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c.obj\n[27/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/event_groups.c.obj\n[28/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.obj\n[29/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c.obj\n[30/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c.obj\n[31/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c.obj\n[32/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c.obj\n[33/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c.obj\n[34/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c.obj\n[35/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/list.c.obj\n[36/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj\n[37/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c.obj\n[38/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/port.c.obj\n[39/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/queue.c.obj\n[40/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj\n[41/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c.obj\n[42/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj\n[43/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj\n[44/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c.obj\n[45/45] Linking C executable PID_Motor_ContolSystem.elf\nMemory region         Used Size  Region Size  %age Used\n             RAM:       13472 B        20 KB     65.78%\n           FLASH:       21588 B        64 KB     32.94%\n",
+      "stderr": ""
+    }
+  ],
+  "board_test": "NOT_PERFORMED",
+  "transport_remaining": "read/send/RX callback/TX callback TODO; tasks not connected",
+  "old_host_core_tests": "not rerun; src unchanged",
+  "protected_unchanged_sha256": {
+    "CMakeLists.txt": "645aa6b050816bf890f21652e4027c1676d9df96a79078334bf60d062c0e708d",
+    "src\\comm_watchdog.c": "a2794ebf3d73bf4de01dfe3b70efd18b586712a6957d86d3a209e0c72c433083",
+    "src\\comm_watchdog.h": "81e97e6b31834058d7cc18d5720e0ee75091148687d2be262c415bda573f8812",
+    "src\\motion_app.c": "b5ec9676a8380fda1669aceafad876c607a84285fd4ea07ebecfea198a493369",
+    "src\\motion_app.h": "37dad906281acca57efcdf34ec62ad7e9f65e91468846d3a3fdf1e987ef29796",
+    "src\\position_controller.c": "fd799b37f037b353db99377181b1eb6ae783cb22f3131a8f9e528d4c511cb68f",
+    "src\\position_controller.h": "16ead336b7122a59caac9d67befea57cdb3fd42b2982dcc7c64865c6efe19734",
+    "src\\speed_controller.c": "aeb6b08558519b601d3010286f3bcddde4e696c8511dd762d72fbef22db56084",
+    "src\\speed_controller.h": "e7d13360a506b0db7ba0a6c2d92f9e44e3c1379e0778120f55735185e808beed",
+    "src\\uart_command.c": "de56454529da97783ea7bb247cf86eaf48c9823501e4205a7de63477fd7eed60",
+    "src\\uart_command.h": "8e738649d84288d8c89fe1640c29a5ef1509ba7b272a73822622b8c0880e4dcd",
+    "src\\uart_protocol.c": "72760c27ca09382ffda8fe990823da383686d6d87fcc93c861ee0aa8e331d269",
+    "src\\uart_protocol.h": "3c9858a6994c8b810af753ca92cb44d38985c0c32203512b1decd111abe93ee9",
+    "src\\uart_service.c": "4e255bbe1dae0196a47c3de539ac1137aa36c7e0ac85911ca64cc8fb52a169cf",
+    "src\\uart_service.h": "6a638bdd864f3323b860da1d9cbb392b718048f2831892c4779c98431e9adc2b",
+    "firmware\\PID_Motor_ContolSystem\\PID_Motor_ContolSystem.ioc": "f793097eee0481a4616d554d67b51998201748443b22f1fc97ceb06ed00dba91",
+    "firmware\\PID_Motor_ContolSystem\\Core\\Src\\freertos.c": "c70b545ce63b0d417f64388f96296e25221da3c4d95c59cce03b1b04e97a905b",
+    "firmware\\PID_Motor_ContolSystem\\Core\\Src\\usart.c": "bb22a61113030d807b2afd9cfd4cc7e89c84044d1605480d7c1069cb9a08cead",
+    "firmware\\PID_Motor_ContolSystem\\Core\\Src\\stm32f1xx_it.c": "af7d888e189f0d5970a758c65ba5f8a9fdda1553804df1e265201b040615f37b"
+  },
+  "installed_sha256": {
+    "firmware/PID_Motor_ContolSystem/Core/Src/uart_transport.c": "5c0b47001c70064f84aafeaa9d9f67debbe2b9165765413d36fa6e888d66f495",
+    "README.md": "9ba23c60aa019f2ce1c9a1a3ccd4060b6b33291c978f14fa4e05717cd7a3fcec",
+    "docs/architecture.md": "ffbabce1c045c6eb87b3ebdfe68f1163a215e641a41b0a00df0e5d0bf445d623",
+    "docs/hardware.md": "78a2ef5acf3abc3d765f3021365ffddcc6eb04638c552db6929ac2416fcd95c8",
+    "docs/development_log.md": "d70faec88e3d801b14838e2cfe212f533a87708dbff9bbc085b473713aaadc3b",
+    "docs/design_decisions.md": "9bc08e190016b2173781664d4bb3ef95140f059d934af3d4daf423d2c74caec1",
+    "docs/test_report.md": "54d50972fc475ca2f544ea24ed1a50eeb2ceef926c24282414d1d508c99b6149",
+    "docs/interview_notes.md": "1113910d3a632396230c237234f67d3ddf7b2fb848cd8a5be74187653fbb5757",
+    "docs/stm32_uart_transport.md": "b9f0a327f92d45389c5b72a664a51ac30cbe855f5068fa4113535711e9f5b2e7"
+  }
+}

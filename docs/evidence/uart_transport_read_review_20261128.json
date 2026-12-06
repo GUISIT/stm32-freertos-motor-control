@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-28",
+  "scope": "uart_transport_read review and equivalent cleanup",
+  "source_path": "firmware/PID_Motor_ContolSystem/Core/Src/uart_transport.c",
+  "original_sha256": "e4b41ec04aeb5e3409dcbcee0b94bf115bdbc990f0290f8bd79fabce48e1bb24",
+  "fixed_sha256": "c9d4e9d596130dda999d3d904a34343d563cfa1eefd41ad444dea80849d5aec5",
+  "original_source": "#include \"uart_transport.h\"\r\n\r\n#include \"usart.h\"\r\n\r\n#include \"FreeRTOS.h\"\r\n#include \"stream_buffer.h\"\r\n#include \"semphr.h\"\r\n\r\n/* TODO：文件内保存DMA数组、RX流缓冲、TX完成信号量、上次DMA位置及溢出状态。\r\n * 本文件是本轮练习框架，尚未接入生成的两个任务。\r\n */\r\n\r\nstatic uint8_t rx_dma_buffer[UART_TRANSPORT_RX_DMA_SIZE];\r\n\r\nstatic StreamBufferHandle_t rx_stream = NULL;\r\nstatic SemaphoreHandle_t tx_done = NULL;\r\n\r\nstatic uint16_t rx_previous = 0;\r\n\r\nstatic volatile bool rx_overflow = false;\r\nstatic volatile uint32_t rx_overflow_count = 0;\r\n\r\nbool uart_transport_start(void)\r\n{\r\n    /* 对象存在时保留当前通道，不重复创建或复位。 */\r\n    if (rx_stream != NULL || tx_done != NULL)\r\n    {\r\n        return false;\r\n    }\r\n    rx_stream = xStreamBufferCreate(UART_TRANSPORT_RX_STREAM_SIZE, 1);\r\n    if (rx_stream == NULL)\r\n    {\r\n        return false;\r\n    }\r\n    tx_done = xSemaphoreCreateBinary();\r\n    if (tx_done == NULL)\r\n    {\r\n        vStreamBufferDelete(rx_stream);\r\n        rx_stream = NULL;\r\n        return false;\r\n    }\r\n    rx_previous = 0;\r\n    rx_overflow = false;\r\n    rx_overflow_count = 0;\r\n    HAL_StatusTypeDef status = HAL_UARTEx_ReceiveToIdle_DMA(\r\n        &huart2, rx_dma_buffer, UART_TRANSPORT_RX_DMA_SIZE);\r\n    if (status != HAL_OK)\r\n    {\r\n        /* 先停止接收，确认回调不再使用对象后才释放。 */\r\n        if (HAL_UART_AbortReceive(&huart2) != HAL_OK)\r\n        {\r\n            Error_Handler();\r\n            return false;\r\n        }\r\n        vSemaphoreDelete(tx_done);\r\n        tx_done = NULL;\r\n        vStreamBufferDelete(rx_stream);\r\n        rx_stream = NULL;\r\n        return false;\r\n    }\r\n    /* 成功后保留DMA和对象，供后续回调与任务使用。 */\r\n    return true;\r\n}\r\n\r\nsize_t uart_transport_read(uint8_t *data, size_t capacity)\r\n{\r\n    if (data == NULL || capacity == 0)\r\n    {\r\n        return 0;\r\n    }\r\n    /* TODO：检查溢出锁存，非阻塞读取RX流缓冲并返回真实长度。 */\r\n    if (data == NULL || capacity == 0)\r\n    {\r\n        return 0;\r\n    }\r\n    if (rx_stream == NULL || rx_overflow == true)\r\n    {\r\n        return 0;\r\n    }\r\n    size_t count = xStreamBufferReceive(rx_stream,data,capacity,0);\r\n    return count;\r\n}\r\n\r\nbool uart_transport_send(const uint8_t *data, size_t length)\r\n{\r\n    if (data == NULL || length == 0 || length > UINT16_MAX)\r\n    {\r\n        return false;\r\n    }\r\n    /* TODO：清旧完成信号，启动DMA，限时等待；失败时保证DMA不再读此缓冲。 */\r\n\r\n    return false;\r\n}\r\n\r\nvoid HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)\r\n{\r\n    if (huart == NULL || huart->Instance != USART2 || Size == 0 ||\r\n        Size > UART_TRANSPORT_RX_DMA_SIZE)\r\n    {\r\n        return;\r\n    }\r\n    /* TODO：Size是DMA位置；按上次位置复制新增片段，绕回分两段，重复位置忽略。\r\n     * FromISR写入长度不足就锁存RX溢出，不运行协议或修改MotionApp。\r\n     */\r\n}\r\n\r\nvoid HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart)\r\n{\r\n    if (huart == NULL || huart->Instance != USART2)\r\n    {\r\n        return;\r\n    }\r\n    /* TODO：FromISR释放发送完成信号量，并按需要请求切换任务。 */\r\n}\r\n",
+  "fixed_source": "#include \"uart_transport.h\"\n\n#include \"usart.h\"\n\n#include \"FreeRTOS.h\"\n#include \"stream_buffer.h\"\n#include \"semphr.h\"\n\n/* TODO：文件内保存DMA数组、RX流缓冲、TX完成信号量、上次DMA位置及溢出状态。\n * 本文件是本轮练习框架，尚未接入生成的两个任务。\n */\n\nstatic uint8_t rx_dma_buffer[UART_TRANSPORT_RX_DMA_SIZE];\n\nstatic StreamBufferHandle_t rx_stream = NULL;\nstatic SemaphoreHandle_t tx_done = NULL;\n\nstatic uint16_t rx_previous = 0;\n\nstatic volatile bool rx_overflow = false;\nstatic volatile uint32_t rx_overflow_count = 0;\n\nbool uart_transport_start(void)\n{\n    /* 对象存在时保留当前通道，不重复创建或复位。 */\n    if (rx_stream != NULL || tx_done != NULL)\n    {\n        return false;\n    }\n    rx_stream = xStreamBufferCreate(UART_TRANSPORT_RX_STREAM_SIZE, 1);\n    if (rx_stream == NULL)\n    {\n        return false;\n    }\n    tx_done = xSemaphoreCreateBinary();\n    if (tx_done == NULL)\n    {\n        vStreamBufferDelete(rx_stream);\n        rx_stream = NULL;\n        return false;\n    }\n    rx_previous = 0;\n    rx_overflow = false;\n    rx_overflow_count = 0;\n    HAL_StatusTypeDef status = HAL_UARTEx_ReceiveToIdle_DMA(&huart2, rx_dma_buffer, UART_TRANSPORT_RX_DMA_SIZE);\n    if (status != HAL_OK)\n    {\n        /* 先停止接收，确认回调不再使用对象后才释放。 */\n        if (HAL_UART_AbortReceive(&huart2) != HAL_OK)\n        {\n            Error_Handler();\n            return false;\n        }\n        vSemaphoreDelete(tx_done);\n        tx_done = NULL;\n        vStreamBufferDelete(rx_stream);\n        rx_stream = NULL;\n        return false;\n    }\n    /* 成功后保留DMA和对象，供后续回调与任务使用。 */\n    return true;\n}\n\nsize_t uart_transport_read(uint8_t *data, size_t capacity)\n{\n    if (data == NULL || capacity == 0)\n    {\n        return 0;\n    }\n    /* 未初始化或接收已溢出时，停止向协议层交付字节。 */\n    if (rx_stream == NULL || rx_overflow)\n    {\n        return 0;\n    }\n    size_t count = xStreamBufferReceive(rx_stream, data, capacity, 0);\n    return count;\n}\n\nbool uart_transport_send(const uint8_t *data, size_t length)\n{\n    if (data == NULL || length == 0 || length > UINT16_MAX)\n    {\n        return false;\n    }\n    /* TODO：清旧完成信号，启动DMA，限时等待；失败时保证DMA不再读此缓冲。 */\n\n    return false;\n}\n\nvoid HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)\n{\n    if (huart == NULL || huart->Instance != USART2 || Size == 0 ||\n        Size > UART_TRANSPORT_RX_DMA_SIZE)\n    {\n        return;\n    }\n    /* TODO：Size是DMA位置；按上次位置复制新增片段，绕回分两段，重复位置忽略。\n     * FromISR写入长度不足就锁存RX溢出，不运行协议或修改MotionApp。\n     */\n}\n\nvoid HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart)\n{\n    if (huart == NULL || huart->Instance != USART2)\n    {\n        return;\n    }\n    /* TODO：FromISR释放发送完成信号量，并按需要请求切换任务。 */\n}\n",
+  "changes": [
+    "remove duplicate data/capacity guard",
+    "equivalent bool condition and completed comment",
+    "single-line multi-argument calls with comma spacing"
+  ],
+  "workspace_builds": [
+    {
+      "command": [
+        "D:\\develop\\CLion 2026.2.3.1\\bin\\cmake\\win\\x64\\bin\\cmake.exe",
+        "--build",
+        "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\firmware\\PID_Motor_ContolSystem\\build\\Debug"
+      ],
+      "exit": 0,
+      "stdout": "[1/2] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/uart_transport.c.obj\n[2/2] Linking C executable PID_Motor_ContolSystem.elf\nMemory region         Used Size  Region Size  %age Used\n             RAM:       13472 B        20 KB     65.78%\n           FLASH:       21588 B        64 KB     32.94%\n",
+      "stderr": ""
+    }
+  ],
+  "dynamic_read_tests": "NOT_RUN",
+  "previous_start_mock_tests": "NOT_RERUN",
+  "core_host_tests": "NOT_RERUN",
+  "board_tests": "NOT_PERFORMED",
+  "next_exercise": "HAL_UARTEx_RxEventCallback only",
+  "protected_unchanged_sha256": {
+    "CMakeLists.txt": "645aa6b050816bf890f21652e4027c1676d9df96a79078334bf60d062c0e708d",
+    "src\\comm_watchdog.c": "a2794ebf3d73bf4de01dfe3b70efd18b586712a6957d86d3a209e0c72c433083",
+    "src\\comm_watchdog.h": "81e97e6b31834058d7cc18d5720e0ee75091148687d2be262c415bda573f8812",
+    "src\\motion_app.c": "b5ec9676a8380fda1669aceafad876c607a84285fd4ea07ebecfea198a493369",
+    "src\\motion_app.h": "37dad906281acca57efcdf34ec62ad7e9f65e91468846d3a3fdf1e987ef29796",
+    "src\\position_controller.c": "fd799b37f037b353db99377181b1eb6ae783cb22f3131a8f9e528d4c511cb68f",
+    "src\\position_controller.h": "16ead336b7122a59caac9d67befea57cdb3fd42b2982dcc7c64865c6efe19734",
+    "src\\speed_controller.c": "aeb6b08558519b601d3010286f3bcddde4e696c8511dd762d72fbef22db56084",
+    "src\\speed_controller.h": "e7d13360a506b0db7ba0a6c2d92f9e44e3c1379e0778120f55735185e808beed",
+    "src\\uart_command.c": "de56454529da97783ea7bb247cf86eaf48c9823501e4205a7de63477fd7eed60",
+    "src\\uart_command.h": "8e738649d84288d8c89fe1640c29a5ef1509ba7b272a73822622b8c0880e4dcd",
+    "src\\uart_protocol.c": "72760c27ca09382ffda8fe990823da383686d6d87fcc93c861ee0aa8e331d269",
+    "src\\uart_protocol.h": "3c9858a6994c8b810af753ca92cb44d38985c0c32203512b1decd111abe93ee9",
+    "src\\uart_service.c": "4e255bbe1dae0196a47c3de539ac1137aa36c7e0ac85911ca64cc8fb52a169cf",
+    "src\\uart_service.h": "6a638bdd864f3323b860da1d9cbb392b718048f2831892c4779c98431e9adc2b",
+    "firmware\\PID_Motor_ContolSystem\\PID_Motor_ContolSystem.ioc": "f793097eee0481a4616d554d67b51998201748443b22f1fc97ceb06ed00dba91",
+    "firmware\\PID_Motor_ContolSystem\\Core\\Src\\freertos.c": "c70b545ce63b0d417f64388f96296e25221da3c4d95c59cce03b1b04e97a905b",
+    "firmware\\PID_Motor_ContolSystem\\Core\\Src\\usart.c": "bb22a61113030d807b2afd9cfd4cc7e89c84044d1605480d7c1069cb9a08cead",
+    "firmware\\PID_Motor_ContolSystem\\Core\\Src\\stm32f1xx_it.c": "af7d888e189f0d5970a758c65ba5f8a9fdda1553804df1e265201b040615f37b"
+  },
+  "installed_sha256": {
+    "firmware/PID_Motor_ContolSystem/Core/Src/uart_transport.c": "c9d4e9d596130dda999d3d904a34343d563cfa1eefd41ad444dea80849d5aec5",
+    "README.md": "990de57312ba60e2085d10b9a1da4ce3311897380e77315071cd7fadcd2e2283",
+    "docs/architecture.md": "6cd5ffd2453d35c0d8ca70e66b1b246a6f7121e90d62c8206dd617bc24084989",
+    "docs/hardware.md": "c2e16ab829da7bbf6eb95afdd8dac737e5dc7ff0847eb24e113c1083b30f94bd",
+    "docs/development_log.md": "eb9ec4afbd1cb284e5b28133e998c2b7f019d0c1fb227e9ad49fd41d1461820c",
+    "docs/design_decisions.md": "83bb50187f3e50796c5e4e48f02f5109629c69fe14c6b0221df141b81bd5d5ae",
+    "docs/test_report.md": "781aaa2809f77c366165f7f261540467c938972da55579fdf8b62ee8eecdc392",
+    "docs/interview_notes.md": "f502433d2e08cba36d48da57a25c4fee8dca07758f6fcdd95b43e386658e86dd",
+    "docs/stm32_uart_transport.md": "057b79c7024ec7f225ffff47e25064a1b2dff3cb4dd4dfd40574b1af091edf66"
+  }
+}

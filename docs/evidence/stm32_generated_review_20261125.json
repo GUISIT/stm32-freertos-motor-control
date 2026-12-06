@@ -1,0 +1,371 @@
+{
+  "date": "2026-11-25",
+  "stage": "CubeMX generation and ARM firmware link",
+  "actual_firmware_directory": "D:/develop/FreeRTOS/PID_Motor_ContolSystem/firmware/PID_Motor_ContolSystem",
+  "configuration_checks": {
+    "device_c8_and_64k_20k": true,
+    "clock_hse8_pll9_apb1_div2": true,
+    "swd_and_green_led": true,
+    "hal_tim4_and_rtos_systick": true,
+    "heap8192_tick1000_api5": true,
+    "task_stack_and_priorities": true,
+    "uart_115200_8n1_pa2_pa3": true,
+    "dma_circular_rx6_normal_tx7": true,
+    "uart_dma_irq5": true,
+    "dma_init_before_uart": true,
+    "dma_vectors_bound": true
+  },
+  "staging_builds": [
+    {
+      "preset": "Debug",
+      "directory": "C:\\Users\\29843\\AppData\\Local\\Temp\\mcfw-611099\\d",
+      "steps": [
+        {
+          "command": [
+            "D:\\develop\\CLion 2026.2.3.1\\bin\\cmake\\win\\x64\\bin\\cmake.exe",
+            "--preset",
+            "Debug",
+            "-B",
+            "C:\\Users\\29843\\AppData\\Local\\Temp\\mcfw-611099\\d"
+          ],
+          "exit": 0,
+          "stdout": "-- The C compiler identification is GNU 13.3.1\n-- The CXX compiler identification is GNU 13.3.1\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: D:/develop/env/DevEnv/GNU-tools-for-STM32/bin/arm-none-eabi-gcc.exe - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: D:/develop/env/DevEnv/GNU-tools-for-STM32/bin/arm-none-eabi-g++.exe - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- The ASM compiler identification is GNU\n-- Found assembler: D:/develop/env/DevEnv/GNU-tools-for-STM32/bin/arm-none-eabi-gcc.exe\n-- Configuring done (1.4s)\n-- Generating done (0.1s)\n-- Build files have been written to: C:/Users/29843/AppData/Local/Temp/mcfw-611099/d\n",
+          "stderr": "Build type: Debug\n"
+        },
+        {
+          "command": [
+            "D:\\develop\\CLion 2026.2.3.1\\bin\\cmake\\win\\x64\\bin\\cmake.exe",
+            "--build",
+            "C:\\Users\\29843\\AppData\\Local\\Temp\\mcfw-611099\\d"
+          ],
+          "exit": 0,
+          "stdout": "[1/45] Building ASM object CMakeFiles/PID_Motor_ContolSystem.dir/startup_stm32f103xb.s.obj\n[2/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/sysmem.c.obj\n[3/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/C_/Users/29843/AppData/Local/Temp/codex-stm32-generated-review-188574b33b5c4633b1425032b7d71f19/src/speed_controller.c.obj\n[4/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/C_/Users/29843/AppData/Local/Temp/codex-stm32-generated-review-188574b33b5c4633b1425032b7d71f19/src/motion_app.c.obj\n[5/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/C_/Users/29843/AppData/Local/Temp/codex-stm32-generated-review-188574b33b5c4633b1425032b7d71f19/src/position_controller.c.obj\n[6/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/C_/Users/29843/AppData/Local/Temp/codex-stm32-generated-review-188574b33b5c4633b1425032b7d71f19/src/comm_watchdog.c.obj\n[7/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/stm32f1xx_hal_msp.c.obj\n[8/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/usart.c.obj\n[9/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/main.c.obj\n[10/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/stm32f1xx_it.c.obj\n[11/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/gpio.c.obj\n[12/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/syscalls.c.obj\n[13/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/stm32f1xx_hal_timebase_tim.c.obj\n[14/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/C_/Users/29843/AppData/Local/Temp/codex-stm32-generated-review-188574b33b5c4633b1425032b7d71f19/src/uart_command.c.obj\n[15/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/dma.c.obj\n[16/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/C_/Users/29843/AppData/Local/Temp/codex-stm32-generated-review-188574b33b5c4633b1425032b7d71f19/src/uart_protocol.c.obj\n[17/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/C_/Users/29843/AppData/Local/Temp/codex-stm32-generated-review-188574b33b5c4633b1425032b7d71f19/src/uart_service.c.obj\n[18/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/freertos.c.obj\n[19/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/uart_transport.c.obj\n[20/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f1xx.c.obj\n[21/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c.obj\n[22/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/croutine.c.obj\n[23/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/list.c.obj\n[24/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/event_groups.c.obj\n[25/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.obj\n[26/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c.obj\n[27/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c.obj\n[28/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.obj\n[29/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c.obj\n[30/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c.obj\n[31/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c.obj\n[32/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c.obj\n[33/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c.obj\n[34/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c.obj\n[35/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c.obj\n[36/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/queue.c.obj\n[37/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c.obj\n[38/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c.obj\n[39/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj\n[40/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/port.c.obj\n[41/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj\n[42/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj\n[43/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj\n[44/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c.obj\n[45/45] Linking C executable PID_Motor_ContolSystem.elf\nMemory region         Used Size  Region Size  %age Used\n             RAM:       13472 B        20 KB     65.78%\n           FLASH:       21588 B        64 KB     32.94%\n",
+          "stderr": ""
+        }
+      ],
+      "elf_bytes": 1003856,
+      "core_compilation_files": [
+        "C:/Users/29843/AppData/Local/Temp/codex-stm32-generated-review-188574b33b5c4633b1425032b7d71f19/src/speed_controller.c",
+        "C:/Users/29843/AppData/Local/Temp/codex-stm32-generated-review-188574b33b5c4633b1425032b7d71f19/src/position_controller.c",
+        "C:/Users/29843/AppData/Local/Temp/codex-stm32-generated-review-188574b33b5c4633b1425032b7d71f19/src/motion_app.c",
+        "C:/Users/29843/AppData/Local/Temp/codex-stm32-generated-review-188574b33b5c4633b1425032b7d71f19/src/uart_protocol.c",
+        "C:/Users/29843/AppData/Local/Temp/codex-stm32-generated-review-188574b33b5c4633b1425032b7d71f19/src/uart_command.c",
+        "C:/Users/29843/AppData/Local/Temp/codex-stm32-generated-review-188574b33b5c4633b1425032b7d71f19/src/comm_watchdog.c",
+        "C:/Users/29843/AppData/Local/Temp/codex-stm32-generated-review-188574b33b5c4633b1425032b7d71f19/src/uart_service.c"
+      ]
+    },
+    {
+      "preset": "Release",
+      "directory": "C:\\Users\\29843\\AppData\\Local\\Temp\\mcfw-611099\\r",
+      "steps": [
+        {
+          "command": [
+            "D:\\develop\\CLion 2026.2.3.1\\bin\\cmake\\win\\x64\\bin\\cmake.exe",
+            "--preset",
+            "Release",
+            "-B",
+            "C:\\Users\\29843\\AppData\\Local\\Temp\\mcfw-611099\\r"
+          ],
+          "exit": 0,
+          "stdout": "-- The C compiler identification is GNU 13.3.1\n-- The CXX compiler identification is GNU 13.3.1\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: D:/develop/env/DevEnv/GNU-tools-for-STM32/bin/arm-none-eabi-gcc.exe - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: D:/develop/env/DevEnv/GNU-tools-for-STM32/bin/arm-none-eabi-g++.exe - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- The ASM compiler identification is GNU\n-- Found assembler: D:/develop/env/DevEnv/GNU-tools-for-STM32/bin/arm-none-eabi-gcc.exe\n-- Configuring done (1.4s)\n-- Generating done (0.1s)\n-- Build files have been written to: C:/Users/29843/AppData/Local/Temp/mcfw-611099/r\n",
+          "stderr": "Build type: Release\n"
+        },
+        {
+          "command": [
+            "D:\\develop\\CLion 2026.2.3.1\\bin\\cmake\\win\\x64\\bin\\cmake.exe",
+            "--build",
+            "C:\\Users\\29843\\AppData\\Local\\Temp\\mcfw-611099\\r"
+          ],
+          "exit": 0,
+          "stdout": "[1/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/dma.c.obj\n[2/45] Building ASM object CMakeFiles/PID_Motor_ContolSystem.dir/startup_stm32f103xb.s.obj\n[3/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/sysmem.c.obj\n[4/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/gpio.c.obj\n[5/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/usart.c.obj\n[6/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/freertos.c.obj\n[7/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/main.c.obj\n[8/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/stm32f1xx_hal_msp.c.obj\n[9/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/C_/Users/29843/AppData/Local/Temp/codex-stm32-generated-review-188574b33b5c4633b1425032b7d71f19/src/speed_controller.c.obj\n[10/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/stm32f1xx_hal_timebase_tim.c.obj\n[11/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/stm32f1xx_it.c.obj\n[12/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/C_/Users/29843/AppData/Local/Temp/codex-stm32-generated-review-188574b33b5c4633b1425032b7d71f19/src/comm_watchdog.c.obj\n[13/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/syscalls.c.obj\n[14/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/uart_transport.c.obj\n[15/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/C_/Users/29843/AppData/Local/Temp/codex-stm32-generated-review-188574b33b5c4633b1425032b7d71f19/src/position_controller.c.obj\n[16/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/C_/Users/29843/AppData/Local/Temp/codex-stm32-generated-review-188574b33b5c4633b1425032b7d71f19/src/uart_protocol.c.obj\n[17/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/C_/Users/29843/AppData/Local/Temp/codex-stm32-generated-review-188574b33b5c4633b1425032b7d71f19/src/motion_app.c.obj\n[18/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/C_/Users/29843/AppData/Local/Temp/codex-stm32-generated-review-188574b33b5c4633b1425032b7d71f19/src/uart_command.c.obj\n[19/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c.obj\n[20/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/C_/Users/29843/AppData/Local/Temp/codex-stm32-generated-review-188574b33b5c4633b1425032b7d71f19/src/uart_service.c.obj\n[21/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f1xx.c.obj\n[22/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c.obj\n[23/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c.obj\n[24/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.obj\n[25/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c.obj\n[26/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c.obj\n[27/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c.obj\n[28/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.obj\n[29/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c.obj\n[30/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c.obj\n[31/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/list.c.obj\n[32/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/croutine.c.obj\n[33/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c.obj\n[34/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/event_groups.c.obj\n[35/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c.obj\n[36/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/port.c.obj\n[37/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c.obj\n[38/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj\n[39/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj\n[40/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/queue.c.obj\n[41/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj\n[42/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj\n[43/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c.obj\n[44/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c.obj\n[45/45] Linking C executable PID_Motor_ContolSystem.elf\nMemory region         Used Size  Region Size  %age Used\n             RAM:       13472 B        20 KB     65.78%\n           FLASH:       12584 B        64 KB     19.20%\n",
+          "stderr": ""
+        }
+      ],
+      "elf_bytes": 41160,
+      "core_compilation_files": [
+        "C:/Users/29843/AppData/Local/Temp/codex-stm32-generated-review-188574b33b5c4633b1425032b7d71f19/src/speed_controller.c",
+        "C:/Users/29843/AppData/Local/Temp/codex-stm32-generated-review-188574b33b5c4633b1425032b7d71f19/src/position_controller.c",
+        "C:/Users/29843/AppData/Local/Temp/codex-stm32-generated-review-188574b33b5c4633b1425032b7d71f19/src/motion_app.c",
+        "C:/Users/29843/AppData/Local/Temp/codex-stm32-generated-review-188574b33b5c4633b1425032b7d71f19/src/uart_protocol.c",
+        "C:/Users/29843/AppData/Local/Temp/codex-stm32-generated-review-188574b33b5c4633b1425032b7d71f19/src/uart_command.c",
+        "C:/Users/29843/AppData/Local/Temp/codex-stm32-generated-review-188574b33b5c4633b1425032b7d71f19/src/comm_watchdog.c",
+        "C:/Users/29843/AppData/Local/Temp/codex-stm32-generated-review-188574b33b5c4633b1425032b7d71f19/src/uart_service.c"
+      ]
+    }
+  ],
+  "workspace_builds": [
+    {
+      "preset": "Debug",
+      "steps": [
+        {
+          "command": [
+            "D:\\develop\\CLion 2026.2.3.1\\bin\\cmake\\win\\x64\\bin\\cmake.exe",
+            "--preset",
+            "Debug"
+          ],
+          "exit": 0,
+          "stdout": "-- The C compiler identification is GNU 13.3.1\n-- The CXX compiler identification is GNU 13.3.1\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: D:/develop/env/DevEnv/GNU-tools-for-STM32/bin/arm-none-eabi-gcc.exe - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: D:/develop/env/DevEnv/GNU-tools-for-STM32/bin/arm-none-eabi-g++.exe - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- The ASM compiler identification is GNU\n-- Found assembler: D:/develop/env/DevEnv/GNU-tools-for-STM32/bin/arm-none-eabi-gcc.exe\n-- Configuring done (1.1s)\n-- Generating done (0.1s)\n-- Build files have been written to: D:/develop/FreeRTOS/PID_Motor_ContolSystem/firmware/PID_Motor_ContolSystem/build/Debug\n",
+          "stderr": "Build type: Debug\n"
+        },
+        {
+          "command": [
+            "D:\\develop\\CLion 2026.2.3.1\\bin\\cmake\\win\\x64\\bin\\cmake.exe",
+            "--build",
+            "--preset",
+            "Debug"
+          ],
+          "exit": 0,
+          "stdout": "[1/45] Building ASM object CMakeFiles/PID_Motor_ContolSystem.dir/startup_stm32f103xb.s.obj\n[2/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/D_/develop/FreeRTOS/PID_Motor_ContolSystem/src/speed_controller.c.obj\n[3/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/sysmem.c.obj\n[4/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/D_/develop/FreeRTOS/PID_Motor_ContolSystem/src/comm_watchdog.c.obj\n[5/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/gpio.c.obj\n[6/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/D_/develop/FreeRTOS/PID_Motor_ContolSystem/src/motion_app.c.obj\n[7/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/D_/develop/FreeRTOS/PID_Motor_ContolSystem/src/uart_command.c.obj\n[8/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/D_/develop/FreeRTOS/PID_Motor_ContolSystem/src/uart_protocol.c.obj\n[9/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/D_/develop/FreeRTOS/PID_Motor_ContolSystem/src/position_controller.c.obj\n[10/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/freertos.c.obj\n[11/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/main.c.obj\n[12/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/syscalls.c.obj\n[13/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/dma.c.obj\n[14/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/stm32f1xx_hal_timebase_tim.c.obj\n[15/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/usart.c.obj\n[16/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/stm32f1xx_hal_msp.c.obj\n[17/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/stm32f1xx_it.c.obj\n[18/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/D_/develop/FreeRTOS/PID_Motor_ContolSystem/src/uart_service.c.obj\n[19/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/uart_transport.c.obj\n[20/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c.obj\n[21/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f1xx.c.obj\n[22/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/croutine.c.obj\n[23/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/event_groups.c.obj\n[24/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/list.c.obj\n[25/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c.obj\n[26/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.obj\n[27/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c.obj\n[28/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c.obj\n[29/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c.obj\n[30/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c.obj\n[31/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c.obj\n[32/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.obj\n[33/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c.obj\n[34/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c.obj\n[35/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c.obj\n[36/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c.obj\n[37/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/queue.c.obj\n[38/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/port.c.obj\n[39/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c.obj\n[40/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj\n[41/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj\n[42/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj\n[43/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj\n[44/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c.obj\n[45/45] Linking C executable PID_Motor_ContolSystem.elf\nMemory region         Used Size  Region Size  %age Used\n             RAM:       13472 B        20 KB     65.78%\n           FLASH:       21588 B        64 KB     32.94%\n",
+          "stderr": ""
+        }
+      ],
+      "elf": "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\firmware\\PID_Motor_ContolSystem\\build\\Debug\\PID_Motor_ContolSystem.elf",
+      "elf_disk_bytes": 997116,
+      "size_output": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n  21568\t     16\t  13456\t  35040\t   88e0\tD:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\firmware\\PID_Motor_ContolSystem\\build\\Debug\\PID_Motor_ContolSystem.elf\n",
+      "elf_sha256": "f503629958c45dac7cbebae88765b317b661190a32506500a9b7a2b5c67efeef",
+      "core_compilation_files": [
+        "D:/develop/FreeRTOS/PID_Motor_ContolSystem/src/speed_controller.c",
+        "D:/develop/FreeRTOS/PID_Motor_ContolSystem/src/position_controller.c",
+        "D:/develop/FreeRTOS/PID_Motor_ContolSystem/src/motion_app.c",
+        "D:/develop/FreeRTOS/PID_Motor_ContolSystem/src/uart_protocol.c",
+        "D:/develop/FreeRTOS/PID_Motor_ContolSystem/src/uart_command.c",
+        "D:/develop/FreeRTOS/PID_Motor_ContolSystem/src/comm_watchdog.c",
+        "D:/develop/FreeRTOS/PID_Motor_ContolSystem/src/uart_service.c"
+      ],
+      "ram_used_bytes": 13472,
+      "flash_used_bytes": 21588
+    },
+    {
+      "preset": "Release",
+      "steps": [
+        {
+          "command": [
+            "D:\\develop\\CLion 2026.2.3.1\\bin\\cmake\\win\\x64\\bin\\cmake.exe",
+            "--preset",
+            "Release"
+          ],
+          "exit": 0,
+          "stdout": "-- The C compiler identification is GNU 13.3.1\n-- The CXX compiler identification is GNU 13.3.1\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: D:/develop/env/DevEnv/GNU-tools-for-STM32/bin/arm-none-eabi-gcc.exe - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: D:/develop/env/DevEnv/GNU-tools-for-STM32/bin/arm-none-eabi-g++.exe - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- The ASM compiler identification is GNU\n-- Found assembler: D:/develop/env/DevEnv/GNU-tools-for-STM32/bin/arm-none-eabi-gcc.exe\n-- Configuring done (1.1s)\n-- Generating done (0.0s)\n-- Build files have been written to: D:/develop/FreeRTOS/PID_Motor_ContolSystem/firmware/PID_Motor_ContolSystem/build/Release\n",
+          "stderr": "Build type: Release\n"
+        },
+        {
+          "command": [
+            "D:\\develop\\CLion 2026.2.3.1\\bin\\cmake\\win\\x64\\bin\\cmake.exe",
+            "--build",
+            "--preset",
+            "Release"
+          ],
+          "exit": 0,
+          "stdout": "[1/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/stm32f1xx_it.c.obj\n[2/45] Building ASM object CMakeFiles/PID_Motor_ContolSystem.dir/startup_stm32f103xb.s.obj\n[3/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/gpio.c.obj\n[4/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/main.c.obj\n[5/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/freertos.c.obj\n[6/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/usart.c.obj\n[7/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/sysmem.c.obj\n[8/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/dma.c.obj\n[9/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/D_/develop/FreeRTOS/PID_Motor_ContolSystem/src/speed_controller.c.obj\n[10/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/uart_transport.c.obj\n[11/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/D_/develop/FreeRTOS/PID_Motor_ContolSystem/src/motion_app.c.obj\n[12/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/D_/develop/FreeRTOS/PID_Motor_ContolSystem/src/comm_watchdog.c.obj\n[13/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/D_/develop/FreeRTOS/PID_Motor_ContolSystem/src/position_controller.c.obj\n[14/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/stm32f1xx_hal_timebase_tim.c.obj\n[15/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/stm32f1xx_hal_msp.c.obj\n[16/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/Core/Src/syscalls.c.obj\n[17/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/D_/develop/FreeRTOS/PID_Motor_ContolSystem/src/uart_protocol.c.obj\n[18/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/D_/develop/FreeRTOS/PID_Motor_ContolSystem/src/uart_command.c.obj\n[19/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f1xx.c.obj\n[20/45] Building C object CMakeFiles/PID_Motor_ContolSystem.dir/D_/develop/FreeRTOS/PID_Motor_ContolSystem/src/uart_service.c.obj\n[21/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c.obj\n[22/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.obj\n[23/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c.obj\n[24/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c.obj\n[25/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.obj\n[26/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c.obj\n[27/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c.obj\n[28/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/croutine.c.obj\n[29/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c.obj\n[30/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c.obj\n[31/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c.obj\n[32/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c.obj\n[33/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/list.c.obj\n[34/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c.obj\n[35/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/event_groups.c.obj\n[36/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c.obj\n[37/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/timers.c.obj\n[38/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/port.c.obj\n[39/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj\n[40/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/queue.c.obj\n[41/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj\n[42/45] Building C object cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c.obj\n[43/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj\n[44/45] Building C object cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c.obj\n[45/45] Linking C executable PID_Motor_ContolSystem.elf\nMemory region         Used Size  Region Size  %age Used\n             RAM:       13472 B        20 KB     65.78%\n           FLASH:       12584 B        64 KB     19.20%\n",
+          "stderr": ""
+        }
+      ],
+      "elf": "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\firmware\\PID_Motor_ContolSystem\\build\\Release\\PID_Motor_ContolSystem.elf",
+      "elf_disk_bytes": 41160,
+      "size_output": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n  12564\t     16\t  13456\t  26036\t   65b4\tD:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\firmware\\PID_Motor_ContolSystem\\build\\Release\\PID_Motor_ContolSystem.elf\n",
+      "elf_sha256": "430d08cd250b6f9baeb8a88f16ef684be54fea0d0f6bd956c5c3e24e7b5afbaa",
+      "core_compilation_files": [
+        "D:/develop/FreeRTOS/PID_Motor_ContolSystem/src/speed_controller.c",
+        "D:/develop/FreeRTOS/PID_Motor_ContolSystem/src/position_controller.c",
+        "D:/develop/FreeRTOS/PID_Motor_ContolSystem/src/motion_app.c",
+        "D:/develop/FreeRTOS/PID_Motor_ContolSystem/src/uart_protocol.c",
+        "D:/develop/FreeRTOS/PID_Motor_ContolSystem/src/uart_command.c",
+        "D:/develop/FreeRTOS/PID_Motor_ContolSystem/src/comm_watchdog.c",
+        "D:/develop/FreeRTOS/PID_Motor_ContolSystem/src/uart_service.c"
+      ],
+      "ram_used_bytes": 13472,
+      "flash_used_bytes": 12584
+    }
+  ],
+  "memory": {
+    "ram_capacity_bytes": 20480,
+    "flash_capacity_bytes": 65536,
+    "Debug": {
+      "ram_used_bytes": 13472,
+      "flash_used_bytes": 21588
+    },
+    "Release": {
+      "ram_used_bytes": 13472,
+      "flash_used_bytes": 12584
+    },
+    "unused_functions_garbage_collected": true,
+    "runtime_heap_and_stacks": "NOT_MEASURED"
+  },
+  "source_original_sha256": {
+    "README.md": "f7ca25964bc50bf24e6e54abb9c43fde4874e33f8b55109f0193d2c22dd79d8c",
+    "docs/architecture.md": "e891bc81dca291e267567b457382e26670176ba49e35ec1d8c243a0dac7fed0e",
+    "docs/design_decisions.md": "c75b8275cd65e48819cc58a3a8c9f167cf9b00297bc5dc0ebae19f88700c8559",
+    "docs/development_log.md": "a0c06cc7fe96f30f333b8c6b8477989130a0a9d5f6c6f19933a9ed08266c1ee7",
+    "docs/hardware.md": "dbe7ada50e3480bf4d53eb21b8ed01ba21f422cd7d9a0cacef8f94d3ee26d841",
+    "docs/interview_notes.md": "5a62608d52655fdd53f09d9f8406144d9d26e150d101935736e71c9ebff33e94",
+    "docs/stm32_bringup.md": "9616ddd7676ef34ae8a701ef7c1aff8e374192f3f2e8e0bb6056e0880fa798ab",
+    "docs/test_report.md": "3d1cf83f5d43172cd2683b96d2957f4e5daf3cf5ff204498dcea83d8b09d2d83",
+    "firmware/README.md": "f4e8a3bc51e18e54519803698d90cd673714e396d46f0770b916422f15725d36",
+    "src/comm_watchdog.c": "a2794ebf3d73bf4de01dfe3b70efd18b586712a6957d86d3a209e0c72c433083",
+    "src/comm_watchdog.h": "81e97e6b31834058d7cc18d5720e0ee75091148687d2be262c415bda573f8812",
+    "src/motion_app.c": "b5ec9676a8380fda1669aceafad876c607a84285fd4ea07ebecfea198a493369",
+    "src/motion_app.h": "37dad906281acca57efcdf34ec62ad7e9f65e91468846d3a3fdf1e987ef29796",
+    "src/position_controller.c": "fd799b37f037b353db99377181b1eb6ae783cb22f3131a8f9e528d4c511cb68f",
+    "src/position_controller.h": "16ead336b7122a59caac9d67befea57cdb3fd42b2982dcc7c64865c6efe19734",
+    "src/speed_controller.c": "aeb6b08558519b601d3010286f3bcddde4e696c8511dd762d72fbef22db56084",
+    "src/speed_controller.h": "e7d13360a506b0db7ba0a6c2d92f9e44e3c1379e0778120f55735185e808beed",
+    "src/uart_command.c": "de56454529da97783ea7bb247cf86eaf48c9823501e4205a7de63477fd7eed60",
+    "src/uart_command.h": "8e738649d84288d8c89fe1640c29a5ef1509ba7b272a73822622b8c0880e4dcd",
+    "src/uart_protocol.c": "72760c27ca09382ffda8fe990823da383686d6d87fcc93c861ee0aa8e331d269",
+    "src/uart_protocol.h": "3c9858a6994c8b810af753ca92cb44d38985c0c32203512b1decd111abe93ee9",
+    "src/uart_service.c": "4e255bbe1dae0196a47c3de539ac1137aa36c7e0ac85911ca64cc8fb52a169cf",
+    "src/uart_service.h": "6a638bdd864f3323b860da1d9cbb392b718048f2831892c4779c98431e9adc2b",
+    "firmware/PID_Motor_ContolSystem/.mxproject": "a65a5a4f1a8a50745bf856bfc8b1441cd7d43966bbc742f25543f97e74391f03",
+    "firmware/PID_Motor_ContolSystem/CMakeLists.txt": "599d02b9ce8ebbdd731ab2aa48e12d5ebb8ab7ea8d5510899615cffc35938646",
+    "firmware/PID_Motor_ContolSystem/CMakePresets.json": "5cfd04cb98883899a9e70bb39dc70f74ee610b88ae34625dafac65f18f322a94",
+    "firmware/PID_Motor_ContolSystem/PID_Motor_ContolSystem.ioc": "f793097eee0481a4616d554d67b51998201748443b22f1fc97ceb06ed00dba91",
+    "firmware/PID_Motor_ContolSystem/startup_stm32f103xb.s": "a9a5fc7ed5ff617527dd98b3092830f4d17ed4bf57c99eac2c53bdb514ce138c",
+    "firmware/PID_Motor_ContolSystem/STM32F103xx_FLASH.ld": "e5154fa3682aa9fe8cda1bb914e8b6b510cd25a3ffccdc812d406035275aa00a",
+    "firmware/PID_Motor_ContolSystem/cmake/gcc-arm-none-eabi.cmake": "49d66f0f4bd90b140ba3857a2a3e9cd28167b4b71fba1d62bc33325b4235786d",
+    "firmware/PID_Motor_ContolSystem/cmake/starm-clang.cmake": "bcdf0036487666ac6103974251f488ec255f5548a4f5e7280287b44b6416882f",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/croutine.c": "dd390a8f432d7a7ba4ca9ad7a37ef3a549fb1c621a3f8d09f8ee30e48a759627",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/event_groups.c": "54f696c16294199f4445d042d907b14da401fbb7f3bc3b2ca71acd5dbb120218",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/LICENSE": "a74efb143c66527cdb7a96461fc4e9652cbd33700bd2a129a0407e31ae03084a",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/list.c": "2c7593ec5c67bcdb371d5c3fda60f240e594dd3a7b60f72947f53e8c01971e24",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/queue.c": "4613e2dd8c099ee689ff4fabc1d4979c0c22683a95f3e85283c6ef1b92a32bd8",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/stream_buffer.c": "20e1a58018635a746b5193073f09a3736464bc913f4ebfe28c39bbb75b4cac6b",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/tasks.c": "6f540b927668e4c87a064749c03f6ee0ca7370b9dfae7d9d5e96ebd0fdf12b8d",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/timers.c": "87be4c74af661ade4ad39f420888c655067d11df008e7a66c88658f7131cb7f4",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os.h": "f383e9c853ee3b4d47f54990f61ae507c6d90a5f1b2eb74aa8392042d6efec1f",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c": "405bde449889d672725bd3ad3908bb9f54e823b168bf437c6afe360246ba0947",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.h": "b1670376fa97bba8d55e144b602970f535aa41e276a2e1b3e87ecd906045caf8",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/freertos_mpool.h": "ee814ffa60a09e0d114f7f0b1a2a46dc299f8ce5ce1800e909417e71bfe7af08",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/freertos_os2.h": "c4f3afb4bc759c43a2b9e5a6a236acca4b1f7301585f02809ae98bec2b15cc93",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/include/croutine.h": "ecbc64327844a7f24255314d65c4205d3490e8ace8b5d655c1c9f45725b2d7d6",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h": "dcfd3ab2633029c04037ef35a854db090995fcf938ca33b51199377c36720d47",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/include/event_groups.h": "b97b6b2d7aa918e62434083f76dca08ae73c85fedd021ecc91af1f39838324f7",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h": "74c201409e1156806627c233a27adb1f4da62d9e40baae99db5c7ddc7e9aae2f",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/include/list.h": "973915ae18a63c6783fe09bf589798cbccf3baee7dfa4b14f8d1525607af3ab6",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/include/message_buffer.h": "07c912a59ba6af0b6f619f23cc7b58f445596d5ff7f589e9fc564cebbf2530bf",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/include/mpu_prototypes.h": "94ca481a3cb128b2caf847dc570cc82942ee6ffb06710eff09fb0bcbef173848",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h": "5a02b1083a49d9dadd65ac52cd6f21283f24586c939f68c75ce632f60863fd3f",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/include/portable.h": "e3921faf76c89c5bcf068b41b5b806655a0841b68114f9496a56e3a25a5fd84e",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h": "f646ef12236991a3b34c170c65aa12d2d0c0310b28e324ace620e1957b7c109e",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/include/queue.h": "c4372fb6b9cd6fb08121c1ac21153bdf3621f92edf2a8381cc631fcef2964fae",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h": "6d4179c295ec9aadb186744e7618854c5ef10cb9a0f8c27948b343a3f6a129af",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/include/StackMacros.h": "4fe5345c6e09102910b765e0facc05ac12f42ed75eb627767aee59fa5b0df65f",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/include/stack_macros.h": "54ff69e8652c7f1332d1679594d1b2076a1633955d6d46e51b3ab4f99780f6ee",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/include/stream_buffer.h": "13f288307ce0b9182941cecfc261b8281fe0fb0e9156f621c252f96f9de8de07",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/include/task.h": "1d75dff80cdc81720b60eeb4cb825370bd05508feed244d2ee1cf263be51ffd9",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/include/timers.h": "bd94103aef9d4dbf18db3296b5c55be524d229bae90aecb01e2b9475b8f02f55",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c": "d91f47f6338a4501835989582ae87fd344b6d92b37b5853fa32fd2fffbfaee59",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/port.c": "7473d722e0875be084392ab464a5b69385e0ebc6b0da4dde14f45581bbe8b600",
+    "firmware/PID_Motor_ContolSystem/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/portmacro.h": "dac98ce8659eb3dfe7403c030dadc37836f3d722925df71ceb663aec53c40855",
+    "firmware/PID_Motor_ContolSystem/Drivers/CMSIS/LICENSE.txt": "e03ba41d7fab20700769fe4118bab50d800cb74f990353a05d2f5fff1c228363",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/LICENSE.txt": "d5a162f3eaf2b7b6762f00700017cae5695ebbdce7932fead8316448baafd9c1",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h": "cc3851d46bc92478fe355f8b1fedd013deaa70da5e8e4136ce5cbb2536519803",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_cortex.h": "11ef612e231958eb9f3d4f825cda6bed35bd482996ecbf51f34b5ee7d84371f7",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_def.h": "377e7fc68715cfb6d09715e9d77bd5cee09e79f00479f502d3191016c3c388dd",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_dma.h": "22cbcbf02ef1867f0d9bbf28c600c9aeb71a7d221608449ae64cb48339687928",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_dma_ex.h": "1b09d5229c87587ab894fc3237182a7027b1672a20433b9659433fb978e459f3",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_exti.h": "745bd5b830259f613d116286a445d18c26677a72170117f2b35b7e0607fd563c",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_flash.h": "fc9d0c2df0c277cbcb37a5baca8e0b6f112e4c7e879dc753b62aa9095732fff5",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_flash_ex.h": "6bdda70eea1f54de098cf7033091c1d367e40043e3e0759ec08700718d38ab35",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_gpio.h": "3ae8ac366a2a55952fc4bada166e88f6d15fb884492048191f267f79ffa73d44",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_gpio_ex.h": "769eb507539209ec99906cb586e60c760c96ffcede2754e5c43717404e3f18de",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h": "1353dc09e32e7e6ec686b725b80981a9286c7e8b5383f8f4259f672470d481c3",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_rcc.h": "8bf099bedb0c4fa035df81520f99e289464293b27e71d7e8759c8d5160ce8ac1",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_rcc_ex.h": "ed9ac1b6349ed0989367a1daa82819390dcefec0f6cef6fa432e09b2c9ea0adc",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim.h": "7a3dac99a810297b21b785846927dea4b1a43f854b2bd19e0f6b3af767e4eda9",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex.h": "21f24eb4e1b8eaeeb50240dbb0c177619f55cd4b12e366ddf4105c269ff628ac",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h": "949edfcd2021d8c73c5eb36d5cc1fb995b6f7a19fc084121b340c7502d33c135",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_bus.h": "6680693a685a8ed0d09d9c6901328ac23bb207ecc9d68e9521b66cf09c8f75a8",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_cortex.h": "e46032e4e08ce856c204f91f28018dc4ac59f4b8ea24e3bf0f5a609a4ba7bb32",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_dma.h": "1a0eba87b8820b996098d1be8d09ab3df996845cf1c1fa5b536cbf6bce8fe16d",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_exti.h": "9f816072941e79763cbc048fe03bf803fd81bf0a0ade876d74a49be8620bfde5",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_gpio.h": "d2fe5810dc0640bfc6f10be30162425d6b0004444bc40cb5d62257b6f21338fe",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_pwr.h": "4e706bc7ad93abf9e67433d7c46abf777e74d9036fa03a16380348c118b8c998",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_rcc.h": "8f9653c499ac50a5d874c2606091b1a2fbed71aae7d25e70d9d518337d7922ed",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_system.h": "5506acce915aad3a1d0a93f17a07eb2c26c731808dc77c28014eef081c3824bb",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_usart.h": "8684e487827c318256ba7ae36841bd2c7fa2438c0cc5c8aa36b555f607873e77",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_ll_utils.h": "decb7156d26dc56db7ed76c06c71533ca579905b80824b178749a03a2f224a1b",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c": "607343f969fce8d49111fe4d8d32001c9b289742408d0452ae49761034f39f01",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c": "21ccc3b54e45e62b278e7f32fd34533bb1e0f4105c7f47c9218ffa0801bfbddd",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c": "9ec6e91366c9b27c64b93c4d31fb4636dbc830b055ec501dc728c34eff6900da",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c": "6f201feccce8c53717098109bd4d2b4a0894ce4334cd1d6cdd8d15d5e69a8eb6",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c": "cddd2adcf578c7d63fd27f55a6ef88f50540a3b65927dfc411c192900c127bb1",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c": "5e0631a9ce807629cc24d26effb6dba3b0e4eeca10e9d46ae9d5dc40fa1989da",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c": "a2e12792c9d49eecdc567ab9fc1a49ed90723007f9579b702c28960dfd83e121",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c": "5ec9f22de1b3ee82e8437b3ba52725f8f031cf9075848582a0a297d4d1176450",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c": "d7db81f800f7f41c942b485e2f3fe9a27f5b21def71830297ecb44f131d91e60",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c": "5c64b13347aa70dd970f803331d3e106e915e13e2bb029d27c673cfba7cd394c",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c": "2dc02facf7141e4a25ae5653287d7100adbc3847b8a25e3e00969927c2e727d5",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c": "d48299529390beba290db650bdac9851d69b9c127d6f9f7bd3dc9f205c843aaf",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c": "5f129af0c70c87e7c960c11cc046864d5d2f3963b4a952526d306a88d3295c0d",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c": "0baff878faf8551e43ad63959f04bae08d61ee94e686e56a56cd97d02535c4d9",
+    "firmware/PID_Motor_ContolSystem/Drivers/STM32F1xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h": "583cd8373bde87cbf384a9153b7c8ba9c456139baebb248bffe7116c926e2286",
+    "firmware/PID_Motor_ContolSystem/Drivers/CMSIS/Include/cmsis_armcc.h": "57b8d88cd03152f60bf74de0149ec979ae20210d86ab06e837aa69c66f27d615",
+    "firmware/PID_Motor_ContolSystem/Drivers/CMSIS/Include/cmsis_armclang.h": "da29dbad3cf27f6c86437af6bd0b302e105210742ad7a602bea51b104f1661c9",
+    "firmware/PID_Motor_ContolSystem/Drivers/CMSIS/Include/cmsis_compiler.h": "cd3cbd1c771a5252827a14c75a12e7ed975f76b9fc1577d53a74ba0e7c1af6c3",
+    "firmware/PID_Motor_ContolSystem/Drivers/CMSIS/Include/cmsis_gcc.h": "8c16d51f7884a9fc07c5cbe6f2bcd24e5e092ddc519f71d36740c2d2e2ff6a27",
+    "firmware/PID_Motor_ContolSystem/Drivers/CMSIS/Include/cmsis_iccarm.h": "a600765888c69ee60cd2d01d77356902d4ae5fa98aa7e1d73703663c96b7f87a",
+    "firmware/PID_Motor_ContolSystem/Drivers/CMSIS/Include/cmsis_version.h": "280b9fc8739aefa878d47e68d7adbd4908a15f98ec193cdba1a4b514133f5c34",
+    "firmware/PID_Motor_ContolSystem/Drivers/CMSIS/Include/core_armv8mbl.h": "220d90f3f99126e656c31c32f099ff766b32cf487f7dd77388e4c9a78e1898c8",
+    "firmware/PID_Motor_ContolSystem/Drivers/CMSIS/Include/core_armv8mml.h": "825a8799d71f3fa29690b1597dfc2dfb660b103d44e20b8185f26b4f3b4ffdf0",
+    "firmware/PID_Motor_ContolSystem/Drivers/CMSIS/Include/core_cm0.h": "1beaa04c859225f75142d055e9c5dacfc9ac1d88c82934177f745b9c5f3f4094",
+    "firmware/PID_Motor_ContolSystem/Drivers/CMSIS/Include/core_cm0plus.h": "c953256e1c1b1cd6accbbfca5d47c09a9b0534f3147b125e17e59c0ae6c30ed7",
+    "firmware/PID_Motor_ContolSystem/Drivers/CMSIS/Include/core_cm1.h": "460281028a261740cd5ec86840bed01c480d70ba5b54a0f9938d4cefadfd486b",
+    "firmware/PID_Motor_ContolSystem/Drivers/CMSIS/Include/core_cm23.h": "6303efec943ca0f9eccdab8fc39200d6f95dc943d4051198e0d49f24395028a5",
+    "firmware/PID_Motor_ContolSystem/Drivers/CMSIS/Include/core_cm3.h": "368296087a925cf78133d27e0854d748605441915e0f4fece93f2f97eea68adb",
+    "firmware/PID_Motor_ContolSystem/Drivers/CMSIS/Include/core_cm33.h": "7f1b6a76b119e1e1680f756da897929f63d98133442c5115678af60adf20f1a8",
+    "firmware/PID_Motor_ContolSystem/Drivers/CMSIS/Include/core_cm4.h": "738dff259c25e68ed2529baf425315d8dae1af5dac6c11b66bfdef82e78e86c9",
+    "firmware/PID_Motor_ContolSystem/Drivers/CMSIS/Include/core_cm7.h": "6b75e3bef1eb81e0d3e2c311ad26fcdbac4cde2cd3462a62b81a23f6aec0e55f",
+    "firmware/PID_Motor_ContolSystem/Drivers/CMSIS/Include/core_sc000.h": "d1528d13fbf91da620ef977e99802d83ded093c0521c04cad128da23e3001524",
+    "firmware/PID_Motor_ContolSystem/Drivers/CMSIS/Include/core_sc300.h": "fa514ea0cf5327b0523c2bdfebfb76fd2e69f972e5f60fbfb94ade56b31c722b",
+    "firmware/PID_Motor_ContolSystem/Drivers/CMSIS/Include/mpu_armv7.h": "b0b6da4ec744b5f547a94e60e24b0a6ff6bb7307d3f81a83d0b7c3a64dc29326",
+    "firmware/PID_Motor_ContolSystem/Drivers/CMSIS/Include/mpu_armv8.h": "8280a1d4d3d25f60cdc05b84718cf504f02b7265fc3b7c5790cb29cd7dcf116c",
+    "firmware/PID_Motor_ContolSystem/Drivers/CMSIS/Include/tz_context.h": "7fcc21fc190f6fd970390e9caaa6a86d72fd10f9edf4efab36f12aecf1a8baa0",
+    "firmware/PID_Motor_ContolSystem/Drivers/CMSIS/Device/ST/STM32F1xx/LICENSE.txt": "b616ef9c1ae02a5da902bc4a3efb48a8a3170308b30fc09bfda77ba712f49f95",
+    "firmware/PID_Motor_ContolSystem/Drivers/CMSIS/Device/ST/STM32F1xx/Include/stm32f103xb.h": "d9c7c613d9fea74220892b4fbc3e80617493acad82a04bafadab2b4a7198399c",
+    "firmware/PID_Motor_ContolSystem/Drivers/CMSIS/Device/ST/STM32F1xx/Include/stm32f1xx.h": "05e93fa3ddefb2e83d762b9ca4de36e3bba9cd8e9690400fe9f2c11fc0a3cef5",
+    "firmware/PID_Motor_ContolSystem/Drivers/CMSIS/Device/ST/STM32F1xx/Include/system_stm32f1xx.h": "a54dfbb3480c672f532d472a6e84bcf34df6551771d2e9966c5a3503c676b6ab",
+    "firmware/PID_Motor_ContolSystem/Core/Inc/dma.h": "7cf6f7450a29d26303cbba5a3ca8c6cb24a02635d6a5ba4d05141fdfc75c4c49",
+    "firmware/PID_Motor_ContolSystem/Core/Inc/FreeRTOSConfig.h": "8ea11aa938c6550bac289ee69ea14ecf294d5605bc4187c65c507ffa5c5c2b14",
+    "firmware/PID_Motor_ContolSystem/Core/Inc/gpio.h": "e2d62f964a0b7f238384ed6a20a181d09df9647240a268dc547acf5b35099f74",
+    "firmware/PID_Motor_ContolSystem/Core/Inc/main.h": "498c36b6eded43c300d363aab9b26bad646fc3584bd01598e8a0f49c64ce2773",
+    "firmware/PID_Motor_ContolSystem/Core/Inc/stm32f1xx_hal_conf.h": "8e161952161fd50caec80951459a01fc2eb8a4a5f525e21e982da4422d0eb754",
+    "firmware/PID_Motor_ContolSystem/Core/Inc/stm32f1xx_it.h": "bb956c76db264f60427014682c4ae0ab4cafd78d022cd84a0d808b274c30da90",
+    "firmware/PID_Motor_ContolSystem/Core/Inc/usart.h": "2ddd1eaf81e3750b46df7222f4c34ae295bcdaaaa1152e4be4933d3a0ca90181",
+    "firmware/PID_Motor_ContolSystem/Core/Src/dma.c": "47b2d23b5611a0d78683811ffae01b5e6ec4b05b263057fa85dba2110aab53e2",
+    "firmware/PID_Motor_ContolSystem/Core/Src/freertos.c": "c70b545ce63b0d417f64388f96296e25221da3c4d95c59cce03b1b04e97a905b",
+    "firmware/PID_Motor_ContolSystem/Core/Src/gpio.c": "988d0d1a6d483162dad659919636c1bfd9ef82c51d9e5484073d6cdb986bc2b7",
+    "firmware/PID_Motor_ContolSystem/Core/Src/main.c": "8deb20d44e3618d48bca71ece264061d6e4b8d744f013454d6c372ff016c9838",
+    "firmware/PID_Motor_ContolSystem/Core/Src/stm32f1xx_hal_msp.c": "748b0be973eba163e2036d4d71625a3f41847db4df878ee92438a8e0752381b7",
+    "firmware/PID_Motor_ContolSystem/Core/Src/stm32f1xx_hal_timebase_tim.c": "43b0a6aa279c84404e75356fcd256a73564a269e1c92919425859d0362b18ee2",
+    "firmware/PID_Motor_ContolSystem/Core/Src/stm32f1xx_it.c": "af7d888e189f0d5970a758c65ba5f8a9fdda1553804df1e265201b040615f37b",
+    "firmware/PID_Motor_ContolSystem/Core/Src/syscalls.c": "03c06c72eafb44b499814cf9234aba57dd830f345d9b8779b5d7090e78517600",
+    "firmware/PID_Motor_ContolSystem/Core/Src/sysmem.c": "ad20f7b1fa1e7c73330727747222cf2ffa3245ebf035230ee9a157545e79df95",
+    "firmware/PID_Motor_ContolSystem/Core/Src/system_stm32f1xx.c": "6f13b57054f33b4dcb8f3f23fa05b2942d9dca8abd9a2a08ecde6f99693505a5",
+    "firmware/PID_Motor_ContolSystem/Core/Src/usart.c": "bb22a61113030d807b2afd9cfd4cc7e89c84044d1605480d7c1069cb9a08cead",
+    "firmware/PID_Motor_ContolSystem/cmake/stm32cubemx/CMakeLists.txt": "643de50be0e864a108a50c8e92adedb8ec143f93b8aaeef3a981ceee6f65ff42"
+  },
+  "uart_transport": "TODO scaffold only, not connected to tasks",
+  "board_flash": "NOT_PERFORMED",
+  "board_uart": "NOT_TESTED",
+  "control_timing": "NOT_MEASURED",
+  "host_tests": "Not rerun; core sources unchanged",
+  "get_status_golden_request": "AA5501002A069F7B",
+  "get_status_crc_independent": "Python binascii.crc_hqx, init=0xFFFF, result=0x7B9F",
+  "workspace_build_time_local": "2026-11-25T16:05:38.475590",
+  "unchanged_original_files_checked": 141,
+  "installed_file_sha256": {
+    "README.md": "5bd93ac52fe1f989f0b675263474da4b99657bc3048858bab1751778c01aa1b8",
+    "docs/architecture.md": "bae678ff84e0f04273c4074ffde7cec45682882cc1dff5f451ada5cd03cc017d",
+    "docs/design_decisions.md": "7b7deda5540759a0c5153667a09805cb1132da23f4e6445ca5c6a5fc0b014444",
+    "docs/development_log.md": "5e6fe0d1ea6de95a96e31f4a1a9bf25fe8e2eefef23198f1ea605cff84aa2d34",
+    "docs/hardware.md": "74436761a8f2bd81da7c063ed19f52bd06c531ac8274da9f3b4fbf1bfb40d1ee",
+    "docs/interview_notes.md": "cf0725dbae0e88640946a3cdd761773774c734bb31f4e84d909adcc170fc2026",
+    "docs/stm32_bringup.md": "5518506e892c62659efd7d3121900ea4797144ed2e1b7654c25e0e14816b89af",
+    "docs/test_report.md": "1ed3f2c20ba9f49fd911f2f6905168cf7fd01343f0f7e45e808b05b58645ce1f",
+    "firmware/README.md": "87cffc6452be30af1ed75ad9b9a2df49dc7ca46d9551f44755dea5d13fdc4db8",
+    "firmware/PID_Motor_ContolSystem/CMakeLists.txt": "7e5afa169af5eded92cc13b7b69ed48edc99b25dfb587c0681ddf1839bf072c2",
+    "firmware/PID_Motor_ContolSystem/Core/Inc/uart_transport.h": "3e42479b5be725d90264c7f13b074c26a2bbad4b80d4e96dbf95d84f91143fe7",
+    "firmware/PID_Motor_ContolSystem/Core/Src/uart_transport.c": "cd1011a7e358accdd7693bd526bae248b58e6004c9d9c868254b7eee9902fd9b",
+    "docs/stm32_uart_transport.md": "69b4848acd8a39287ddf19d7c0c3cf88f48c1631c6813d9f99b59521d3c53a62"
+  }
+}

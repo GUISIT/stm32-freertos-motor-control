@@ -1,0 +1,159 @@
+{
+  "date": "2026-11-23",
+  "kind": "host_only",
+  "complete_frame_accepted": true,
+  "stream_accepted": false,
+  "only_existing_logic_change": "move payload_length declaration before first use",
+  "comment_content_verified": true,
+  "existing_frame_test_unchanged": true,
+  "unchanged_control_application_sha256": {
+    "src/motion_app.c": "d20ff9ff1afc5ee323a8e7c2ddd0d326c49b46064db589f43be2cb461c48fdfa",
+    "src/motion_app.h": "fa73104900ef701165d784975a7da638c18afd43487576984e759b46c7ce804c",
+    "src/position_controller.c": "fd799b37f037b353db99377181b1eb6ae783cb22f3131a8f9e528d4c511cb68f",
+    "src/position_controller.h": "16ead336b7122a59caac9d67befea57cdb3fd42b2982dcc7c64865c6efe19734",
+    "src/speed_controller.c": "aeb6b08558519b601d3010286f3bcddde4e696c8511dd762d72fbef22db56084",
+    "src/speed_controller.h": "e7d13360a506b0db7ba0a6c2d92f9e44e3c1379e0778120f55735185e808beed"
+  },
+  "build": {
+    "chunk_id": "9e8ca1",
+    "wall_time_seconds": 3.8206955000000002,
+    "exit_code": 0,
+    "original_token_count": 342,
+    "output": "-- The C compiler identification is GNU 15.2.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: D:/develop/CLion 2026.2.3.1/bin/mingw/bin/gcc.exe - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Configuring done (2.7s)\n-- Generating done (0.0s)\n-- Build files have been written to: C:/Users/29843/AppData/Local/Temp/codex-uart-accept-stream-9c29bdab56574fe4b8e2466e97e26551/build\n[1/12] Building C object CMakeFiles/speed_p_controller.dir/src/speed_controller.c.obj\r\n[2/12] Building C object CMakeFiles/speed_p_controller.dir/src/position_controller.c.obj\r\n[3/12] Building C object CMakeFiles/motion_app_demo.dir/src/motion_app.c.obj\r\n[4/12] Building C object CMakeFiles/uart_protocol_demo.dir/src/uart_protocol.c.obj\r\n[5/12] Building C object CMakeFiles/uart_stream_demo.dir/src/uart_protocol.c.obj\r\n[6/12] Building C object CMakeFiles/uart_protocol_demo.dir/tests/uart_protocol_demo.c.obj\r\n[7/12] Building C object CMakeFiles/motion_app_demo.dir/tests/motion_app_demo.c.obj\r\n[8/12] Building C object CMakeFiles/uart_stream_demo.dir/tests/uart_stream_demo.c.obj\r\n[9/12] Linking C executable uart_stream_demo.exe\r\n[10/12] Linking C executable uart_protocol_demo.exe\r\n[11/12] Linking C shared library speed_p_controller.dll\r\n[12/12] Linking C executable motion_app_demo.exe\r\n"
+  },
+  "checks": {
+    "frame": {
+      "chunk_id": "8cc646",
+      "wall_time_seconds": 2.52E-05,
+      "exit_code": 0,
+      "original_token_count": 21,
+      "output": "{\r\n  \"ExitCode\": 0,\r\n  \"PassCount\": 32,\r\n  \"LastLine\": \"Checks: 32, failed: 0\"\r\n}\r\n"
+    },
+    "stream_scaffold": {
+      "chunk_id": "8455fd",
+      "wall_time_seconds": 0.4639683,
+      "exit_code": 0,
+      "original_token_count": 60,
+      "output": "[PASS] reset clears candidate count\r\n[PENDING] Stream parser has not passed the valid-frame gate.\r\nReset helper only: 1 check passed. Implement uart_protocol_stream_feed.\r\n{\r\n  \"ExitCode\": 2,\r\n  \"ExpectedExitCode\": 2,\r\n  \"PassCount\": 1\r\n}\r\n"
+    },
+    "application": {
+      "chunk_id": "1e87d6",
+      "wall_time_seconds": 0.452884,
+      "exit_code": 0,
+      "original_token_count": 22,
+      "output": "{\r\n  \"ExitCode\": 0,\r\n  \"PassCount\": 108,\r\n  \"LastLine\": \"Checks: 108, failed: 0\"\r\n}\r\n"
+    }
+  },
+  "complete_frame_stdout": "[PASS] CRC fixed text -> 0x29B1\n[PASS] CRC empty input -> 0xFFFF\n[PASS] CRC binary input -> 0xB346\n[PASS] CRC null data rejected unchanged\n[PASS] CRC null output rejected\n[PASS] START frame\n[PASS] positive position bytes\n[PASS] negative position bytes\n[PASS] unknown command stays opaque at frame layer\n[PASS] header bytes inside payload\n[PASS] maximum 32-byte payload\n[PASS] null frame data\n[PASS] null frame output\n[PASS] too short (0 bytes), output unchanged\n[PASS] too short (1 bytes), output unchanged\n[PASS] too short (2 bytes), output unchanged\n[PASS] too short (3 bytes), output unchanged\n[PASS] too short (4 bytes), output unchanged\n[PASS] too short (5 bytes), output unchanged\n[PASS] too short (6 bytes), output unchanged\n[PASS] too short (7 bytes), output unchanged\n[PASS] wrong first header byte\n[PASS] wrong second header byte\n[PASS] unsupported version\n[PASS] payload length 33 exceeds buffer\n[PASS] payload length 255 rejected before indexing\n[PASS] declared length differs from supplied bytes\n[PASS] truncated payload frame\n[PASS] trailing byte is not part of one frame\n[PASS] wrong CRC\n[PASS] payload changed without updating CRC\n[PASS] CRC byte order reversed\nChecks: 32, failed: 0\n",
+  "stream_scaffold_stdout": "[PASS] reset clears candidate count\n[PENDING] Stream parser has not passed the valid-frame gate.\nReset helper only: 1 check passed. Implement uart_protocol_stream_feed.\n",
+  "counts": {
+    "complete_frame_passed": 32,
+    "application_passed": 108,
+    "stream_reset_passed": 1,
+    "stream_pending_unexecuted": 15
+  },
+  "memory_update_note": "C:\\Users\\29843\\.codex\\memories\\extensions\\ad_hoc\\notes\\20261123-routine-code-fixes-autonomy.md",
+  "limits": [
+    "stream feed pending",
+    "candidate-internal recovery pending",
+    "receive timeout pending",
+    "UART hardware unverified",
+    "STM32 unverified"
+  ],
+  "installed_checks": [
+    {
+      "BuildDirectory": "build",
+      "FrameExitCode": 0,
+      "FramePassCount": 32,
+      "FrameOutput": [
+        "[PASS] CRC fixed text -> 0x29B1",
+        "[PASS] CRC empty input -> 0xFFFF",
+        "[PASS] CRC binary input -> 0xB346",
+        "[PASS] CRC null data rejected unchanged",
+        "[PASS] CRC null output rejected",
+        "[PASS] START frame",
+        "[PASS] positive position bytes",
+        "[PASS] negative position bytes",
+        "[PASS] unknown command stays opaque at frame layer",
+        "[PASS] header bytes inside payload",
+        "[PASS] maximum 32-byte payload",
+        "[PASS] null frame data",
+        "[PASS] null frame output",
+        "[PASS] too short (0 bytes), output unchanged",
+        "[PASS] too short (1 bytes), output unchanged",
+        "[PASS] too short (2 bytes), output unchanged",
+        "[PASS] too short (3 bytes), output unchanged",
+        "[PASS] too short (4 bytes), output unchanged",
+        "[PASS] too short (5 bytes), output unchanged",
+        "[PASS] too short (6 bytes), output unchanged",
+        "[PASS] too short (7 bytes), output unchanged",
+        "[PASS] wrong first header byte",
+        "[PASS] wrong second header byte",
+        "[PASS] unsupported version",
+        "[PASS] payload length 33 exceeds buffer",
+        "[PASS] payload length 255 rejected before indexing",
+        "[PASS] declared length differs from supplied bytes",
+        "[PASS] truncated payload frame",
+        "[PASS] trailing byte is not part of one frame",
+        "[PASS] wrong CRC",
+        "[PASS] payload changed without updating CRC",
+        "[PASS] CRC byte order reversed",
+        "Checks: 32, failed: 0"
+      ],
+      "StreamExitCode": 2,
+      "StreamResetPassCount": 1,
+      "StreamOutput": [
+        "[PASS] reset clears candidate count",
+        "[PENDING] Stream parser has not passed the valid-frame gate.",
+        "Reset helper only: 1 check passed. Implement uart_protocol_stream_feed."
+      ]
+    },
+    {
+      "BuildDirectory": "cmake-build-debug",
+      "FrameExitCode": 0,
+      "FramePassCount": 32,
+      "FrameOutput": [
+        "[PASS] CRC fixed text -> 0x29B1",
+        "[PASS] CRC empty input -> 0xFFFF",
+        "[PASS] CRC binary input -> 0xB346",
+        "[PASS] CRC null data rejected unchanged",
+        "[PASS] CRC null output rejected",
+        "[PASS] START frame",
+        "[PASS] positive position bytes",
+        "[PASS] negative position bytes",
+        "[PASS] unknown command stays opaque at frame layer",
+        "[PASS] header bytes inside payload",
+        "[PASS] maximum 32-byte payload",
+        "[PASS] null frame data",
+        "[PASS] null frame output",
+        "[PASS] too short (0 bytes), output unchanged",
+        "[PASS] too short (1 bytes), output unchanged",
+        "[PASS] too short (2 bytes), output unchanged",
+        "[PASS] too short (3 bytes), output unchanged",
+        "[PASS] too short (4 bytes), output unchanged",
+        "[PASS] too short (5 bytes), output unchanged",
+        "[PASS] too short (6 bytes), output unchanged",
+        "[PASS] too short (7 bytes), output unchanged",
+        "[PASS] wrong first header byte",
+        "[PASS] wrong second header byte",
+        "[PASS] unsupported version",
+        "[PASS] payload length 33 exceeds buffer",
+        "[PASS] payload length 255 rejected before indexing",
+        "[PASS] declared length differs from supplied bytes",
+        "[PASS] truncated payload frame",
+        "[PASS] trailing byte is not part of one frame",
+        "[PASS] wrong CRC",
+        "[PASS] payload changed without updating CRC",
+        "[PASS] CRC byte order reversed",
+        "Checks: 32, failed: 0"
+      ],
+      "StreamExitCode": 2,
+      "StreamResetPassCount": 1,
+      "StreamOutput": [
+        "[PASS] reset clears candidate count",
+        "[PENDING] Stream parser has not passed the valid-frame gate.",
+        "Reset helper only: 1 check passed. Implement uart_protocol_stream_feed."
+      ]
+    }
+  ]
+}

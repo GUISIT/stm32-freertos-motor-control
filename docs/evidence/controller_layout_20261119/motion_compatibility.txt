@@ -1,0 +1,7 @@
+[PASS] init: speed_kp=2.00 dt=0.010 I=0.00 state=0 fault=0
+[PASS] normal stop: state=0 fault=0 voltage=0.00 I=0.00 target=1.50
+[PASS] fault stop: state=2 expected=2 fault=1 expected=1 voltage=0.00 I=0.00
+[PASS] invalid config leaves app unchanged
+[PASS] null init rejected without modifying app
+[PASS] null stop returns
+[PASS] repeated fault stop leaves app unchanged

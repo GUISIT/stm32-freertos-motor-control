@@ -1,0 +1,117 @@
+{
+  "date": "2026-11-23",
+  "status": "review_failed_core_logic_pending",
+  "verification_location": "isolated_snapshot",
+  "source_and_test_files_unchanged": true,
+  "build_warnings": 0,
+  "counts": {
+    "stream_pass": 13,
+    "stream_fail": 3,
+    "frame_pass": 32,
+    "extra_probe_fail": 2
+  },
+  "tests": [
+    {
+      "Target": "uart_stream_demo",
+      "BuildExitCode": 0,
+      "BuildOutput": [],
+      "ExitCode": 1,
+      "Output": [
+        "[PASS] reset clears candidate count",
+        "[PASS] no output before final byte",
+        "[PASS] final byte produces START then empties candidate",
+        "[PASS] one frame split across two input chunks",
+        "[PASS] two frames back to back",
+        "[PASS] noise before header ignored",
+        "[PASS] AA AA 55 keeps second AA",
+        "[FAIL] bad version discarded before next frame",
+        "[FAIL] oversize length discarded before next frame",
+        "[FAIL] bad CRC candidate followed by valid frame",
+        "[PASS] header inside payload stays payload",
+        "[PASS] maximum frame fits fixed buffer",
+        "[PASS] reset discards unfinished candidate",
+        "[PASS] null parser rejected without output write",
+        "[PASS] null output rejected without consuming byte",
+        "[PASS] two parser instances retain independent candidates",
+        "Checks: 16, failed: 3"
+      ]
+    },
+    {
+      "Target": "uart_protocol_demo",
+      "BuildExitCode": 0,
+      "BuildOutput": [],
+      "ExitCode": 0,
+      "Output": [
+        "[PASS] CRC fixed text -> 0x29B1",
+        "[PASS] CRC empty input -> 0xFFFF",
+        "[PASS] CRC binary input -> 0xB346",
+        "[PASS] CRC null data rejected unchanged",
+        "[PASS] CRC null output rejected",
+        "[PASS] START frame",
+        "[PASS] positive position bytes",
+        "[PASS] negative position bytes",
+        "[PASS] unknown command stays opaque at frame layer",
+        "[PASS] header bytes inside payload",
+        "[PASS] maximum 32-byte payload",
+        "[PASS] null frame data",
+        "[PASS] null frame output",
+        "[PASS] too short (0 bytes), output unchanged",
+        "[PASS] too short (1 bytes), output unchanged",
+        "[PASS] too short (2 bytes), output unchanged",
+        "[PASS] too short (3 bytes), output unchanged",
+        "[PASS] too short (4 bytes), output unchanged",
+        "[PASS] too short (5 bytes), output unchanged",
+        "[PASS] too short (6 bytes), output unchanged",
+        "[PASS] too short (7 bytes), output unchanged",
+        "[PASS] wrong first header byte",
+        "[PASS] wrong second header byte",
+        "[PASS] unsupported version",
+        "[PASS] payload length 33 exceeds buffer",
+        "[PASS] payload length 255 rejected before indexing",
+        "[PASS] declared length differs from supplied bytes",
+        "[PASS] truncated payload frame",
+        "[PASS] trailing byte is not part of one frame",
+        "[PASS] wrong CRC",
+        "[PASS] payload changed without updating CRC",
+        "[PASS] CRC byte order reversed",
+        "Checks: 32, failed: 0"
+      ]
+    }
+  ],
+  "header_gap_probe": {
+    "ExitCode": 1,
+    "Output": [
+      "[FAIL] AA followed by 99 discards prefix: used should be zero",
+      "[FAIL] AA 99 55 must not produce a frame: actual frames=1 expected=0"
+    ]
+  },
+  "reviewed_file_hashes": [
+    {
+      "Path": "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\src\\uart_protocol.c",
+      "SHA256": "EF3EFA07B99399F451C6A0098E3047F5D3DA7C6BF06BDC05EB0F2E647CED859D"
+    },
+    {
+      "Path": "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\src\\uart_protocol.h",
+      "SHA256": "64ECCB3FB93FF7E64E4CCA51231140C50CB775DDFEF9D219C72E3ED18075F08D"
+    },
+    {
+      "Path": "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\tests\\uart_stream_demo.c",
+      "SHA256": "8A8CA0A69EB100ABC29948379D6A1D1727DEB376FD078B862A97762693E80813"
+    },
+    {
+      "Path": "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\tests\\uart_protocol_demo.c",
+      "SHA256": "68ACCF8CF7710B2F10B237273530D19E24DB2A948F8019190ACB3E1D71B85FBC"
+    }
+  ],
+  "source_review_only": [
+    "data[3] is read when used equals 3, before receiving length"
+  ],
+  "source_edits": [],
+  "not_run": [
+    "project build directories",
+    "application",
+    "model",
+    "STM32",
+    "physical UART"
+  ]
+}

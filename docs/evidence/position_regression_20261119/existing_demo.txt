@@ -1,0 +1,71 @@
+[PASS] init clears integral: actual=0.00000 expected=0.00000
+[PASS] positive first tick / init: actual=true expected=true
+[PASS] positive first tick / update: actual=true expected=true
+[PASS] positive first tick / position_error_rad: actual=1.00000 expected=1.00000
+[PASS] positive first tick / speed_requested_rad_s: actual=0.50000 expected=0.50000
+[PASS] positive first tick / speed_reference_rad_s: actual=0.50000 expected=0.50000
+[PASS] positive first tick / speed_error_rad_s: actual=0.50000 expected=0.50000
+[PASS] positive first tick / p_voltage_v: actual=1.00000 expected=1.00000
+[PASS] positive first tick / i_voltage_v: actual=0.04000 expected=0.04000
+[PASS] positive first tick / voltage_requested_v: actual=1.04000 expected=1.04000
+[PASS] positive first tick / voltage_applied_v: actual=1.04000 expected=1.04000
+[PASS] positive first tick / speed_limited: actual=false expected=false
+[PASS] positive first tick / voltage_limited: actual=false expected=false
+[PASS] positive first tick / update: actual=true expected=true
+[PASS] positive first tick / position_error_rad: actual=1.00000 expected=1.00000
+[PASS] positive first tick / speed_requested_rad_s: actual=0.50000 expected=0.50000
+[PASS] positive first tick / speed_reference_rad_s: actual=0.50000 expected=0.50000
+[PASS] positive first tick / speed_error_rad_s: actual=0.50000 expected=0.50000
+[PASS] positive first tick / p_voltage_v: actual=1.00000 expected=1.00000
+[FAIL] positive first tick / i_voltage_v: actual=0.08000 expected=0.04000
+[FAIL] positive first tick / voltage_requested_v: actual=1.08000 expected=1.04000
+[FAIL] positive first tick / voltage_applied_v: actual=1.08000 expected=1.04000
+[PASS] positive first tick / speed_limited: actual=false expected=false
+[PASS] positive first tick / voltage_limited: actual=false expected=false
+[PASS] positive speed limited / init: actual=true expected=true
+[PASS] positive speed limited / update: actual=true expected=true
+[PASS] positive speed limited / position_error_rad: actual=2.00000 expected=2.00000
+[PASS] positive speed limited / speed_requested_rad_s: actual=1.00000 expected=1.00000
+[PASS] positive speed limited / speed_reference_rad_s: actual=0.80000 expected=0.80000
+[PASS] positive speed limited / speed_error_rad_s: actual=0.80000 expected=0.80000
+[PASS] positive speed limited / p_voltage_v: actual=1.60000 expected=1.60000
+[PASS] positive speed limited / i_voltage_v: actual=0.06400 expected=0.06400
+[PASS] positive speed limited / voltage_requested_v: actual=1.66400 expected=1.66400
+[PASS] positive speed limited / voltage_applied_v: actual=1.66400 expected=1.66400
+[PASS] positive speed limited / speed_limited: actual=true expected=true
+[PASS] positive speed limited / voltage_limited: actual=false expected=false
+[PASS] positive speed limited / update: actual=true expected=true
+[PASS] positive speed limited / position_error_rad: actual=2.00000 expected=2.00000
+[PASS] positive speed limited / speed_requested_rad_s: actual=1.00000 expected=1.00000
+[PASS] positive speed limited / speed_reference_rad_s: actual=0.80000 expected=0.80000
+[PASS] positive speed limited / speed_error_rad_s: actual=0.80000 expected=0.80000
+[PASS] positive speed limited / p_voltage_v: actual=1.60000 expected=1.60000
+[FAIL] positive speed limited / i_voltage_v: actual=0.12800 expected=0.06400
+[FAIL] positive speed limited / voltage_requested_v: actual=1.72800 expected=1.66400
+[FAIL] positive speed limited / voltage_applied_v: actual=1.72800 expected=1.66400
+[PASS] positive speed limited / speed_limited: actual=true expected=true
+[PASS] positive speed limited / voltage_limited: actual=false expected=false
+[PASS] positive speed and voltage limited / init: actual=true expected=true
+[PASS] positive speed and voltage limited / update: actual=true expected=true
+[PASS] positive speed and voltage limited / position_error_rad: actual=2.00000 expected=2.00000
+[PASS] positive speed and voltage limited / speed_requested_rad_s: actual=1.00000 expected=1.00000
+[PASS] positive speed and voltage limited / speed_reference_rad_s: actual=0.80000 expected=0.80000
+[PASS] positive speed and voltage limited / speed_error_rad_s: actual=0.80000 expected=0.80000
+[PASS] positive speed and voltage limited / p_voltage_v: actual=1.60000 expected=1.60000
+[PASS] positive speed and voltage limited / i_voltage_v: actual=0.00000 expected=0.00000
+[PASS] positive speed and voltage limited / voltage_requested_v: actual=1.60000 expected=1.60000
+[PASS] positive speed and voltage limited / voltage_applied_v: actual=1.00000 expected=1.00000
+[PASS] positive speed and voltage limited / speed_limited: actual=true expected=true
+[PASS] positive speed and voltage limited / voltage_limited: actual=true expected=true
+[PASS] positive speed and voltage limited / update: actual=true expected=true
+[PASS] positive speed and voltage limited / position_error_rad: actual=2.00000 expected=2.00000
+[PASS] positive speed and voltage limited / speed_requested_rad_s: actual=1.00000 expected=1.00000
+[PASS] positive speed and voltage limited / speed_reference_rad_s: actual=0.80000 expected=0.80000
+[PASS] positive speed and voltage limited / speed_error_rad_s: actual=0.80000 expected=0.80000
+[PASS] positive speed and voltage limited / p_voltage_v: actual=1.60000 expected=1.60000
+[PASS] positive speed and voltage limited / i_voltage_v: actual=0.00000 expected=0.00000
+[PASS] positive speed and voltage limited / voltage_requested_v: actual=1.60000 expected=1.60000
+[PASS] positive speed and voltage limited / voltage_applied_v: actual=1.00000 expected=1.00000
+[PASS] positive speed and voltage limited / speed_limited: actual=true expected=true
+[PASS] positive speed and voltage limited / voltage_limited: actual=true expected=true
+Failed checks: 6

@@ -1,0 +1,703 @@
+{
+  "date": "2026-11-22",
+  "kind": "host_teaching_model_only",
+  "scope": "one injected-communication fault, latching and explicit recovery scene",
+  "verification_location": "isolated copy; source hashes checked against original before install",
+  "core_unchanged": true,
+  "core_sha256": {
+    "src/motion_app.c": "d20ff9ff1afc5ee323a8e7c2ddd0d326c49b46064db589f43be2cb461c48fdfa",
+    "src/motion_app.h": "fa73104900ef701165d784975a7da638c18afd43487576984e759b46c7ce804c",
+    "src/position_controller.c": "fd799b37f037b353db99377181b1eb6ae783cb22f3131a8f9e528d4c511cb68f",
+    "src/position_controller.h": "16ead336b7122a59caac9d67befea57cdb3fd42b2982dcc7c64865c6efe19734",
+    "src/speed_controller.c": "aeb6b08558519b601d3010286f3bcddde4e696c8511dd762d72fbef22db56084",
+    "src/speed_controller.h": "e7d13360a506b0db7ba0a6c2d92f9e44e3c1379e0778120f55735185e808beed"
+  },
+  "build": {
+    "exit_code": 0,
+    "compiler": "GNU 15.2.0",
+    "warnings": 0
+  },
+  "checks": {
+    "0": {
+      "chunk_id": "2c8d8e",
+      "wall_time_seconds": 4.9401851,
+      "exit_code": 0,
+      "original_token_count": 578,
+      "output": "ninja: no work to do.\r\ntest_checker_rejects_automatic_recovery (check_motion_app_fault_demo.FaultDemoTests.test_checker_rejects_automatic_recovery) ... ok\r\ntest_checker_rejects_fault_step_reported_as_success (check_motion_app_fault_demo.FaultDemoTests.test_checker_rejects_fault_step_reported_as_success) ... ok\r\ntest_checker_rejects_fault_tick_old_output (check_motion_app_fault_demo.FaultDemoTests.test_checker_rejects_fault_tick_old_output) ... ok\r\ntest_checker_rejects_model_reset_or_rejected_command_write (check_motion_app_fault_demo.FaultDemoTests.test_checker_rejects_model_reset_or_rejected_command_write) ... ok\r\ntest_checker_rejects_unexpected_command_success (check_motion_app_fault_demo.FaultDemoTests.test_checker_rejects_unexpected_command_success) ... ok\r\ntest_full_recovery_scene_and_repeatability (check_motion_app_fault_demo.FaultDemoTests.test_full_recovery_scene_and_repeatability) ... ok\r\ntest_one_step_per_tick_including_latched_fault (check_motion_app_fault_demo.FaultDemoTests.test_one_step_per_tick_including_latched_fault) ... ok\r\nninja: no work to do.\r\ntest_checker_rejects_model_reset_by_stop_command (check_motion_app_demo.MotionAppDemoTests.test_checker_rejects_model_reset_by_stop_command) ... ok\r\ntest_checker_rejects_update_between_control_ticks (check_motion_app_demo.MotionAppDemoTests.test_checker_rejects_update_between_control_ticks) ... ok\r\ntest_checker_rejects_voltage_during_stop (check_motion_app_demo.MotionAppDemoTests.test_checker_rejects_voltage_during_stop) ... ok\r\ntest_fresh_runs_repeat_without_old_integral (check_motion_app_demo.MotionAppDemoTests.test_fresh_runs_repeat_without_old_integral) ... ok\r\ntest_full_start_stop_restart_scenario (check_motion_app_demo.MotionAppDemoTests.test_full_start_stop_restart_scenario) ... ok\r\ntest_native_binding_and_first_control_tick (check_motion_app_demo.MotionAppDemoTests.test_native_binding_and_first_control_tick) ... ok\r\ntest_one_control_call_per_tick_and_sample_hold (check_motion_app_demo.MotionAppDemoTests.test_one_control_call_per_tick_and_sample_hold) ... ok\r\ntest_rejected_start_is_not_reported_as_success (check_motion_app_demo.MotionAppDemoTests.test_rejected_start_is_not_reported_as_success) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 15 tests in 1.734s\r\n\r\nOK\r\n"
+    },
+    "1": {
+      "chunk_id": "f510ec",
+      "wall_time_seconds": 4.3969654,
+      "exit_code": 0,
+      "original_token_count": 185,
+      "output": "ninja: no work to do.\r\n[PASS] communication fault -> latch -> clear -> explicit restart\r\n{\r\n  \"sample_count\": 17001,\r\n  \"control_updates\": 1701,\r\n  \"fault_detected_at_s\": 1.0,\r\n  \"voltage_before_fault_v\": 1.7275692224502563,\r\n  \"integral_before_fault_v\": 1.3889484405517578,\r\n  \"position_at_fault_rad\": 0.07247807089194916,\r\n  \"speed_at_fault_rad_s\": 0.30050436267441144,\r\n  \"position_at_restart_rad\": 0.18605377140500964,\r\n  \"disabled_displacement_rad\": 0.11357570051306048,\r\n  \"max_abs_disabled_voltage_v\": 0.0,\r\n  \"final_position_error_rad\": 4.732268058360578e-05,\r\n  \"final_speed_rad_s\": 3.8714761778245724e-05\r\n}\r\nMODEL ONLY; results: C:\\Users\\29843\\AppData\\Local\\Temp\\codex-motion-fault-dfd0ca8e1fb14cb8889dea4848f0dcce\\fault-output\r\n"
+    },
+    "2": {
+      "chunk_id": "3fed6d",
+      "wall_time_seconds": 0.4764206,
+      "exit_code": 0,
+      "original_token_count": 59,
+      "output": "{\r\n  \"ExitCode\": 0,\r\n  \"PassCount\": 108,\r\n  \"FailCount\": 0,\r\n  \"Tail\": [\r\n    \"[PASS] explicit restart first tick excludes probe integral\",\r\n    \"[PASS] clear preserves other running instance\",\r\n    \"Checks: 108, failed: 0\"\r\n  ]\r\n}\r\n"
+    }
+  },
+  "counts": {
+    "fault_demo_unittest": 7,
+    "normal_demo_unittest": 8,
+    "native_app_assertions": 108
+  },
+  "metrics": {
+    "sample_count": 17001,
+    "control_updates": 1701,
+    "fault_detected_at_s": 1.0,
+    "voltage_before_fault_v": 1.7275692224502563,
+    "integral_before_fault_v": 1.3889484405517578,
+    "position_at_fault_rad": 0.07247807089194916,
+    "speed_at_fault_rad_s": 0.30050436267441144,
+    "position_at_restart_rad": 0.18605377140500964,
+    "disabled_displacement_rad": 0.11357570051306048,
+    "max_abs_disabled_voltage_v": 0.0,
+    "final_position_error_rad": 4.732268058360578E-05,
+    "final_speed_rad_s": 3.8714761778245724E-05
+  },
+  "simulation_summary": {
+    "schema_version": 1,
+    "kind": "teaching_model_only",
+    "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+    "created_at_utc": "2026-11-22T21:13:44.809885+08:00",
+    "model": {
+      "resistance_ohm": 2.0,
+      "inductance_h": 0.5,
+      "torque_constant_nm_per_a": 0.1,
+      "back_emf_v_per_rad_s": 0.1,
+      "inertia_kg_m2": 0.02,
+      "damping_nm_per_rad_s": 0.2
+    },
+    "model_step_s": 0.001,
+    "control_period_s": 0.01,
+    "duration_s": 17.0,
+    "source_sha256": {
+      "CMakeLists.txt": "5911751fc61bee51596d7443fe6ddce4a7a85a26d087817c41ca433f45fbd3cb",
+      "src/motion_app.c": "d20ff9ff1afc5ee323a8e7c2ddd0d326c49b46064db589f43be2cb461c48fdfa",
+      "src/motion_app.h": "fa73104900ef701165d784975a7da638c18afd43487576984e759b46c7ce804c",
+      "src/position_controller.c": "fd799b37f037b353db99377181b1eb6ae783cb22f3131a8f9e528d4c511cb68f",
+      "src/position_controller.h": "16ead336b7122a59caac9d67befea57cdb3fd42b2982dcc7c64865c6efe19734",
+      "src/speed_controller.c": "aeb6b08558519b601d3010286f3bcddde4e696c8511dd762d72fbef22db56084",
+      "src/speed_controller.h": "e7d13360a506b0db7ba0a6c2d92f9e44e3c1379e0778120f55735185e808beed",
+      "tests/motion_app_demo.c": "d3103390cce3526b05adaad7e5360417f3ac36aaf2e69a51dc500d55420d9dfb",
+      "tests/position_controller_demo.c": "76fe924b9e04cd4e4d288deb47be3d49a91380783154c9b1e0413cae03d8fcb2",
+      "tests/position_p_demo.c": "7cd6447c27b0da7a1f7f9549bdf6d082cf3ad9adf5016f69121fb37e30bb8ae9",
+      "tests/speed_i_demo.c": "a9b532fdcaa42ba334e629c86a3bddf1ccc24a0e2cf15968d6d0ded6aaa9c70d",
+      "tests/speed_p_demo.c": "03a80881ca2440462c405275b3854f25e9b15bb510e4f6540205c4979c2fc9a2",
+      "tests/speed_pi_aw_demo.c": "692d7ddbb22cd774d43af2e5a19b6aa7aa259bbc14a0c2af08fe94a22d1fd34c",
+      "tests/speed_pi_demo.c": "718cf6a33962b9419c799f511d1785f17dd6a6cebba340c9c9a7e895711da24a",
+      "tests/voltage_limit_demo.c": "7358aa69f7e737546380f39e127320ce8639cf0434cd66f58acd60615ec06a19",
+      "sim/closed_loop_position.py": "9b2c307882adb2f80b0e9ebbd6dfb395e79a85382fa0967900b5455fbbbd2a26",
+      "sim/check_closed_loop_position.py": "621c7a20aaca5189e95750871ee08890e95ed34867addd3e8e6769905bb4ddc7",
+      "sim/closed_loop_p.py": "815b9e1cb19eba4d5ac613af196b400337e85cb24943068b38f9025aba7ccbf6",
+      "sim/closed_loop_pi.py": "81f8f7c6c2b92186cec6f3151742aff2b8997402765dea7cbb2d895d5708d19d",
+      "sim/motor_model.py": "78c92662ea3d1d01eab1cccf1cd1e69148f5d7df54942a0fc3c45146c6c9a098",
+      "sim/motion_app_demo.py": "0701ac65e426b460aabe074b1d194443d63443babfb4c75e6a4e6b7d2984e75f",
+      "sim/motion_app_fault_demo.py": "4b52b641409338722d0e65a159c6a75d836df1d4d62d3282e2e83d25f47821e1",
+      "sim/check_motion_app_fault_demo.py": "1dfb6955d11366f0cfa021dd5dab33305bb2f92af5a364a2e96892a7ccb32fd1"
+    },
+    "communication_source": "injected boolean; no UART/CAN or timeout timer",
+    "config": {
+      "kp_position_per_s": 0.5,
+      "kp_speed": 2.0,
+      "ki_speed": 8.0,
+      "speeed_limit_rad_s": 0.800000011920929,
+      "voltage_limit_v": 6.0,
+      "dt_s": 0.009999999776482582
+    },
+    "events": [
+      {
+        "time_s": 0.5,
+        "command": "set_target",
+        "accepted": true,
+        "communication_ok": true,
+        "app_before": {
+          "state": 0,
+          "fault": 0,
+          "target_position_rad": 0.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_after": {
+          "state": 0,
+          "fault": 0,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_unchanged": false,
+        "model_before": {
+          "current_a": 0.0,
+          "speed_rad_s": 0.0,
+          "position_rad": 0.0
+        },
+        "model_after": {
+          "current_a": 0.0,
+          "speed_rad_s": 0.0,
+          "position_rad": 0.0
+        }
+      },
+      {
+        "time_s": 0.5,
+        "command": "start",
+        "accepted": true,
+        "communication_ok": true,
+        "app_before": {
+          "state": 0,
+          "fault": 0,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_after": {
+          "state": 1,
+          "fault": 0,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_unchanged": false,
+        "model_before": {
+          "current_a": 0.0,
+          "speed_rad_s": 0.0,
+          "position_rad": 0.0
+        },
+        "model_after": {
+          "current_a": 0.0,
+          "speed_rad_s": 0.0,
+          "position_rad": 0.0
+        }
+      },
+      {
+        "time_s": 1.0,
+        "command": "communication_lost",
+        "accepted": true,
+        "communication_ok": false,
+        "app_before": {
+          "state": 1,
+          "fault": 0,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 1.7275692224502563,
+          "integral_v": 1.3889484405517578
+        },
+        "app_after": {
+          "state": 1,
+          "fault": 0,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 1.7275692224502563,
+          "integral_v": 1.3889484405517578
+        },
+        "app_unchanged": true,
+        "model_before": {
+          "current_a": 0.690921596509898,
+          "speed_rad_s": 0.30050436267441144,
+          "position_rad": 0.07247807089194916
+        },
+        "model_after": {
+          "current_a": 0.690921596509898,
+          "speed_rad_s": 0.30050436267441144,
+          "position_rad": 0.07247807089194916
+        }
+      },
+      {
+        "time_s": 1.5,
+        "command": "clear_fault",
+        "accepted": false,
+        "communication_ok": false,
+        "app_before": {
+          "state": 2,
+          "fault": 1,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_after": {
+          "state": 2,
+          "fault": 1,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_unchanged": true,
+        "model_before": {
+          "current_a": 0.08702635095274926,
+          "speed_rad_s": 0.07251153016429539,
+          "position_rad": 0.16836703571697872
+        },
+        "model_after": {
+          "current_a": 0.08702635095274926,
+          "speed_rad_s": 0.07251153016429539,
+          "position_rad": 0.16836703571697872
+        }
+      },
+      {
+        "time_s": 2.0,
+        "command": "communication_restored",
+        "accepted": true,
+        "communication_ok": true,
+        "app_before": {
+          "state": 2,
+          "fault": 1,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_after": {
+          "state": 2,
+          "fault": 1,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_unchanged": true,
+        "model_before": {
+          "current_a": 0.010818354807841825,
+          "speed_rad_s": 0.009264931677954055,
+          "position_rad": 0.18383109363575623
+        },
+        "model_after": {
+          "current_a": 0.010818354807841825,
+          "speed_rad_s": 0.009264931677954055,
+          "position_rad": 0.18383109363575623
+        }
+      },
+      {
+        "time_s": 2.5,
+        "command": "start",
+        "accepted": false,
+        "communication_ok": true,
+        "app_before": {
+          "state": 2,
+          "fault": 1,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_after": {
+          "state": 2,
+          "fault": 1,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_unchanged": true,
+        "model_before": {
+          "current_a": 0.0013438064222153054,
+          "speed_rad_s": 0.0011526880332770719,
+          "position_rad": 0.18577796477006936
+        },
+        "model_after": {
+          "current_a": 0.0013438064222153054,
+          "speed_rad_s": 0.0011526880332770719,
+          "position_rad": 0.18577796477006936
+        }
+      },
+      {
+        "time_s": 3.0,
+        "command": "clear_fault",
+        "accepted": true,
+        "communication_ok": true,
+        "app_before": {
+          "state": 2,
+          "fault": 1,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_after": {
+          "state": 0,
+          "fault": 0,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_unchanged": false,
+        "model_before": {
+          "current_a": 0.00016691386555919485,
+          "speed_rad_s": 0.00014318861030931886,
+          "position_rad": 0.18601997600117076
+        },
+        "model_after": {
+          "current_a": 0.00016691386555919485,
+          "speed_rad_s": 0.00014318861030931886,
+          "position_rad": 0.18601997600117076
+        }
+      },
+      {
+        "time_s": 4.0,
+        "command": "start",
+        "accepted": true,
+        "communication_ok": true,
+        "app_before": {
+          "state": 0,
+          "fault": 0,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_after": {
+          "state": 1,
+          "fault": 0,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_unchanged": false,
+        "model_before": {
+          "current_a": 2.5751433647489905E-06,
+          "speed_rad_s": 2.2091237106524097E-06,
+          "position_rad": 0.18605377140500964
+        },
+        "model_after": {
+          "current_a": 2.5751433647489905E-06,
+          "speed_rad_s": 2.2091237106524097E-06,
+          "position_rad": 0.18605377140500964
+        }
+      }
+    ],
+    "metrics": {
+      "sample_count": 17001,
+      "control_updates": 1701,
+      "fault_detected_at_s": 1.0,
+      "voltage_before_fault_v": 1.7275692224502563,
+      "integral_before_fault_v": 1.3889484405517578,
+      "position_at_fault_rad": 0.07247807089194916,
+      "speed_at_fault_rad_s": 0.30050436267441144,
+      "position_at_restart_rad": 0.18605377140500964,
+      "disabled_displacement_rad": 0.11357570051306048,
+      "max_abs_disabled_voltage_v": 0.0,
+      "final_position_error_rad": 4.732268058360578E-05,
+      "final_speed_rad_s": 3.8714761778245724E-05
+    },
+    "passed": true
+  },
+  "artifact_directory": "output/motion_app_fault/20261122_comm_fault_dfd0ca8e",
+  "not_verified": [
+    "real communication timeout",
+    "UART",
+    "physical CAN",
+    "STM32/FreeRTOS",
+    "real motor"
+  ],
+  "installed_demo_passed": true,
+  "installed_simulation_summary": {
+    "schema_version": 1,
+    "kind": "teaching_model_only",
+    "python": "3.13.9 (tags/v3.13.9:8183fa5, Oct 14 2025, 14:09:13) [MSC v.1944 64 bit (AMD64)]",
+    "created_at_utc": "2026-11-22T21:16:24.077409+08:00",
+    "model": {
+      "resistance_ohm": 2.0,
+      "inductance_h": 0.5,
+      "torque_constant_nm_per_a": 0.1,
+      "back_emf_v_per_rad_s": 0.1,
+      "inertia_kg_m2": 0.02,
+      "damping_nm_per_rad_s": 0.2
+    },
+    "model_step_s": 0.001,
+    "control_period_s": 0.01,
+    "duration_s": 17.0,
+    "source_sha256": {
+      "CMakeLists.txt": "5911751fc61bee51596d7443fe6ddce4a7a85a26d087817c41ca433f45fbd3cb",
+      "src/motion_app.c": "d20ff9ff1afc5ee323a8e7c2ddd0d326c49b46064db589f43be2cb461c48fdfa",
+      "src/motion_app.h": "fa73104900ef701165d784975a7da638c18afd43487576984e759b46c7ce804c",
+      "src/position_controller.c": "fd799b37f037b353db99377181b1eb6ae783cb22f3131a8f9e528d4c511cb68f",
+      "src/position_controller.h": "16ead336b7122a59caac9d67befea57cdb3fd42b2982dcc7c64865c6efe19734",
+      "src/speed_controller.c": "aeb6b08558519b601d3010286f3bcddde4e696c8511dd762d72fbef22db56084",
+      "src/speed_controller.h": "e7d13360a506b0db7ba0a6c2d92f9e44e3c1379e0778120f55735185e808beed",
+      "tests/motion_app_demo.c": "d3103390cce3526b05adaad7e5360417f3ac36aaf2e69a51dc500d55420d9dfb",
+      "tests/position_controller_demo.c": "76fe924b9e04cd4e4d288deb47be3d49a91380783154c9b1e0413cae03d8fcb2",
+      "tests/position_p_demo.c": "7cd6447c27b0da7a1f7f9549bdf6d082cf3ad9adf5016f69121fb37e30bb8ae9",
+      "tests/speed_i_demo.c": "a9b532fdcaa42ba334e629c86a3bddf1ccc24a0e2cf15968d6d0ded6aaa9c70d",
+      "tests/speed_p_demo.c": "03a80881ca2440462c405275b3854f25e9b15bb510e4f6540205c4979c2fc9a2",
+      "tests/speed_pi_aw_demo.c": "692d7ddbb22cd774d43af2e5a19b6aa7aa259bbc14a0c2af08fe94a22d1fd34c",
+      "tests/speed_pi_demo.c": "718cf6a33962b9419c799f511d1785f17dd6a6cebba340c9c9a7e895711da24a",
+      "tests/voltage_limit_demo.c": "7358aa69f7e737546380f39e127320ce8639cf0434cd66f58acd60615ec06a19",
+      "sim/closed_loop_position.py": "9b2c307882adb2f80b0e9ebbd6dfb395e79a85382fa0967900b5455fbbbd2a26",
+      "sim/check_closed_loop_position.py": "621c7a20aaca5189e95750871ee08890e95ed34867addd3e8e6769905bb4ddc7",
+      "sim/closed_loop_p.py": "815b9e1cb19eba4d5ac613af196b400337e85cb24943068b38f9025aba7ccbf6",
+      "sim/closed_loop_pi.py": "81f8f7c6c2b92186cec6f3151742aff2b8997402765dea7cbb2d895d5708d19d",
+      "sim/motor_model.py": "78c92662ea3d1d01eab1cccf1cd1e69148f5d7df54942a0fc3c45146c6c9a098",
+      "sim/motion_app_demo.py": "0701ac65e426b460aabe074b1d194443d63443babfb4c75e6a4e6b7d2984e75f",
+      "sim/motion_app_fault_demo.py": "4b52b641409338722d0e65a159c6a75d836df1d4d62d3282e2e83d25f47821e1",
+      "sim/check_motion_app_fault_demo.py": "1dfb6955d11366f0cfa021dd5dab33305bb2f92af5a364a2e96892a7ccb32fd1"
+    },
+    "communication_source": "injected boolean; no UART/CAN or timeout timer",
+    "config": {
+      "kp_position_per_s": 0.5,
+      "kp_speed": 2.0,
+      "ki_speed": 8.0,
+      "speeed_limit_rad_s": 0.800000011920929,
+      "voltage_limit_v": 6.0,
+      "dt_s": 0.009999999776482582
+    },
+    "events": [
+      {
+        "time_s": 0.5,
+        "command": "set_target",
+        "accepted": true,
+        "communication_ok": true,
+        "app_before": {
+          "state": 0,
+          "fault": 0,
+          "target_position_rad": 0.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_after": {
+          "state": 0,
+          "fault": 0,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_unchanged": false,
+        "model_before": {
+          "current_a": 0.0,
+          "speed_rad_s": 0.0,
+          "position_rad": 0.0
+        },
+        "model_after": {
+          "current_a": 0.0,
+          "speed_rad_s": 0.0,
+          "position_rad": 0.0
+        }
+      },
+      {
+        "time_s": 0.5,
+        "command": "start",
+        "accepted": true,
+        "communication_ok": true,
+        "app_before": {
+          "state": 0,
+          "fault": 0,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_after": {
+          "state": 1,
+          "fault": 0,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_unchanged": false,
+        "model_before": {
+          "current_a": 0.0,
+          "speed_rad_s": 0.0,
+          "position_rad": 0.0
+        },
+        "model_after": {
+          "current_a": 0.0,
+          "speed_rad_s": 0.0,
+          "position_rad": 0.0
+        }
+      },
+      {
+        "time_s": 1.0,
+        "command": "communication_lost",
+        "accepted": true,
+        "communication_ok": false,
+        "app_before": {
+          "state": 1,
+          "fault": 0,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 1.7275692224502563,
+          "integral_v": 1.3889484405517578
+        },
+        "app_after": {
+          "state": 1,
+          "fault": 0,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 1.7275692224502563,
+          "integral_v": 1.3889484405517578
+        },
+        "app_unchanged": true,
+        "model_before": {
+          "current_a": 0.690921596509898,
+          "speed_rad_s": 0.30050436267441144,
+          "position_rad": 0.07247807089194916
+        },
+        "model_after": {
+          "current_a": 0.690921596509898,
+          "speed_rad_s": 0.30050436267441144,
+          "position_rad": 0.07247807089194916
+        }
+      },
+      {
+        "time_s": 1.5,
+        "command": "clear_fault",
+        "accepted": false,
+        "communication_ok": false,
+        "app_before": {
+          "state": 2,
+          "fault": 1,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_after": {
+          "state": 2,
+          "fault": 1,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_unchanged": true,
+        "model_before": {
+          "current_a": 0.08702635095274926,
+          "speed_rad_s": 0.07251153016429539,
+          "position_rad": 0.16836703571697872
+        },
+        "model_after": {
+          "current_a": 0.08702635095274926,
+          "speed_rad_s": 0.07251153016429539,
+          "position_rad": 0.16836703571697872
+        }
+      },
+      {
+        "time_s": 2.0,
+        "command": "communication_restored",
+        "accepted": true,
+        "communication_ok": true,
+        "app_before": {
+          "state": 2,
+          "fault": 1,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_after": {
+          "state": 2,
+          "fault": 1,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_unchanged": true,
+        "model_before": {
+          "current_a": 0.010818354807841825,
+          "speed_rad_s": 0.009264931677954055,
+          "position_rad": 0.18383109363575623
+        },
+        "model_after": {
+          "current_a": 0.010818354807841825,
+          "speed_rad_s": 0.009264931677954055,
+          "position_rad": 0.18383109363575623
+        }
+      },
+      {
+        "time_s": 2.5,
+        "command": "start",
+        "accepted": false,
+        "communication_ok": true,
+        "app_before": {
+          "state": 2,
+          "fault": 1,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_after": {
+          "state": 2,
+          "fault": 1,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_unchanged": true,
+        "model_before": {
+          "current_a": 0.0013438064222153054,
+          "speed_rad_s": 0.0011526880332770719,
+          "position_rad": 0.18577796477006936
+        },
+        "model_after": {
+          "current_a": 0.0013438064222153054,
+          "speed_rad_s": 0.0011526880332770719,
+          "position_rad": 0.18577796477006936
+        }
+      },
+      {
+        "time_s": 3.0,
+        "command": "clear_fault",
+        "accepted": true,
+        "communication_ok": true,
+        "app_before": {
+          "state": 2,
+          "fault": 1,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_after": {
+          "state": 0,
+          "fault": 0,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_unchanged": false,
+        "model_before": {
+          "current_a": 0.00016691386555919485,
+          "speed_rad_s": 0.00014318861030931886,
+          "position_rad": 0.18601997600117076
+        },
+        "model_after": {
+          "current_a": 0.00016691386555919485,
+          "speed_rad_s": 0.00014318861030931886,
+          "position_rad": 0.18601997600117076
+        }
+      },
+      {
+        "time_s": 4.0,
+        "command": "start",
+        "accepted": true,
+        "communication_ok": true,
+        "app_before": {
+          "state": 0,
+          "fault": 0,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_after": {
+          "state": 1,
+          "fault": 0,
+          "target_position_rad": 1.0,
+          "voltage_applied_v": 0.0,
+          "integral_v": 0.0
+        },
+        "app_unchanged": false,
+        "model_before": {
+          "current_a": 2.5751433647489905E-06,
+          "speed_rad_s": 2.2091237106524097E-06,
+          "position_rad": 0.18605377140500964
+        },
+        "model_after": {
+          "current_a": 2.5751433647489905E-06,
+          "speed_rad_s": 2.2091237106524097E-06,
+          "position_rad": 0.18605377140500964
+        }
+      }
+    ],
+    "metrics": {
+      "sample_count": 17001,
+      "control_updates": 1701,
+      "fault_detected_at_s": 1.0,
+      "voltage_before_fault_v": 1.7275692224502563,
+      "integral_before_fault_v": 1.3889484405517578,
+      "position_at_fault_rad": 0.07247807089194916,
+      "speed_at_fault_rad_s": 0.30050436267441144,
+      "position_at_restart_rad": 0.18605377140500964,
+      "disabled_displacement_rad": 0.11357570051306048,
+      "max_abs_disabled_voltage_v": 0.0,
+      "final_position_error_rad": 4.732268058360578E-05,
+      "final_speed_rad_s": 3.8714761778245724E-05
+    },
+    "passed": true
+  }
+}

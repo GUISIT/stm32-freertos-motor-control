@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-24",
+  "compiler": "arm-none-eabi-gcc.exe (GNU Tools for STM32 13.3.rel1.20240926-1715) 13.3.1 20240614",
+  "flags": [
+    "-mcpu=cortex-m3",
+    "-mthumb",
+    "-mfloat-abi=soft",
+    "-std=c11",
+    "-Os",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic"
+  ],
+  "results": [
+    {
+      "source": "src/speed_controller.c",
+      "sha256": "aeb6b08558519b601d3010286f3bcddde4e696c8511dd762d72fbef22db56084",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "source": "src/position_controller.c",
+      "sha256": "fd799b37f037b353db99377181b1eb6ae783cb22f3131a8f9e528d4c511cb68f",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "source": "src/motion_app.c",
+      "sha256": "b5ec9676a8380fda1669aceafad876c607a84285fd4ea07ebecfea198a493369",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "source": "src/uart_protocol.c",
+      "sha256": "72760c27ca09382ffda8fe990823da383686d6d87fcc93c861ee0aa8e331d269",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "source": "src/uart_command.c",
+      "sha256": "de56454529da97783ea7bb247cf86eaf48c9823501e4205a7de63477fd7eed60",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "source": "src/comm_watchdog.c",
+      "sha256": "a2794ebf3d73bf4de01dfe3b70efd18b586712a6957d86d3a209e0c72c433083",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "source": "src/uart_service.c",
+      "sha256": "4e255bbe1dae0196a47c3de539ac1137aa36c7e0ac85911ca64cc8fb52a169cf",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "boundary": "Compile-only object validation. Not linked STM32 firmware; no CubeMX configuration generated, flashed or measured."
+}

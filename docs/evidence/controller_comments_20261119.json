@@ -1,0 +1,140 @@
+{
+  "verified_at_utc": "2026-11-19T07:33:27.339184+00:00",
+  "checks": [
+    {
+      "translation_unit": "speed_pi.c",
+      "preprocessed_equal_ignoring_whitespace": true,
+      "token_sha256": "6e5119f680f72709cf29e28efeb8915d38ed1e0115a67a9a0d800980c80fbf00",
+      "preprocess_commands": [
+        [
+          "D:\\develop\\CLion 2026.2.3.1\\bin\\mingw\\bin\\gcc.exe",
+          "-std=c11",
+          "-E",
+          "-P",
+          "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\src\\speed_pi.c",
+          "-o",
+          "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-comments-745b034c0ccc4d598a5bb36fdd1c4327\\original_speed_pi.c.i"
+        ],
+        [
+          "D:\\develop\\CLion 2026.2.3.1\\bin\\mingw\\bin\\gcc.exe",
+          "-std=c11",
+          "-E",
+          "-P",
+          "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-comments-745b034c0ccc4d598a5bb36fdd1c4327\\repo\\src\\speed_pi.c",
+          "-o",
+          "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-comments-745b034c0ccc4d598a5bb36fdd1c4327\\annotated_speed_pi.c.i"
+        ]
+      ],
+      "syntax_command": [
+        "D:\\develop\\CLion 2026.2.3.1\\bin\\mingw\\bin\\gcc.exe",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-fsyntax-only",
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-comments-745b034c0ccc4d598a5bb36fdd1c4327\\repo\\src\\speed_pi.c"
+      ],
+      "syntax_exit": 0,
+      "warnings": 0
+    },
+    {
+      "translation_unit": "speed_pi_aw.c",
+      "preprocessed_equal_ignoring_whitespace": true,
+      "token_sha256": "a66d14103b1e238746a968abcdc42c6bc8878de3d73a88e86a6ca62b41257b17",
+      "preprocess_commands": [
+        [
+          "D:\\develop\\CLion 2026.2.3.1\\bin\\mingw\\bin\\gcc.exe",
+          "-std=c11",
+          "-E",
+          "-P",
+          "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\src\\speed_pi_aw.c",
+          "-o",
+          "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-comments-745b034c0ccc4d598a5bb36fdd1c4327\\original_speed_pi_aw.c.i"
+        ],
+        [
+          "D:\\develop\\CLion 2026.2.3.1\\bin\\mingw\\bin\\gcc.exe",
+          "-std=c11",
+          "-E",
+          "-P",
+          "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-comments-745b034c0ccc4d598a5bb36fdd1c4327\\repo\\src\\speed_pi_aw.c",
+          "-o",
+          "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-comments-745b034c0ccc4d598a5bb36fdd1c4327\\annotated_speed_pi_aw.c.i"
+        ]
+      ],
+      "syntax_command": [
+        "D:\\develop\\CLion 2026.2.3.1\\bin\\mingw\\bin\\gcc.exe",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-fsyntax-only",
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-comments-745b034c0ccc4d598a5bb36fdd1c4327\\repo\\src\\speed_pi_aw.c"
+      ],
+      "syntax_exit": 0,
+      "warnings": 0
+    },
+    {
+      "translation_unit": "position_controller.c",
+      "preprocessed_equal_ignoring_whitespace": true,
+      "token_sha256": "7409a2da7e33cff2f2a852c799c6cc3465fe7954ab62d377ce79c022955228d1",
+      "preprocess_commands": [
+        [
+          "D:\\develop\\CLion 2026.2.3.1\\bin\\mingw\\bin\\gcc.exe",
+          "-std=c11",
+          "-E",
+          "-P",
+          "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\src\\position_controller.c",
+          "-o",
+          "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-comments-745b034c0ccc4d598a5bb36fdd1c4327\\original_position_controller.c.i"
+        ],
+        [
+          "D:\\develop\\CLion 2026.2.3.1\\bin\\mingw\\bin\\gcc.exe",
+          "-std=c11",
+          "-E",
+          "-P",
+          "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-comments-745b034c0ccc4d598a5bb36fdd1c4327\\repo\\src\\position_controller.c",
+          "-o",
+          "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-comments-745b034c0ccc4d598a5bb36fdd1c4327\\annotated_position_controller.c.i"
+        ]
+      ],
+      "syntax_command": [
+        "D:\\develop\\CLion 2026.2.3.1\\bin\\mingw\\bin\\gcc.exe",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-fsyntax-only",
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-controller-comments-745b034c0ccc4d598a5bb36fdd1c4327\\repo\\src\\position_controller.c"
+      ],
+      "syntax_exit": 0,
+      "warnings": 0
+    }
+  ],
+  "sources": {
+    "src/speed_pi.c": {
+      "original_sha256": "281d57c9ba655e1bba7e02a451994278076a56d61bbffe61a2f75accc77953f3",
+      "annotated_sha256": "70295b97778ce0bc3ecc085ef87a921cc64c96f8a0bf82ec5dbbc58bdc75c72a"
+    },
+    "src/speed_pi.h": {
+      "original_sha256": "0a967567888d65895943fdfac27c839e1b284e916516ae95e3aee530e136d538",
+      "annotated_sha256": "bb06994ba27a17586d95667e46a4b8fc9c1a5c204b43d71a1c66530fae0c0233"
+    },
+    "src/speed_pi_aw.c": {
+      "original_sha256": "bf68234d4fbf98864d8e65a0a07603a7193d57a9286b7f79980078557b01f04a",
+      "annotated_sha256": "ca2570d4ec146cd49848a5fdb4a3c02b94ec41de2c9046787a08a07c840db825"
+    },
+    "src/speed_pi_aw.h": {
+      "original_sha256": "8724c56303eb1af00205fbbff75e873262ad15b1664e43997547d8b8372c3b44",
+      "annotated_sha256": "3cc6c20fccbbf42012750f6ad95debee39b5ff270bddf56c8d9de889d6b1947d"
+    },
+    "src/position_controller.c": {
+      "original_sha256": "ddf0482086af749e000ee0331f9879ce70976c57b34b7bc7599b0b63be1d443f",
+      "annotated_sha256": "f9a4a74c4d6fcca3ae0a91f4d4f170e642512e2f54dbbad85420711cd007bea9"
+    },
+    "src/position_controller.h": {
+      "original_sha256": "4544f8b98b5aceaf472fee0c6560147a883b1af793f559b5a70249ddcdb890d9",
+      "annotated_sha256": "2c655c2bf37bebb49651d135f26471ec408d446faed913ebbef04592ef37c48c"
+    }
+  },
+  "runtime_tests_rerun": false
+}

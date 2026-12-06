@@ -1,0 +1,168 @@
+{
+  "verified_at_utc": "2026-11-19T07:27:09.396526+00:00",
+  "project": "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem",
+  "stage_repo": "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-position-update-25695e2a15c5402d83c44b85370cf829\\repo",
+  "results": {
+    "update_nonfinite_cases": 12,
+    "update_recovery_sequences": 1,
+    "update_overflow_cases": 5,
+    "checks_exit": 0,
+    "update_valid_cases": 8,
+    "test_methods": 17,
+    "update_null_cases": 3,
+    "native": [
+      {
+        "exit_code": 0,
+        "pass": 3,
+        "target": "speed_p_demo",
+        "log_file": "speed_p_demo.txt",
+        "fail": 0
+      },
+      {
+        "exit_code": 0,
+        "pass": 8,
+        "target": "voltage_limit_demo",
+        "log_file": "voltage_limit_demo.txt",
+        "fail": 0
+      },
+      {
+        "exit_code": 0,
+        "pass": 8,
+        "target": "speed_i_demo",
+        "log_file": "speed_i_demo.txt",
+        "fail": 0
+      },
+      {
+        "exit_code": 0,
+        "pass": 8,
+        "target": "speed_pi_demo",
+        "log_file": "speed_pi_demo.txt",
+        "fail": 0
+      },
+      {
+        "exit_code": 0,
+        "pass": 12,
+        "target": "speed_pi_aw_demo",
+        "log_file": "speed_pi_aw_demo.txt",
+        "fail": 0
+      },
+      {
+        "exit_code": 0,
+        "pass": 5,
+        "target": "position_p_demo",
+        "log_file": "position_p_demo.txt",
+        "fail": 0
+      },
+      {
+        "exit_code": 0,
+        "pass": 70,
+        "target": "position_controller_demo",
+        "log_file": "position_controller_demo.txt",
+        "fail": 0
+      }
+    ],
+    "build_warnings": 0
+  },
+  "zero_guard_red_test": {
+    "exit_code": 1,
+    "failures": 6,
+    "note": "Result checks completed but incorrect zero-input rejection retained",
+    "output": "[1/9] Building C object CMakeFiles/speed_p_controller.dir/src/speed_pi.c.obj\n[2/9] Building C object CMakeFiles/speed_p_controller.dir/src/speed_i.c.obj\n[3/9] Building C object CMakeFiles/speed_p_controller.dir/src/voltage_limit.c.obj\n[4/9] Building C object CMakeFiles/speed_p_controller.dir/src/speed_p.c.obj\n[5/9] Building C object CMakeFiles/speed_p_controller.dir/src/position_controller.c.obj\n[6/9] Building C object CMakeFiles/speed_p_controller.dir/src/position_p.c.obj\n[7/9] Building C object CMakeFiles/speed_p_controller.dir/src/speed_pi_aw.c.obj\n[8/9] Building C object CMakeFiles/speed_p_controller.dir/src/speed_limit.c.obj\n[9/9] Linking C shared library speed_p_controller.dll\ntest_native_update_accepts_zero_and_negative_inputs (__main__.PositionChecks.test_native_update_accepts_zero_and_negative_inputs) ... \n  test_native_update_accepts_zero_and_negative_inputs (__main__.PositionChecks.test_native_update_accepts_zero_and_negative_inputs) (inputs=(0.0, 0.0, 0.0)) ... FAIL\n  test_native_update_accepts_zero_and_negative_inputs (__main__.PositionChecks.test_native_update_accepts_zero_and_negative_inputs) (inputs=(1.0, 0.0, 0.0)) ... FAIL\n  test_native_update_accepts_zero_and_negative_inputs (__main__.PositionChecks.test_native_update_accepts_zero_and_negative_inputs) (inputs=(0.0, 0.5, 0.0)) ... FAIL\n  test_native_update_accepts_zero_and_negative_inputs (__main__.PositionChecks.test_native_update_accepts_zero_and_negative_inputs) (inputs=(-1.0, 0.0, 0.0)) ... FAIL\n  test_native_update_accepts_zero_and_negative_inputs (__main__.PositionChecks.test_native_update_accepts_zero_and_negative_inputs) (inputs=(0.0, 0.0, -0.1)) ... FAIL\n  test_native_update_accepts_zero_and_negative_inputs (__main__.PositionChecks.test_native_update_accepts_zero_and_negative_inputs) (inputs=(-0.0, -0.0, -0.0)) ... FAIL\n\n======================================================================\nFAIL: test_native_update_accepts_zero_and_negative_inputs (__main__.PositionChecks.test_native_update_accepts_zero_and_negative_inputs) (inputs=(0.0, 0.0, 0.0))\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\29843\\AppData\\Local\\Temp\\codex-position-update-25695e2a15c5402d83c44b85370cf829\\repo\\sim\\check_closed_loop_position.py\", line 35, in test_native_update_accepts_zero_and_negative_inputs\n    self.assertTrue(self.library.position_controller_update(ctypes.byref(controller), *values, ctypes.byref(output)))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n======================================================================\nFAIL: test_native_update_accepts_zero_and_negative_inputs (__main__.PositionChecks.test_native_update_accepts_zero_and_negative_inputs) (inputs=(1.0, 0.0, 0.0))\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\29843\\AppData\\Local\\Temp\\codex-position-update-25695e2a15c5402d83c44b85370cf829\\repo\\sim\\check_closed_loop_position.py\", line 35, in test_native_update_accepts_zero_and_negative_inputs\n    self.assertTrue(self.library.position_controller_update(ctypes.byref(controller), *values, ctypes.byref(output)))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n======================================================================\nFAIL: test_native_update_accepts_zero_and_negative_inputs (__main__.PositionChecks.test_native_update_accepts_zero_and_negative_inputs) (inputs=(0.0, 0.5, 0.0))\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\29843\\AppData\\Local\\Temp\\codex-position-update-25695e2a15c5402d83c44b85370cf829\\repo\\sim\\check_closed_loop_position.py\", line 35, in test_native_update_accepts_zero_and_negative_inputs\n    self.assertTrue(self.library.position_controller_update(ctypes.byref(controller), *values, ctypes.byref(output)))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n======================================================================\nFAIL: test_native_update_accepts_zero_and_negative_inputs (__main__.PositionChecks.test_native_update_accepts_zero_and_negative_inputs) (inputs=(-1.0, 0.0, 0.0))\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\29843\\AppData\\Local\\Temp\\codex-position-update-25695e2a15c5402d83c44b85370cf829\\repo\\sim\\check_closed_loop_position.py\", line 35, in test_native_update_accepts_zero_and_negative_inputs\n    self.assertTrue(self.library.position_controller_update(ctypes.byref(controller), *values, ctypes.byref(output)))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n======================================================================\nFAIL: test_native_update_accepts_zero_and_negative_inputs (__main__.PositionChecks.test_native_update_accepts_zero_and_negative_inputs) (inputs=(0.0, 0.0, -0.1))\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\29843\\AppData\\Local\\Temp\\codex-position-update-25695e2a15c5402d83c44b85370cf829\\repo\\sim\\check_closed_loop_position.py\", line 35, in test_native_update_accepts_zero_and_negative_inputs\n    self.assertTrue(self.library.position_controller_update(ctypes.byref(controller), *values, ctypes.byref(output)))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n======================================================================\nFAIL: test_native_update_accepts_zero_and_negative_inputs (__main__.PositionChecks.test_native_update_accepts_zero_and_negative_inputs) (inputs=(-0.0, -0.0, -0.0))\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\29843\\AppData\\Local\\Temp\\codex-position-update-25695e2a15c5402d83c44b85370cf829\\repo\\sim\\check_closed_loop_position.py\", line 35, in test_native_update_accepts_zero_and_negative_inputs\n    self.assertTrue(self.library.position_controller_update(ctypes.byref(controller), *values, ctypes.byref(output)))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 1 test in 0.821s\n\nFAILED (failures=6)\n"
+  },
+  "configure_output": "-- The C compiler identification is GNU 15.2.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: D:/develop/CLion 2026.2.3.1/bin/mingw/bin/gcc.exe - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Configuring done (6.4s)\n-- Generating done (0.1s)\n-- Build files have been written to: C:/Users/29843/AppData/Local/Temp/codex-position-update-25695e2a15c5402d83c44b85370cf829/repo/build\n",
+  "build_output": "[1/35] Building C object CMakeFiles/voltage_limit_demo.dir/src/voltage_limit.c.obj\n[2/35] Building C object CMakeFiles/speed_pi_demo.dir/src/speed_p.c.obj\n[3/35] Building C object CMakeFiles/speed_p_demo.dir/src/speed_p.c.obj\n[4/35] Building C object CMakeFiles/speed_pi_aw_demo.dir/src/speed_pi.c.obj\n[5/35] Building C object CMakeFiles/speed_pi_aw_demo.dir/src/speed_p.c.obj\n[6/35] Building C object CMakeFiles/speed_i_demo.dir/src/speed_i.c.obj\n[7/35] Building C object CMakeFiles/speed_pi_aw_demo.dir/src/speed_pi_aw.c.obj\n[8/35] Building C object CMakeFiles/speed_pi_demo.dir/src/speed_pi.c.obj\n[9/35] Building C object CMakeFiles/position_p_demo.dir/src/position_p.c.obj\n[10/35] Building C object CMakeFiles/speed_pi_demo.dir/src/speed_i.c.obj\n[11/35] Building C object CMakeFiles/speed_pi_aw_demo.dir/src/speed_i.c.obj\n[12/35] Building C object CMakeFiles/position_controller_demo.dir/src/speed_limit.c.obj\n[13/35] Building C object CMakeFiles/position_controller_demo.dir/src/position_p.c.obj\n[14/35] Building C object CMakeFiles/position_controller_demo.dir/src/speed_p.c.obj\n[15/35] Building C object CMakeFiles/position_controller_demo.dir/src/speed_pi_aw.c.obj\n[16/35] Building C object CMakeFiles/position_controller_demo.dir/src/speed_pi.c.obj\n[17/35] Building C object CMakeFiles/position_controller_demo.dir/src/speed_i.c.obj\n[18/35] Building C object CMakeFiles/voltage_limit_demo.dir/src/voltage_limit_demo.c.obj\n[19/35] Building C object CMakeFiles/position_controller_demo.dir/src/position_controller.c.obj\n[20/35] Building C object CMakeFiles/speed_pi_aw_demo.dir/src/speed_pi_aw_demo.c.obj\n[21/35] Building C object CMakeFiles/speed_pi_demo.dir/src/speed_pi_demo.c.obj\n[22/35] Building C object CMakeFiles/position_controller_demo.dir/src/voltage_limit.c.obj\n[23/35] Building C object CMakeFiles/position_p_demo.dir/src/position_p_demo.c.obj\n[24/35] Building C object CMakeFiles/speed_i_demo.dir/src/speed_i_demo.c.obj\n[25/35] Building C object CMakeFiles/speed_p_controller.dir/src/position_controller.c.obj\n[26/35] Building C object CMakeFiles/speed_p_demo.dir/src/main.c.obj\n[27/35] Building C object CMakeFiles/position_controller_demo.dir/src/position_controller_demo.c.obj\n[28/35] Linking C executable speed_pi_aw_demo.exe\n[29/35] Linking C executable voltage_limit_demo.exe\n[30/35] Linking C executable speed_pi_demo.exe\n[31/35] Linking C executable position_p_demo.exe\n[32/35] Linking C executable speed_i_demo.exe\n[33/35] Linking C shared library speed_p_controller.dll\n[34/35] Linking C executable speed_p_demo.exe\n[35/35] Linking C executable position_controller_demo.exe\n",
+  "commands": {
+    "configure": [
+      "D:/develop/CLion 2026.2.3.1/bin/cmake/win/x64/bin/cmake.exe",
+      "-S",
+      "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-position-update-25695e2a15c5402d83c44b85370cf829\\repo",
+      "-B",
+      "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-position-update-25695e2a15c5402d83c44b85370cf829\\repo\\build",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DCMAKE_C_COMPILER=D:/develop/CLion 2026.2.3.1/bin/mingw/bin/gcc.exe",
+      "-DCMAKE_MAKE_PROGRAM=D:/develop/CLion 2026.2.3.1/bin/ninja/win/x64/ninja.exe"
+    ],
+    "red_test": [
+      "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\.venv\\Scripts\\python.exe",
+      "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-position-update-25695e2a15c5402d83c44b85370cf829\\repo\\sim\\check_closed_loop_position.py",
+      "PositionChecks.test_native_update_accepts_zero_and_negative_inputs"
+    ],
+    "build": [
+      "D:/develop/CLion 2026.2.3.1/bin/cmake/win/x64/bin/cmake.exe",
+      "--build",
+      "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-position-update-25695e2a15c5402d83c44b85370cf829\\repo\\build"
+    ],
+    "demos": [
+      [
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-position-update-25695e2a15c5402d83c44b85370cf829\\repo\\build\\speed_p_demo.exe"
+      ],
+      [
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-position-update-25695e2a15c5402d83c44b85370cf829\\repo\\build\\voltage_limit_demo.exe"
+      ],
+      [
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-position-update-25695e2a15c5402d83c44b85370cf829\\repo\\build\\speed_i_demo.exe"
+      ],
+      [
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-position-update-25695e2a15c5402d83c44b85370cf829\\repo\\build\\speed_pi_demo.exe"
+      ],
+      [
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-position-update-25695e2a15c5402d83c44b85370cf829\\repo\\build\\speed_pi_aw_demo.exe"
+      ],
+      [
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-position-update-25695e2a15c5402d83c44b85370cf829\\repo\\build\\position_p_demo.exe"
+      ],
+      [
+        "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-position-update-25695e2a15c5402d83c44b85370cf829\\repo\\build\\position_controller_demo.exe"
+      ]
+    ],
+    "checks": [
+      "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\.venv\\Scripts\\python.exe",
+      "C:\\Users\\29843\\AppData\\Local\\Temp\\codex-position-update-25695e2a15c5402d83c44b85370cf829\\repo\\sim\\check_closed_loop_position.py"
+    ]
+  },
+  "source_sha256": {
+    "CMakeLists.txt": "d387cb547cee08b9f69a194efd89e047c55ff39fc7d97c4e4b69e2b0ff270871",
+    "src/main.c": "32a71e8d661a69b45b56fe752f86438d0520de6725d5f5122adeadc84fcf40ab",
+    "src/position_controller.c": "ddf0482086af749e000ee0331f9879ce70976c57b34b7bc7599b0b63be1d443f",
+    "src/position_controller_demo.c": "76fe924b9e04cd4e4d288deb47be3d49a91380783154c9b1e0413cae03d8fcb2",
+    "src/position_p.c": "dd319a1c01fdc806bc5feb945629ab3e215ac9dd7d06833c62cb25f4fa777720",
+    "src/position_p_demo.c": "a228dc625684ed82140ba5b9e5401b4d932df4ed9fa31ca7a19287237bbccc1c",
+    "src/speed_i.c": "00f0fa71e0eb8d89462a4aca86834d1c1bbe5c3272be8eabe8bb20d5fb8af4c4",
+    "src/speed_i_demo.c": "5c148ef383d44bce8054559f38adf5791897e51d888a3fd0837375cc8fd128c6",
+    "src/speed_limit.c": "b7409e617792a7683e3c5e7ea74bdaba666232e71f4fd3e97392552deabb0722",
+    "src/speed_p.c": "b90c1ffd148b2d24f409eb3867c718341aed48193e0ecc3b5ff4c7d95d0a6125",
+    "src/speed_pi.c": "281d57c9ba655e1bba7e02a451994278076a56d61bbffe61a2f75accc77953f3",
+    "src/speed_pi_aw.c": "bf68234d4fbf98864d8e65a0a07603a7193d57a9286b7f79980078557b01f04a",
+    "src/speed_pi_aw_demo.c": "9bae64ed0cea3c228edeb6a55a789c8915047c1b9db304e08ac5d50deeb8e013",
+    "src/speed_pi_demo.c": "f0f4b468088d1418a37c330cd0cf7b53833480164e49190a6c1e474ea774cb7e",
+    "src/voltage_limit.c": "43d168c5d459df283637a54d8a8263a4bd732d3ef046d5fd2eb0910f4c7ae1b6",
+    "src/voltage_limit_demo.c": "9b0be047535cadc0e082aa8865e594aad03a52e9e3df58759eee1836e67c7936",
+    "src/position_controller.h": "4544f8b98b5aceaf472fee0c6560147a883b1af793f559b5a70249ddcdb890d9",
+    "src/position_p.h": "6c8fece01e825f970a8f756e258e64611d8b9993519d89f0e836b3dc53fe3139",
+    "src/speed_i.h": "7f725bc2f6e1c8835f5fabb4994a40afc245c5cbd29e8f950c6c46964df17359",
+    "src/speed_limit.h": "7b8d4ce4e40678d9a85ea6587a3c506d33c4f1901d4df57ee70a8acc3192140b",
+    "src/speed_p.h": "abf46e1c7c9acba29a5afc4ffedefcf525767a37cef395c72b15cfaaec98f2ac",
+    "src/speed_pi.h": "0a967567888d65895943fdfac27c839e1b284e916516ae95e3aee530e136d538",
+    "src/speed_pi_aw.h": "8724c56303eb1af00205fbbff75e873262ad15b1664e43997547d8b8372c3b44",
+    "src/voltage_limit.h": "ee98e0bdb3a28c14c5665ced0a683c495837ea8add2a7347037a6dec830df2a4",
+    "sim/check_closed_loop_p.py": "aee6b640de41700e1ed6c7ac4b5a0d1319083227ef67fbfd54dc1d863992dcd4",
+    "sim/check_closed_loop_pi.py": "5cd3ba591721c5fc8f9b7f9eb5d22cb9974c7544e7855a07f32c81fdc87fe81e",
+    "sim/check_closed_loop_pi_aw.py": "384549116eea7ad64e6f6d247d3e9e50e647c3ff7d1bbd66d225310cc96b10f7",
+    "sim/check_closed_loop_position.py": "621c7a20aaca5189e95750871ee08890e95ed34867addd3e8e6769905bb4ddc7",
+    "sim/check_model.py": "f9e5481ba7e9c93c7711557acffc2eb85a1019d7ff26dbc837b345effc551363",
+    "sim/closed_loop_p.py": "32097f02d0765103691716fa39c4d1fdcf110756404796f3222338df5bbbc2fa",
+    "sim/closed_loop_pi.py": "81f8f7c6c2b92186cec6f3151742aff2b8997402765dea7cbb2d895d5708d19d",
+    "sim/closed_loop_pi_aw.py": "56103c2634b101ae11ff607d50712319c20adf2463ae6587d6399be357890c12",
+    "sim/closed_loop_position.py": "c5c4318ffbbd3b8c14a364c6119ce99c29c064f8a5bc0becd313e0a0f3b876af",
+    "sim/motor_model.py": "78c92662ea3d1d01eab1cccf1cd1e69148f5d7df54942a0fc3c45146c6c9a098",
+    "sim/open_loop.py": "f966ae55ad331f5fe927a37e8ec04ea65676f8aef43c638bb3e1452ee0a6c404"
+  },
+  "limitations": [
+    "Successful init and single caller required",
+    "Discarded internal trial overflow not exhaustively detected",
+    "No application fault handling or board checks",
+    "No new curve export"
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "date": "2026-11-23",
+  "status": "review_failed_core_logic_pending",
+  "verification_location": "isolated_snapshot",
+  "source_fix": "if (parser->data[3] < UART_PROTOCOL_MAX_PAYLOAD+1) -> if (byte <= UART_PROTOCOL_MAX_PAYLOAD)",
+  "source_before_sha256": "c07897bcc69ae2606ee9615515aeed04929811667694bc4eeb8a48cae0c219c1",
+  "source_after_sha256": "055a14979bb19cdcad633ac1c029986e3b91267cff9c3aacb868b8cad9e97067",
+  "baseline": [
+    {
+      "Target": "uart_stream_demo",
+      "BuildExitCode": 0,
+      "BuildOutput": [],
+      "ExitCode": 1,
+      "Output": [
+        "[PASS] reset clears candidate count",
+        "[PASS] no output before final byte",
+        "[PASS] final byte produces START then empties candidate",
+        "[PASS] one frame split across two input chunks",
+        "[PASS] two frames back to back",
+        "[PASS] noise before header ignored",
+        "[PASS] AA AA 55 keeps second AA",
+        "[PASS] bad version discarded before next frame",
+        "[FAIL] oversize length discarded before next frame",
+        "[FAIL] bad CRC candidate followed by valid frame",
+        "[FAIL] header inside payload stays payload",
+        "[FAIL] maximum frame fits fixed buffer",
+        "[FAIL] reset discards unfinished candidate",
+        "[PASS] null parser rejected without output write",
+        "[PASS] null output rejected without consuming byte",
+        "[FAIL] two parser instances retain independent candidates",
+        "Checks: 16, failed: 6"
+      ]
+    },
+    {
+      "Target": "uart_protocol_demo",
+      "BuildExitCode": 0,
+      "BuildOutput": [],
+      "ExitCode": 0,
+      "Output": [
+        "[PASS] CRC fixed text -> 0x29B1",
+        "[PASS] CRC empty input -> 0xFFFF",
+        "[PASS] CRC binary input -> 0xB346",
+        "[PASS] CRC null data rejected unchanged",
+        "[PASS] CRC null output rejected",
+        "[PASS] START frame",
+        "[PASS] positive position bytes",
+        "[PASS] negative position bytes",
+        "[PASS] unknown command stays opaque at frame layer",
+        "[PASS] header bytes inside payload",
+        "[PASS] maximum 32-byte payload",
+        "[PASS] null frame data",
+        "[PASS] null frame output",
+        "[PASS] too short (0 bytes), output unchanged",
+        "[PASS] too short (1 bytes), output unchanged",
+        "[PASS] too short (2 bytes), output unchanged",
+        "[PASS] too short (3 bytes), output unchanged",
+        "[PASS] too short (4 bytes), output unchanged",
+        "[PASS] too short (5 bytes), output unchanged",
+        "[PASS] too short (6 bytes), output unchanged",
+        "[PASS] too short (7 bytes), output unchanged",
+        "[PASS] wrong first header byte",
+        "[PASS] wrong second header byte",
+        "[PASS] unsupported version",
+        "[PASS] payload length 33 exceeds buffer",
+        "[PASS] payload length 255 rejected before indexing",
+        "[PASS] declared length differs from supplied bytes",
+        "[PASS] truncated payload frame",
+        "[PASS] trailing byte is not part of one frame",
+        "[PASS] wrong CRC",
+        "[PASS] payload changed without updating CRC",
+        "[PASS] CRC byte order reversed",
+        "Checks: 32, failed: 0"
+      ]
+    }
+  ],
+  "focused_before": {
+    "ExitCode": 1,
+    "Output": [
+      "[FAIL] reset makes valid START independent of old buffer contents",
+      "[FAIL] invalid second header byte resets immediately",
+      "[FAIL] invalid version resets immediately",
+      "[FAIL] oversize length resets immediately",
+      "[FAIL] complete bad CRC candidate resets immediately",
+      "Focused checks: 5, failed: 5"
+    ]
+  },
+  "after": [
+    {
+      "Target": "uart_stream_demo",
+      "BuildExitCode": 0,
+      "BuildOutput": [],
+      "ExitCode": 1,
+      "Output": [
+        "[PASS] reset clears candidate count",
+        "[PASS] no output before final byte",
+        "[PASS] final byte produces START then empties candidate",
+        "[PASS] one frame split across two input chunks",
+        "[PASS] two frames back to back",
+        "[PASS] noise before header ignored",
+        "[PASS] AA AA 55 keeps second AA",
+        "[PASS] bad version discarded before next frame",
+        "[FAIL] oversize length discarded before next frame",
+        "[FAIL] bad CRC candidate followed by valid frame",
+        "[PASS] header inside payload stays payload",
+        "[PASS] maximum frame fits fixed buffer",
+        "[PASS] reset discards unfinished candidate",
+        "[PASS] null parser rejected without output write",
+        "[PASS] null output rejected without consuming byte",
+        "[PASS] two parser instances retain independent candidates",
+        "Checks: 16, failed: 2"
+      ]
+    },
+    {
+      "Target": "uart_protocol_demo",
+      "BuildExitCode": 0,
+      "BuildOutput": [],
+      "ExitCode": 0,
+      "Output": [
+        "[PASS] CRC fixed text -> 0x29B1",
+        "[PASS] CRC empty input -> 0xFFFF",
+        "[PASS] CRC binary input -> 0xB346",
+        "[PASS] CRC null data rejected unchanged",
+        "[PASS] CRC null output rejected",
+        "[PASS] START frame",
+        "[PASS] positive position bytes",
+        "[PASS] negative position bytes",
+        "[PASS] unknown command stays opaque at frame layer",
+        "[PASS] header bytes inside payload",
+        "[PASS] maximum 32-byte payload",
+        "[PASS] null frame data",
+        "[PASS] null frame output",
+        "[PASS] too short (0 bytes), output unchanged",
+        "[PASS] too short (1 bytes), output unchanged",
+        "[PASS] too short (2 bytes), output unchanged",
+        "[PASS] too short (3 bytes), output unchanged",
+        "[PASS] too short (4 bytes), output unchanged",
+        "[PASS] too short (5 bytes), output unchanged",
+        "[PASS] too short (6 bytes), output unchanged",
+        "[PASS] too short (7 bytes), output unchanged",
+        "[PASS] wrong first header byte",
+        "[PASS] wrong second header byte",
+        "[PASS] unsupported version",
+        "[PASS] payload length 33 exceeds buffer",
+        "[PASS] payload length 255 rejected before indexing",
+        "[PASS] declared length differs from supplied bytes",
+        "[PASS] truncated payload frame",
+        "[PASS] trailing byte is not part of one frame",
+        "[PASS] wrong CRC",
+        "[PASS] payload changed without updating CRC",
+        "[PASS] CRC byte order reversed",
+        "Checks: 32, failed: 0"
+      ]
+    },
+    {
+      "Target": "focused_probe",
+      "BuildExitCode": 0,
+      "BuildOutput": [],
+      "ExitCode": 1,
+      "Output": [
+        "[PASS] reset makes valid START independent of old buffer contents",
+        "[FAIL] invalid second header byte resets immediately",
+        "[FAIL] invalid version resets immediately",
+        "[FAIL] oversize length resets immediately",
+        "[FAIL] complete bad CRC candidate resets immediately",
+        "Focused checks: 5, failed: 4"
+      ]
+    }
+  ],
+  "reviewed_file_hashes": [
+    {
+      "Path": "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\src\\uart_protocol.c",
+      "SHA256": "C07897BCC69AE2606EE9615515AEED04929811667694BC4EEB8A48CAE0C219C1"
+    },
+    {
+      "Path": "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\src\\uart_protocol.h",
+      "SHA256": "64ECCB3FB93FF7E64E4CCA51231140C50CB775DDFEF9D219C72E3ED18075F08D"
+    },
+    {
+      "Path": "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\tests\\uart_stream_demo.c",
+      "SHA256": "8A8CA0A69EB100ABC29948379D6A1D1727DEB376FD078B862A97762693E80813"
+    },
+    {
+      "Path": "D:\\develop\\FreeRTOS\\PID_Motor_ContolSystem\\tests\\uart_protocol_demo.c",
+      "SHA256": "68ACCF8CF7710B2F10B237273530D19E24DB2A948F8019190ACB3E1D71B85FBC"
+    }
+  ],
+  "focused_probe_source": "#include \"uart_protocol.h\"\n#include <stdio.h>\n#include <string.h>\n\nstatic const uint8_t start[] = {0xAA,0x55,0x01,0x00,0x01,0x01,0x64,0xD1};\nstatic unsigned failures;\nstatic unsigned feed(UartStreamParser *parser, const uint8_t *bytes, size_t length)\n{\n    unsigned count = 0;\n    UartFrame frame = {0};\n    for (size_t i=0; i<length; ++i) count += uart_protocol_stream_feed(parser, bytes[i], &frame);\n    return count;\n}\nstatic void check(const char *name, bool passed)\n{\n    printf(\"[%s] %s\\n\", passed ? \"PASS\" : \"FAIL\", name);\n    failures += !passed;\n}\nint main(void)\n{\n    UartStreamParser parser;\n    memset(&parser, 0xA5, sizeof parser);\n    uart_protocol_stream_reset(&parser);\n    check(\"reset makes valid START independent of old buffer contents\", feed(&parser,start,sizeof start)==1);\n    parser = (UartStreamParser){0};\n    const uint8_t header_gap[] = {0xAA,0x99};\n    feed(&parser,header_gap,sizeof header_gap);\n    check(\"invalid second header byte resets immediately\", parser.used==0);\n    parser = (UartStreamParser){0};\n    const uint8_t bad_version[] = {0xAA,0x55,0x02};\n    feed(&parser,bad_version,sizeof bad_version);\n    check(\"invalid version resets immediately\", parser.used==0);\n    parser = (UartStreamParser){0};\n    const uint8_t bad_length[] = {0xAA,0x55,0x01,33};\n    feed(&parser,bad_length,sizeof bad_length);\n    check(\"oversize length resets immediately\", parser.used==0);\n    parser = (UartStreamParser){0};\n    uint8_t bad_crc[sizeof start];\n    memcpy(bad_crc,start,sizeof start);\n    bad_crc[6] ^= 1;\n    feed(&parser,bad_crc,sizeof bad_crc);\n    check(\"complete bad CRC candidate resets immediately\", parser.used==0);\n    printf(\"Focused checks: 5, failed: %u\\n\",failures);\n    return failures ? 1 : 0;\n}\n\n",
+  "counts_after": {
+    "stream_pass": 14,
+    "stream_fail": 2,
+    "frame_pass": 32,
+    "focused_pass": 1,
+    "focused_fail": 4
+  },
+  "not_run": [
+    "project build directories",
+    "model",
+    "control/application",
+    "STM32"
+  ]
+}
